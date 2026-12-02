@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập toán lớp 5 - Tuần 34 / Grade 5 Math - Week 34</title>
+<script>/* nhớ ngôn ngữ đã chọn, chạy sớm để không bị nháy */try{var l=localStorage.getItem("baitap_lang");if(l==="en"||l==="vi"){document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);}}catch(e){}</script>
+<style>
+/* ===== Giao diện chung ===== */
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2b3a;--main:#4f8cff;--main2:#2f6fe0;--ok:#1e9e5a;--warn:#d99a00;--bad:#d9434e;--line:#cfd8ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:21px;line-height:1.75;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--main);padding:6px 14px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+header h1{margin:0;font-size:28px;text-align:center;color:var(--main2)}
+.tien{height:14px;background:#e7edf9;border-radius:99px;overflow:hidden;margin-top:4px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#37c38a);transition:width .3s}
+#tiendo{display:block;text-align:center;font-size:16px;color:#556}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+.luuy{font-size:16px;color:#667;text-align:center;margin:6px 0 0}
+h2.phan{margin:26px 0 6px;font-size:26px;color:#1b3a8c}
+p.hd{margin:12px 2px 8px;font-weight:700;font-style:italic}
+.bai{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(79,140,255,.12)}
+.bai h3{margin:0 0 4px;font-size:22px;color:#1b3a8c}
+.bai p{margin:4px 0}
+.dong{margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.dong .so{font-weight:700;min-width:28px}
+.dong > .so + span{flex:1 1 240px;min-width:0}
+.blk{display:block}
+/* ===== Phân số ===== */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.92em}
+.frac .nu{border-bottom:2px solid currentColor;padding:0 5px 2px}
+.frac .de{padding:2px 5px 0}
+/* ===== Ô nhập ===== */
+.slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;vertical-align:middle}
+.slot.blk{display:flex;width:100%}
+.in,.ta{font:inherit;font-size:21px;border:none;border-bottom:3px dashed #8aa4d6;background:#f4f8ff;border-radius:8px 8px 0 0;padding:2px 8px;color:#143;outline:none}
+.in:focus,.ta:focus{background:#e6f0ff;border-bottom-color:var(--main2)}
+.w-xs{width:76px;text-align:center}.w-s{width:130px}.w-m{width:220px}.w-l{width:340px;max-width:100%}.w-xl{width:540px;max-width:100%}
+.ta{width:100%;border:2px dashed #8aa4d6;border-radius:12px;padding:8px 10px;line-height:1.5;resize:vertical}
+.giai label,.dapso{font-weight:700}
+.giai{margin-top:8px}
+.dapso{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.dsb,.ch,.daub{font:inherit;cursor:pointer;border:3px solid #9db4e3;background:#fff;color:#234;border-radius:12px;min-width:52px;min-height:52px;padding:2px 12px}
+.dsb.on{background:#fff0b8;border-color:#e0a100;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choices.row{flex-direction:row;flex-wrap:wrap;gap:10px}
+.ch{text-align:left;border-radius:14px;padding:4px 16px;border-color:#cdd8f0}
+.ch.on{border:4px solid #e0334c;border-radius:999px;background:#fff1f3;font-weight:700}
+.ab{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:6px 0}
+/* ===== Dấu chấm điểm ===== */
+.mk{font-weight:700;font-size:22px}
+.mk small{font-size:15px;font-weight:400;margin-left:4px}
+.slot.ok .in,.slot.ok .ta{border-color:var(--ok);background:#e8f8ef}.slot.ok .mk{color:var(--ok)}
+.slot.gan .in,.slot.gan .ta{border-color:var(--warn);background:#fff8e1}.slot.gan .mk{color:var(--warn)}
+.slot.sai .in,.slot.sai .ta{border-color:var(--bad);background:#fdeceb}.slot.sai .mk{color:var(--bad)}
+.slot.ok .dsb.on,.slot.ok .ch.on{outline:3px solid var(--ok)}
+.slot.sai .dsb.on,.slot.sai .ch.on{outline:3px solid var(--bad)}
+.dapan-slot,.dapan-note{display:none;color:#0b6b3a;background:#e6f7ee;border-radius:8px;padding:0 8px;font-size:18px;font-weight:600}
+.dapan-note{padding:6px 10px;margin-top:8px}
+body.phuhuynh .dapan-slot,.bai.lo .dapan-slot{display:inline-block}
+body.phuhuynh .dapan-note,.bai.lo .dapan-note{display:block}
+/* ===== Nút bấm ===== */
+.btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:14px;padding:8px 20px;min-height:52px;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--main2)}
+.btn.phu{background:#8a93a8;box-shadow:0 4px 0 #6b748a}
+.btn.nop{background:#25b36b;box-shadow:0 4px 0 #168a50;font-size:24px;padding:10px 30px}
+.btn.lam{background:#f08a24;box-shadow:0 4px 0 #c46c10}
+.btn[hidden]{display:none}
+.chan{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{font-size:18px;font-weight:600}
+.hanh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+#ketqua{display:none;background:#fff;border:3px solid #25b36b;border-radius:18px;padding:12px 20px;margin:14px 0}
+#ketqua h2{margin:4px 0;color:#168a50}
+#ketqua .diem{font-size:28px;font-weight:700}
+#ketqua ul{margin:6px 0 6px 22px;padding:0;font-size:19px}
+.small{font-size:17px;color:#556}
+/* ===== Hình vẽ ===== */
+.hinh2{width:min(100%,520px);height:auto;margin:8px 0 10px;display:block}
+.hinh2.garden{width:min(100%,340px)}
+.hinh2 .ln{stroke:#222;stroke-width:2.2;fill:none}
+.hinh2 .grid{stroke:#cfd8ea;stroke-width:1.2}
+.hinh2 .gridhalf{stroke:#e4eaf6;stroke-width:1;stroke-dasharray:4 4}
+.hinh2 text{font-family:inherit;font-size:15px;fill:#222;font-weight:700}
+/* ===== Song ngữ Việt - Anh ===== */
+html[data-lang="vi"] .en{display:none!important}
+html[data-lang="en"] .vi{display:none!important}
+header .hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+header .hd-top h1{text-align:left}
+.lang{display:inline-flex;border:3px solid var(--main);border-radius:14px;overflow:hidden}
+.lg{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:2px 14px;border:none;background:#fff;color:var(--main2);cursor:pointer}
+.lg.on{background:var(--main);color:#fff}
+.tuvung{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.tuvung summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tuvung ul{columns:2 260px;margin:4px 0 8px 18px;padding:0;font-size:19px;line-height:1.6}
+@media(max-width:560px){body{font-size:19px}.bai{padding:10px 12px}.w-xl{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <h1><span class="vi">TOÁN LỚP 5 – TUẦN 34</span><span class="en">GRADE 5 MATH – WEEK 34</span></h1>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lg on" data-l="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lg" data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="tien"><div id="bar"></div></div>
+  <span id="tiendo"></span>
+</header>
+<main>
+<details class="tuvung"><summary><span class="vi">📘 Từ vựng</span><span class="en">📘 Vocabulary</span></summary>
+<ul>
+  <li>biểu đồ cột – bar chart</li>
+  <li>thôn / làng – hamlet / village</li>
+  <li>đoạn que – stick / rod</li>
+  <li>rút ngắn thời gian – shorten the travel time</li>
+  <li>hai chục trứng – two dozen (20) eggs</li>
+  <li>luống hoa / lối đi – flower bed / walkway</li>
+  <li>đoạn ống nước – water pipe</li>
+  <li>tính ngược từ cuối – work backwards</li>
+</ul></details>
+<p class="luuy"><span class="vi">Số thập phân có thể gõ dấu phẩy “,” hoặc dấu chấm “.”. Giờ đồng hồ gõ kiểu “8 giờ 45 phút”, “2 giờ 24 phút chiều” hoặc “14:24”.</span><span class="en">Use “.” or “,” for decimals. Clock times can be typed like “8:45”, “2:24 PM”, or “14:24”.</span></p>
+
+<h2 class="phan"><span class="vi">Phần I. Trắc nghiệm khách quan</span><span class="en">Part I. Objective questions</span></h2>
+<p class="hd"><span class="vi">Điền số hoặc chữ thích hợp vào chỗ trống (Bài 1 đến Bài 4) :</span><span class="en">Fill in each blank with suitable numbers or words (Exercises 1 to 4):</span></p>
+
+<!-- ===== P1 BÀI 1 ===== -->
+<section class="bai" data-bai="p1_b1" data-ten-vi="Phần I - Bài 1" data-ten-en="Part I - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Tổng của số thập phân lớn nhất và số thập phân nhỏ nhất (khác 0) có bốn chữ số ở cả phần nguyên và phần thập phân là :</span><span class="en">The sum of the largest and the smallest non-zero decimal numbers having 4 digits in total (whole and decimal parts) is:</span> <span class="slot" data-id="p1_b1_a" data-kind="text" data-w="s"></span></p>
+</section>
+
+<!-- ===== P1 BÀI 2 ===== -->
+<section class="bai" data-bai="p1_b2" data-ten-vi="Phần I - Bài 2" data-ten-en="Part I - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Hiệu của số thập phân lớn nhất có bốn chữ số và số thập phân nhỏ nhất (khác 0) có năm chữ số ở cả phần nguyên và phần thập phân là :</span><span class="en">The difference between the largest 4-digit decimal number and the smallest non-zero 5-digit decimal number is:</span> <span class="slot" data-id="p1_b2_a" data-kind="text" data-w="s"></span></p>
+</section>
+
+<!-- ===== P1 BÀI 3 ===== -->
+<section class="bai" data-bai="p1_b3" data-ten-vi="Phần I - Bài 3" data-ten-en="Part I - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Biểu đồ dưới đây nói về số chuột diệt được của bốn thôn :</span><span class="en">The bar chart below shows the number of mice caught in four villages:</span></p>
+  <svg class="hinh2" viewBox="0 0 520 265" role="img" aria-label="Biểu đồ số chuột diệt được: Đông 200, Đoài 450, Trung 550, Hạ 350">
+    <text x="12" y="18">(Con chuột)</text>
+    <!-- Y grid & labels: y=225 is 0, 26px per 100 -> y=43 is 700 -->
+    <line class="grid" x1="90" y1="43" x2="465" y2="43"/><text x="82" y="48" text-anchor="end">700</text>
+    <line class="gridhalf" x1="90" y1="56" x2="465" y2="56"/>
+    <line class="grid" x1="90" y1="69" x2="465" y2="69"/><text x="82" y="74" text-anchor="end">600</text>
+    <line class="gridhalf" x1="90" y1="82" x2="465" y2="82"/>
+    <line class="grid" x1="90" y1="95" x2="465" y2="95"/><text x="82" y="100" text-anchor="end">500</text>
+    <line class="gridhalf" x1="90" y1="108" x2="465" y2="108"/>
+    <line class="grid" x1="90" y1="121" x2="465" y2="121"/><text x="82" y="126" text-anchor="end">400</text>
+    <line class="gridhalf" x1="90" y1="134" x2="465" y2="134"/>
+    <line class="grid" x1="90" y1="147" x2="465" y2="147"/><text x="82" y="152" text-anchor="end">300</text>
+    <line class="gridhalf" x1="90" y1="160" x2="465" y2="160"/>
+    <line class="grid" x1="90" y1="173" x2="465" y2="173"/><text x="82" y="178" text-anchor="end">200</text>
+    <line class="gridhalf" x1="90" y1="186" x2="465" y2="186"/>
+    <line class="grid" x1="90" y1="199" x2="465" y2="199"/><text x="82" y="204" text-anchor="end">100</text>
+    <line class="gridhalf" x1="90" y1="212" x2="465" y2="212"/>
+    <text x="82" y="230" text-anchor="end">0</text>
+    <!-- Axes -->
+    <polyline class="ln" points="90,26 90,225 470,225"/>
+    <text x="472" y="230">(Thôn)</text>
+    <!-- Bars -->
+    <rect x="120" y="173" width="44" height="52" fill="#4f8cff" stroke="#222" stroke-width="2"/>
+    <text x="142" y="246" text-anchor="middle">Đông</text>
+    <rect x="205" y="108" width="44" height="117" fill="#37c38a" stroke="#222" stroke-width="2"/>
+    <text x="227" y="246" text-anchor="middle">Đoài</text>
+    <rect x="290" y="82" width="44" height="143" fill="#f08a24" stroke="#222" stroke-width="2"/>
+    <text x="312" y="246" text-anchor="middle">Trung</text>
+    <rect x="375" y="134" width="44" height="91" fill="#8b6fe0" stroke="#222" stroke-width="2"/>
+    <text x="397" y="246" text-anchor="middle">Hạ</text>
+  </svg>
+  <p><span class="vi">Nhìn vào biểu đồ ta thấy :</span><span class="en">From the chart:</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Thôn diệt được nhiều chuột nhất là :</span><span class="en">Village with the most mice caught:</span> <span class="slot" data-id="p1_b3_a" data-kind="text" data-w="s"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Thôn diệt được ít chuột nhất là :</span><span class="en">Village with the fewest mice caught:</span> <span class="slot" data-id="p1_b3_b" data-kind="text" data-w="s"></span></span></div>
+  <div class="dong"><span class="so">c)</span><span><span class="vi">Xếp thứ tự các thôn theo số chuột diệt được từ cao đến thấp là :</span><span class="en">Order the villages from highest to lowest:</span> <span class="slot" data-id="p1_b3_c" data-kind="text" data-w="l" data-ph="Trung ; Đoài ; Hạ ; Đông"></span></span></div>
+  <div class="dong"><span class="so">d)</span><span><span class="vi">Tổng số chuột 4 thôn diệt được là :</span><span class="en">Total mice caught in all 4 villages:</span> <span class="slot" data-id="p1_b3_d" data-kind="text" data-w="m"></span></span></div>
+</section>
+
+<!-- ===== P1 BÀI 4 ===== -->
+<section class="bai" data-bai="p1_b4" data-ten-vi="Phần I - Bài 4" data-ten-en="Part I - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Tổng của hai số thập phân bằng 6, thương của chúng bằng 0,25. Vậy hai số đó là :</span><span class="en">The sum of two decimal numbers is 6 and their quotient is 0.25. Those two numbers are:</span> <span class="slot" data-id="p1_b4_a" data-kind="text" data-w="m" data-ph="1,2 và 4,8"></span></p>
+</section>
+
+<p class="hd"><span class="vi">Khoanh vào chữ đặt trước câu trả lời đúng (Bài 5 đến Bài 8) :</span><span class="en">Choose the letter before the correct answer (Exercises 5 to 8):</span></p>
+
+<!-- ===== P1 BÀI 5 ===== -->
+<section class="bai" data-bai="p1_b5" data-ten-vi="Phần I - Bài 5" data-ten-en="Part I - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Người ta xếp 16 đoạn que, mỗi đoạn dài 3cm, để được hai hình vuông, cạnh của hình này gấp 3 lần cạnh của hình kia. Vậy tổng diện tích hai hình vuông đó là :</span><span class="en">16 sticks of length 3 cm each are arranged into two squares where one side is 3 times the other. The total area of the two squares is:</span></p>
+  <div class="slot" data-id="p1_b5_c" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. 160 cm²</button>
+      <button type="button" class="ch" data-v="B">B. 1440 cm²</button>
+      <button type="button" class="ch" data-v="C">C. 90 cm²</button>
+      <button type="button" class="ch" data-v="D">D. 48 cm²</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== P1 BÀI 6 ===== -->
+<section class="bai" data-bai="p1_b6" data-ten-vi="Phần I - Bài 6" data-ten-en="Part I - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Khi tăng cạnh của khối lập phương 10% thì diện tích toàn phần của khối lập phương đó :</span><span class="en">If the edge of a cube is increased by 10%, its total surface area:</span></p>
+  <div class="slot" data-id="p1_b6_c" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. <span class="vi">Tăng 10%</span><span class="en">Increases by 10%</span></button>
+      <button type="button" class="ch" data-v="B">B. <span class="vi">Tăng 110%</span><span class="en">Increases by 110%</span></button>
+      <button type="button" class="ch" data-v="C">C. <span class="vi">Tăng 21%</span><span class="en">Increases by 21%</span></button>
+      <button type="button" class="ch" data-v="D">D. <span class="vi">Tăng 121%</span><span class="en">Increases by 121%</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== P1 BÀI 7 ===== -->
+<section class="bai" data-bai="p1_b7" data-ten-vi="Phần I - Bài 7" data-ten-en="Part I - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Khi giảm một nửa số đo mỗi cạnh của khối lập phương thì thể tích của khối lập phương đó :</span><span class="en">If each edge of a cube is halved, its volume:</span></p>
+  <div class="slot" data-id="p1_b7_c" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. <span class="vi">Giảm 50%</span><span class="en">Decreases by 50%</span></button>
+      <button type="button" class="ch" data-v="B">B. <span class="vi">Giảm 87,5%</span><span class="en">Decreases by 87.5%</span></button>
+      <button type="button" class="ch" data-v="C">C. <span class="vi">Giảm 12,5%</span><span class="en">Decreases by 12.5%</span></button>
+      <button type="button" class="ch" data-v="D">D. <span class="vi">Giảm 0,125%</span><span class="en">Decreases by 0.125%</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== P1 BÀI 8 ===== -->
+<section class="bai" data-bai="p1_b8" data-ten-vi="Phần I - Bài 8" data-ten-en="Part I - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Muốn rút ngắn thời gian đi trên quãng đường AB 20% thì vận tốc đi trên quãng đường đó :</span><span class="en">To shorten the travel time on road AB by 20%, the speed must:</span></p>
+  <div class="slot" data-id="p1_b8_c" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. <span class="vi">Phải giảm 20%</span><span class="en">Decrease by 20%</span></button>
+      <button type="button" class="ch" data-v="B">B. <span class="vi">Phải tăng 25%</span><span class="en">Increase by 25%</span></button>
+      <button type="button" class="ch" data-v="C">C. <span class="vi">Phải tăng 20%</span><span class="en">Increase by 20%</span></button>
+      <button type="button" class="ch" data-v="D">D. <span class="vi">Phải tăng 125%</span><span class="en">Increase by 125%</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== P1 BÀI 9 ===== -->
+<section class="bai" data-bai="p1_b9" data-ten-vi="Phần I - Bài 9" data-ten-en="Part I - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Số các số chẵn có bốn chữ số khi chia cho 9 dư 2 là :</span><span class="en">How many 4-digit even numbers leave a remainder of 2 when divided by 9?</span> <span class="slot" data-id="p1_b9_a" data-kind="text" data-w="s"></span></p>
+</section>
+
+<h2 class="phan"><span class="vi">Phần II. Tự luận</span><span class="en">Part II. Written problems</span></h2>
+
+<!-- ===== P2 BÀI 1 ===== -->
+<section class="bai" data-bai="p2_b1" data-ten-vi="Phần II - Bài 1" data-ten-en="Part II - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Lúc 8 giờ sáng, một người đi xe đạp khởi hành từ A với vận tốc 14 km/giờ về phía B. Nửa giờ sau, một người đi xe máy đuổi theo với vận tốc 42 km/giờ. Biết rằng quãng đường AB dài 30km. Hỏi :</span><span class="en">At 8:00 AM, a cyclist leaves A at 14 km/h toward B (AB = 30 km). Half an hour later, a motorcyclist follows at 42 km/h. Find:</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Lúc mấy giờ thì hai xe gặp nhau ?</span><span class="en">What time do they meet?</span> <span class="slot" data-id="p2_b1_a" data-kind="text" data-w="m"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Chỗ gặp nhau cách A bao xa ?</span><span class="en">How far from A do they meet?</span> <span class="slot" data-id="p2_b1_b" data-kind="text" data-w="s"></span></span></div>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b1_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 2 ===== -->
+<section class="bai" data-bai="p2_b2" data-ten-vi="Phần II - Bài 2" data-ten-en="Part II - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Tại một địa điểm C trên quãng đường AB và cách A 160km, lúc 12 giờ trưa, một ô tô khởi hành với vận tốc 60 km/giờ đi về phía A và một xe tải khởi hành với vận tốc 45 km/giờ đi về hướng B. Hỏi lúc mấy giờ thì khoảng cách giữa hai xe bằng 252km ? Biết rằng quãng đường AB dài 300km.</span><span class="en">At 12:00 noon from C (160 km from A on AB, AB = 300 km), a car leaves toward A at 60 km/h and a truck leaves toward B at 45 km/h. At what time are they 252 km apart?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b2_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b2_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 3 ===== -->
+<section class="bai" data-bai="p2_b3" data-ten-vi="Phần II - Bài 3" data-ten-en="Part II - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Một cửa hàng có 340 tấn gạo. Trong tuần đầu bán được 35% số gạo trong kho. Tuần thứ hai bán được 62% số gạo còn lại. Hỏi trong kho còn lại bao nhiêu tấn gạo ?</span><span class="en">A store has 340 tons of rice. In the first week, 35% is sold; in the second week, 62% of the remaining rice is sold. How many tons of rice remain?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b3_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b3_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 4 ===== -->
+<section class="bai" data-bai="p2_b4" data-ten-vi="Phần II - Bài 4" data-ten-en="Part II - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Nhà Hương nuôi một đàn gà. Lần đầu mẹ bán</span><span class="en">Huong's family raises chickens. First, Mom sold</span> <span class="frac"><span class="nu">1</span><span class="de">3</span></span> <span class="vi">đàn gà, lần thứ hai mẹ bán</span><span class="en">of the flock; second, she sold</span> <span class="frac"><span class="nu">2</span><span class="de">5</span></span> <span class="vi">số gà còn lại thì trong nhà còn 36 con. Hỏi lúc đầu đàn gà nhà Hương có bao nhiêu con ?</span><span class="en">of the remaining chickens, leaving 36 chickens. How many chickens were there originally?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b4_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b4_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 5 ===== -->
+<section class="bai" data-bai="p2_b5" data-ten-vi="Phần II - Bài 5" data-ten-en="Part II - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Dì Út đi chợ bán trứng. Lần thứ nhất bán một nửa số trứng, lần thứ hai bán một nửa số trứng còn lại thì còn hai chục trứng. Hỏi lúc đầu dì Út mang bao nhiêu quả trứng ra chợ bán ?</span><span class="en">Aunt Ut sells eggs at the market. First she sells half the eggs, then half of the remaining eggs, leaving 20 eggs (hai chục). How many eggs did she bring originally?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b5_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b5_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 6 ===== -->
+<section class="bai" data-bai="p2_b6" data-ten-vi="Phần II - Bài 6" data-ten-en="Part II - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Một khu vườn trồng hoa có chu vi 80m, chiều dài gấp rưỡi chiều rộng. Người ta chia khu vườn thành 4 luống hoa, phần còn lại là lối đi (như hình vẽ). Biết lối đi rộng nửa mét. Tính diện tích phần trồng hoa.</span><span class="en">A flower garden has a perimeter of 80 m and length 1.5× its width. It is divided into 4 rectangular flower beds surrounded by 0.5 m wide walkways as shown. Find the total area of the flower beds.</span></p>
+  <svg class="hinh2 garden" viewBox="0 0 320 190" role="img" aria-label="Khu vườn chia 4 luống hoa và lối đi xung quanh">
+    <rect class="ln" x="12" y="12" width="296" height="166" fill="#fff"/>
+    <rect x="28" y="28" width="54" height="134" fill="#dff3e4" stroke="#222" stroke-width="2"/>
+    <rect x="98" y="28" width="54" height="134" fill="#dff3e4" stroke="#222" stroke-width="2"/>
+    <rect x="168" y="28" width="54" height="134" fill="#dff3e4" stroke="#222" stroke-width="2"/>
+    <rect x="238" y="28" width="54" height="134" fill="#dff3e4" stroke="#222" stroke-width="2"/>
+  </svg>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b6_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b6_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 7 ===== -->
+<section class="bai" data-bai="p2_b7" data-ten-vi="Phần II - Bài 7" data-ten-en="Part II - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Cô Mai mua 8kg gạo tẻ và 5kg gạo nếp hết 186 000 đồng. Một lần khác, cô mua 4kg gạo tẻ và 7kg gạo nếp cùng loại hết 174 000 đồng. Tính giá tiền 1kg gạo mỗi loại.</span><span class="en">Ms. Mai buys 8 kg of regular rice and 5 kg of sticky rice for 186 000 VND. Another time she buys 4 kg of regular rice and 7 kg of sticky rice for 174 000 VND. Find the price per kg of each type.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b7_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso">
+    <span><span class="vi">Gạo tẻ:</span><span class="en">Regular rice:</span> <span class="slot" data-id="p2_b7_te" data-kind="text" data-w="m"></span></span>
+    <span><span class="vi">Gạo nếp:</span><span class="en">Sticky rice:</span> <span class="slot" data-id="p2_b7_nep" data-kind="text" data-w="m"></span></span>
+  </div>
+</section>
+
+<!-- ===== P2 BÀI 8 ===== -->
+<section class="bai" data-bai="p2_b8" data-ten-vi="Phần II - Bài 8" data-ten-en="Part II - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Một tốp thợ dùng 13 đoạn ống nước gồm hai loại : dài 5m và dài 8m để lắp đặt một đoạn đường ống dài 77m. Hỏi người thợ phải dùng mỗi loại bao nhiêu ống để khi lắp đặt không phải cắt một ống nào ?</span><span class="en">Workers use 13 water pipes of two lengths — 5 m and 8 m — to lay a 77 m pipeline without cutting any pipe. How many pipes of each length are used?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b8_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso">
+    <span><span class="vi">Loại 8m:</span><span class="en">8 m pipes:</span> <span class="slot" data-id="p2_b8_8" data-kind="text" data-w="s"></span></span>
+    <span><span class="vi">Loại 5m:</span><span class="en">5 m pipes:</span> <span class="slot" data-id="p2_b8_5" data-kind="text" data-w="s"></span></span>
+  </div>
+</section>
+
+<!-- ===== P2 BÀI 9 ===== -->
+<section class="bai" data-bai="p2_b9" data-ten-vi="Phần II - Bài 9" data-ten-en="Part II - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Ba bạn Cúc, Huệ và Đào mỗi người có một số kẹo. Sau khi Cúc cho Huệ số kẹo bằng số kẹo Huệ có, Huệ cho Đào số kẹo bằng số kẹo Đào có và Đào lại cho Cúc bằng số kẹo còn lại của Cúc thì mỗi bạn đều có 16 chiếc kẹo. Hỏi lúc đầu mỗi bạn có mấy chiếc kẹo ?</span><span class="en">Cuc, Hue, and Dao each have some candies. After Cuc doubles Hue's candies, Hue doubles Dao's candies, and Dao doubles Cuc's remaining candies, each has 16 candies. How many candies did each have initially?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b9_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="ab">
+    <span><span class="vi">Cúc :</span><span class="en">Cuc:</span> <span class="slot" data-id="p2_b9_cuc" data-kind="text" data-w="xs"></span></span>
+    <span><span class="vi">Huệ :</span><span class="en">Hue:</span> <span class="slot" data-id="p2_b9_hue" data-kind="text" data-w="xs"></span></span>
+    <span><span class="vi">Đào :</span><span class="en">Dao:</span> <span class="slot" data-id="p2_b9_dao" data-kind="text" data-w="xs"></span></span>
+  </div>
+</section>
+
+<div class="hanh">
+  <button class="btn nop" id="btnNop" type="button"><span class="vi">Nộp bài</span><span class="en">Submit</span></button>
+  <button class="btn lam" id="btnLam" type="button"><span class="vi">Làm lại</span><span class="en">Start over</span></button>
+  <button class="btn phu" id="btnPhu" type="button" hidden><span class="vi">Chế độ ba mẹ</span><span class="en">Parent mode</span></button>
+</div>
+<div id="ketqua"></div>
+</main>
+
+<!-- ================= SCRIPT 1: DỮ LIỆU + HÀM CHẤM ================= -->
+<script id="logic">
+var KEY_STORE = "baitap_l5_tuan34";
+var LANG_KEY = "baitap_lang";
+var MA_BA_ME = "1234";
+
+var U_KM  = ["km","ki-lô-mét","ki lo met","kilometre","kilometres","kilometer","kilometers"];
+var U_M2  = ["m2","m²","mét vuông","met vuong","sq m"];
+var U_TAN = ["tấn","tan","ton","tons","tonne","tonnes"];
+var U_D   = ["đồng","dong","vnd","đ","d"];
+var U_KEO = ["chiếc","chiec","cái","cai","kẹo","keo","candy","candies","piece","pieces"];
+
+var ANSWER_KEY = {
+  p1_b1_a:{kieu:"val",val:999.901,hien:"999,901",hienEn:"999.901"},
+  p1_b2_a:{kieu:"val",val:999.8999,hien:"999,8999",hienEn:"999.8999"},
+  p1_b3_a:{kieu:"doc",chapnhan:["trung","thon trung","trung village"],hien:["Trung","Trung"]},
+  p1_b3_b:{kieu:"doc",chapnhan:["dong","thon dong","dong village"],hien:["Đông","Dong"]},
+  p1_b3_c:{kieu:"order_list",keys:["trung","doai","ha","dong"],show:"Trung ; Đoài ; Hạ ; Đông",showEn:"Trung ; Doai ; Ha ; Dong"},
+  p1_b3_d:{kieu:"dapso_dec",so:1550,donvi:["con","con chuột","con chuot","chuột","chuot","mice","mouse"],hien:["1550 con chuột","1550 mice"],optUnit:true},
+  p1_b4_a:{kieu:"valset_dec",vals:[1.2,4.8],show:"1,2 và 4,8",showEn:"1.2 and 4.8"},
+  p1_b5_c:{kieu:"chon",dapan:"C"},
+  p1_b6_c:{kieu:"chon",dapan:"C"},
+  p1_b7_c:{kieu:"chon",dapan:"B"},
+  p1_b8_c:{kieu:"chon",dapan:"B"},
+  p1_b9_a:{kieu:"dapso_dec",so:500,donvi:["số","so","number","numbers"],hien:["500 số","500 numbers"],optUnit:true},
+  p2_b1_a:{kieu:"clock",alts:[[8,45]],hien:"8 giờ 45 phút",hienEn:"8:45 AM"},
+  p2_b1_b:{kieu:"dapso_dec",so:10.5,donvi:U_KM,hien:["10,5 km","10.5 km"]},
+  p2_b2_ds:{kieu:"clock",alts:[[2,24],[14,24]],hien:"2 giờ 24 phút chiều (14 giờ 24 phút)",hienEn:"2:24 PM (14:24)"},
+  p2_b3_ds:{kieu:"dapso_dec",so:83.98,donvi:U_TAN,hien:["83,98 tấn","83.98 tons"]},
+  p2_b4_ds:{kieu:"dapso_dec",so:90,donvi:["con","con gà","con ga","chicken","chickens"],hien:["90 con gà","90 chickens"]},
+  p2_b5_ds:{kieu:"dapso_dec",so:80,donvi:["quả","qua","trứng","trung","egg","eggs"],hien:["80 quả trứng","80 eggs"]},
+  p2_b6_ds:{kieu:"dapso_dec",so:322.5,donvi:U_M2,hien:["322,5 m²","322.5 m²"]},
+  p2_b7_te:{kieu:"dapso_dec",so:12000,donvi:U_D,hien:["12 000 đồng","12 000 VND"]},
+  p2_b7_nep:{kieu:"dapso_dec",so:18000,donvi:U_D,hien:["18 000 đồng","18 000 VND"]},
+  p2_b8_8:{kieu:"dapso_dec",so:4,donvi:["ống","ong","đoạn","doan","pipe","pipes"],hien:["4 ống","4 pipes"]},
+  p2_b8_5:{kieu:"dapso_dec",so:9,donvi:["ống","ong","đoạn","doan","pipe","pipes"],hien:["9 ống","9 pipes"]},
+  p2_b9_cuc:{kieu:"dapso_dec",so:22,donvi:U_KEO,hien:["22 chiếc","22 candies"],optUnit:true},
+  p2_b9_hue:{kieu:"dapso_dec",so:14,donvi:U_KEO,hien:["14 chiếc","14 candies"],optUnit:true},
+  p2_b9_dao:{kieu:"dapso_dec",so:12,donvi:U_KEO,hien:["12 chiếc","12 candies"],optUnit:true}
+};
+
+var ANSWER_NOTES = {
+  p1_b3:[
+    "Đông: 200 con ; Đoài: 450 con ; Trung: 550 con ; Hạ: 350 con. Tổng: 200 + 450 + 550 + 350 = 1550 (con chuột).",
+    "Dong: 200, Doai: 450, Trung: 550, Ha: 350 → Total = 1550 mice."
+  ],
+  p1_b9:[
+    "Các số chẵn có 4 chữ số chia 9 dư 2 lập thành dãy cách đều 18: 1010 ; 1028 ; ... ; 9992 → (9992 – 1010) : 18 + 1 = 500 (số).",
+    "Sequence 1010, 1028, ..., 9992 → (9992 − 1010) ÷ 18 + 1 = 500 numbers."
+  ],
+  p2_b3:[
+    "Sau tuần 1 còn: 340 × (100% – 35%) = 221 (tấn). Sau tuần 2 còn: 221 × (100% – 62%) = 83,98 (tấn).",
+    "Remaining = 340 × 65% × 38% = 83.98 tons."
+  ],
+  p2_b4:[
+    "Sau lần 1 còn 2/3 đàn gà. Lần 2 bán 2/5 × 2/3 = 4/15 đàn gà ⇒ phân số chỉ 36 con là 2/3 – 4/15 = 2/5 đàn gà ⇒ lúc đầu có 36 : 2/5 = 90 (con gà).",
+    "36 chickens = 2/5 of original flock ⇒ 36 ÷ (2/5) = 90 chickens."
+  ],
+  p2_b5:[
+    "Hai chục = 20 quả. Sau lần 1 còn 20 × 2 = 40 quả ⇒ lúc đầu có 40 × 2 = 80 (quả trứng).",
+    "20 × 2 × 2 = 80 eggs."
+  ],
+  p2_b9:[
+    "Tính ngược từ cuối (khi mỗi bạn có 16 chiếc): Trước khi Đào cho Cúc: Cúc có 8, Đào có 24, Huệ có 16. Trước khi Huệ cho Đào: Đào có 12, Huệ có 28, Cúc có 8. Trước khi Cúc cho Huệ: Huệ có 14, Cúc có 22, Đào có 12.",
+    "Working backwards: (16, 16, 16) ← (8, 16, 24) ← (8, 28, 12) ← Cuc: 22, Hue: 14, Dao: 12."
+  ]
+};
+
+var HAS_KEY = Object.keys(ANSWER_KEY).length > 0;
+
+function getLang(){ return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi"; }
+function bi(vi, en){ return '<span class="vi">' + vi + '</span><span class="en">' + en + '</span>'; }
+function tx(vi, en){ return getLang() === "en" ? en : vi; }
+function numOf(v){ var n = Number(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEn(x){ return (Math.round(numOf(x) * 2) / 2).toString(); }
+function fmtVi(x){ return fmtEn(x).replace(".", ","); }
+
+var S = {v:{}, att:{}};
+try {
+  var raw = localStorage.getItem(KEY_STORE);
+  if (raw) { S = JSON.parse(raw); if (!S.v) S.v = {}; if (!S.att) S.att = {}; }
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY_STORE, JSON.stringify(S)); } catch (e) {} }
+
+function nfc(s){ return (s||"").toString().normalize("NFC"); }
+function cleanText(s){ return nfc(s).toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim(); }
+function noAccent(s){ return cleanText(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d"); }
+function joinThousands(s){
+  var r = nfc(s);
+  while (/\d[\s.]\d{3}(?!\d)/.test(r)) r = r.replace(/(\d)[\s.](\d{3})(?!\d)/g, "$1$2");
+  return r;
+}
+function parseNumVal(s){
+  var t = nfc(s).trim().replace(/[;]+$/,"").trim();
+  var dec = t.replace(/\s/g,"");
+  if (dec.indexOf(",") >= 0) dec = dec.replace(/\./g,"").replace(",",".");
+  if (/^\d+(\.\d+)?$/.test(dec)) return Number(dec);
+  return null;
+}
+function extractDecNums(s){
+  var t = joinThousands(s);
+  var ms = t.match(/\d+(?:[.,]\d+)?/g) || [];
+  return ms.map(function(x){ return Number(x.replace(",",".")); });
+}
+function parseClockHM(s){
+  var t = noAccent(s);
+  var m = t.match(/(\d{1,2})\s*(?:gio|h)\s*kem\s*(\d{1,2})/);
+  if (m) return [Number(m[1]) - 1, 60 - Number(m[2])];
+  m = t.match(/(\d{1,2})\s*(?::|gio|h)\s*(\d{1,2})/);
+  if (m) return [Number(m[1]), Number(m[2])];
+  m = t.match(/(\d{1,2})\s*(?:gio|h|pm|am)/);
+  if (m) return [Number(m[1]), 0];
+  return null;
+}
+
+function fmtAns(k, lang){
+  var en = lang === "en";
+  switch (k.kieu){
+    case "val": case "clock": return en ? (k.hienEn || k.hien) : k.hien;
+    case "valset_dec": case "order_list": return en ? (k.showEn || k.show) : k.show;
+    case "doc": case "dapso_dec": return en ? k.hien[1] : k.hien[0];
+    default: return k.dapan;
+  }
+}
+
+function gradeCell(id){
+  var k = ANSWER_KEY[id]; if (!k) return null;
+  var val = (S.v[id] || "").toString();
+  if (!val.trim()) return {st:"trong", sc:0};
+  var ok = false, low, na, nums, v;
+  switch (k.kieu){
+    case "val":
+      v = parseNumVal(val);
+      return (v !== null && Math.abs(v - k.val) < 1e-9) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "valset_dec":
+      nums = extractDecNums(val);
+      if (nums.length !== k.vals.length) return {st:"sai",sc:0};
+      var exp = k.vals.slice().sort(function(a,b){ return a - b; });
+      nums.sort(function(a,b){ return a - b; });
+      for (var i = 0; i < exp.length; i++){ if (Math.abs(nums[i] - exp[i]) > 1e-9) return {st:"sai",sc:0}; }
+      return {st:"dung",sc:1};
+    case "order_list":
+      na = noAccent(val).replace(/\bthon\b/g," ");
+      var parts = na.split(/[,;>\-\/]+|\s+/).filter(Boolean);
+      ok = (parts.length === k.keys.length && k.keys.every(function(w, idx){ return parts[idx] === w; }));
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "doc":
+      na = noAccent(val).replace(/[-,()]/g," ").replace(/\s+/g," ").trim();
+      ok = k.chapnhan.some(function(c){ return noAccent(c) === na; });
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "chon":
+      return val === k.dapan ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "clock":
+      var hm = parseClockHM(val);
+      if (!hm) return {st:"sai",sc:0};
+      ok = k.alts.some(function(p){ return p[0] === hm[0] && p[1] === hm[1]; });
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dapso_dec":
+      low = cleanText(val); na = noAccent(val);
+      nums = extractDecNums(val);
+      var okNum = nums.some(function(x){ return Math.abs(x - k.so) < 1e-9; });
+      var okDv = k.optUnit || !k.donvi || !k.donvi.length || k.donvi.some(function(u){ return low.indexOf(cleanText(u)) >= 0 || na.indexOf(noAccent(u)) >= 0; });
+      if (okNum && okDv) return {st:"dung",sc:1};
+      if (okNum) return {st:"gan",sc:0.5,msg:["Đúng số rồi, nhớ ghi đơn vị nhé!","The number is right, remember the unit!"]};
+      return {st:"sai",sc:0};
+  }
+  return {st:"sai",sc:0};
+}
+</script>
+
+<!-- ================= SCRIPT 2: GIAO DIỆN ================= -->
+<script>
+(function(){
+  var SL = {};
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bai"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lg"));
+  var phu = document.getElementById("btnPhu");
+
+  function refreshPhuBtn(){
+    var on = document.body.classList.contains("phuhuynh");
+    phu.innerHTML = on ? bi("Tắt chế độ ba mẹ", "Exit parent mode") : bi("Chế độ ba mẹ", "Parent mode");
+  }
+  function applyLang(l, persist){
+    var h = document.documentElement;
+    h.setAttribute("data-lang", l); h.setAttribute("lang", l);
+    langBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+    updateProgress(); refreshPhuBtn();
+  }
+  langBtns.forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.l, true); }); });
+
+  function setVal(id, v){
+    S.v[id] = v; save();
+    var s = SL[id]; if (s) clearMark(s);
+    updateProgress();
+  }
+  function clearMark(s){
+    s.classList.remove("ok","gan","sai");
+    var m = s.querySelector(".mk"); if (m) m.innerHTML = "";
+  }
+  function showMark(s, r){
+    clearMark(s);
+    var m = s.querySelector(".mk"); if (!m || !r) return;
+    var msg = r.msg ? "<small>" + bi(r.msg[0], r.msg[1]) + "</small>" : "";
+    if (r.st === "dung"){ s.classList.add("ok"); m.textContent = "✔"; }
+    else if (r.st === "gan"){ s.classList.add("gan"); m.innerHTML = "⚠" + msg; }
+    else if (r.st === "sai"){ s.classList.add("sai"); m.innerHTML = "✘" + msg; }
+  }
+
+  slots.forEach(function(slot){
+    var id = slot.dataset.id, kind = slot.dataset.kind;
+    SL[id] = slot;
+    if (kind === "text"){
+      var i = document.createElement("input");
+      i.type = "text"; i.className = "in w-" + (slot.dataset.w || "m");
+      i.setAttribute("autocomplete","off"); i.setAttribute("autocapitalize","off"); i.spellcheck = false;
+      if (slot.dataset.ph) i.placeholder = slot.dataset.ph;
+      if (slot.dataset.num) i.inputMode = "numeric";
+      i.value = S.v[id] || "";
+      i.addEventListener("input", function(){ setVal(id, i.value); });
+      slot.appendChild(i);
+    } else if (kind === "ta"){
+      var t = document.createElement("textarea");
+      t.className = "ta"; t.rows = +(slot.dataset.rows || 4); t.spellcheck = false;
+      t.value = S.v[id] || "";
+      t.addEventListener("input", function(){ setVal(id, t.value); });
+      slot.appendChild(t);
+    } else if (kind === "ds"){
+      ["Đ","S"].forEach(function(l){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dsb"; b.dataset.v = l;
+        b.innerHTML = bi(l, l === "Đ" ? "T" : "F");
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === l ? "" : l); sync(slot); });
+        slot.appendChild(b);
+      });
+      sync(slot);
+    } else if (kind === "choice"){
+      Array.prototype.forEach.call(slot.querySelectorAll(".ch"), function(b){
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === b.dataset.v ? "" : b.dataset.v); sync(slot); });
+      });
+      sync(slot);
+    }
+    var mk = document.createElement("span"); mk.className = "mk"; slot.appendChild(mk);
+    if (ANSWER_KEY[id]){
+      var da = document.createElement("span"); da.className = "dapan-slot";
+      da.innerHTML = bi("Đáp án: " + fmtAns(ANSWER_KEY[id], "vi"), "Answer: " + fmtAns(ANSWER_KEY[id], "en"));
+      slot.appendChild(da);
+    }
+  });
+
+  function sync(slot){
+    var id = slot.dataset.id, v = S.v[id] || "";
+    Array.prototype.forEach.call(slot.querySelectorAll(".dsb,.ch"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+  }
+
+  function updateProgress(){
+    var all = slots.filter(function(s){ return !s.dataset.nocount; });
+    var done = all.filter(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; }).length;
+    document.getElementById("bar").style.width = (all.length ? done*100/all.length : 0) + "%";
+    document.getElementById("tiendo").innerHTML = bi("Đã làm " + done + " / " + all.length + " ô", "Done " + done + " / " + all.length + " boxes");
+  }
+
+  function keyedSlots(card){ return Array.prototype.slice.call(card.querySelectorAll(".slot")).filter(function(s){ return ANSWER_KEY[s.dataset.id]; }); }
+  function checkCard(card){
+    var r = {sc:0, n:0, wrong:0, empty:0, near:0};
+    keyedSlots(card).forEach(function(s){
+      var g = gradeCell(s.dataset.id); showMark(s, g);
+      r.n++; r.sc += g.sc;
+      if (g.st === "sai") r.wrong++; else if (g.st === "trong") r.empty++; else if (g.st === "gan") r.near++;
+    });
+    return r;
+  }
+
+  cards.forEach(function(card){
+    var bai = card.dataset.bai, n = keyedSlots(card).length;
+    var note = ANSWER_NOTES[bai];
+    if (note){ var dn = document.createElement("div"); dn.className = "dapan-note"; dn.innerHTML = bi("Đáp án: " + note[0], "Answer: " + note[1]); card.appendChild(dn); }
+    if (!HAS_KEY || !n) return;
+    var f = document.createElement("div"); f.className = "chan";
+    f.innerHTML = '<button type="button" class="btn kt">' + bi("Kiểm tra", "Check") + '</button>' +
+                  '<button type="button" class="btn phu xem" hidden>' + bi("Xem đáp án", "Show answer") + '</button><span class="tb"></span>';
+    card.appendChild(f);
+    var tb = f.querySelector(".tb"), xem = f.querySelector(".xem");
+    f.querySelector(".kt").addEventListener("click", function(){
+      var r = checkCard(card);
+      var giai = card.querySelector(".giai") ? bi(" Ba mẹ xem lại phần bài giải nhé.", " Parents, please check the solution.") : "";
+      if (!r.wrong && !r.empty && !r.near){ tb.style.color = "#1e9e5a"; tb.innerHTML = bi("Giỏi quá! Đúng hết rồi 🎉", "Great job! All correct 🎉") + giai; return; }
+      S.att[bai] = (S.att[bai] || 0) + 1; save();
+      tb.style.color = "#c0392b";
+      if (r.empty) tb.innerHTML = bi("Em còn ô chưa điền nhé!", "Some boxes are still empty!");
+      else if (!r.wrong) tb.innerHTML = bi("Gần đúng rồi, xem dấu ⚠ nhé!", "Almost there, look at the ⚠ marks!");
+      else tb.innerHTML = S.att[bai] >= 2 ? bi("Vẫn còn chỗ chưa đúng. Bấm “Xem đáp án” nhé.", "Still some mistakes. Tap “Show answer”.")
+                                           : bi("Thử lại nhé! Có chỗ chưa đúng.", "Try again! Something isn't right yet.");
+      if (S.att[bai] >= 2){ xem.hidden = false; }
+    });
+    xem.addEventListener("click", function(){ card.classList.add("lo"); });
+    if ((S.att[bai] || 0) >= 2) xem.hidden = false;
+  });
+
+  function dstr(iso){ var d = new Date(iso); return bi(d.toLocaleString("vi-VN"), d.toLocaleString("en-GB")); }
+  document.getElementById("btnNop").addEventListener("click", function(){
+    var box = document.getElementById("ketqua"), html = "", tong = 0, diem = 0, chuaLam = 0, reviewList = [], rows = [];
+    cards.forEach(function(card){
+      var ten = bi(card.dataset.tenVi, card.dataset.tenEn), ks = keyedSlots(card);
+      if (HAS_KEY && ks.length){
+        var r = checkCard(card); tong += r.n; diem += r.sc; chuaLam += r.empty;
+        var icon = (r.sc === r.n) ? "✔" : (r.sc === 0 ? "✘" : "⚠");
+        rows.push("<li>" + ten + ": " + bi(fmtVi(r.sc) + "/" + r.n, fmtEn(r.sc) + "/" + r.n) + " " + icon +
+                  (r.empty ? " " + bi("(còn " + r.empty + " ô chưa điền)", "(" + r.empty + " empty)") : "") + "</li>");
+      } else {
+        var any = Array.prototype.slice.call(card.querySelectorAll(".slot")).some(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; });
+        if (HAS_KEY) reviewList.push(ten + (any ? "" : bi(" (chưa làm)", " (not done)")));
+        else rows.push("<li>" + ten + ": " + (any ? bi("đã làm", "done") : bi("chưa làm", "not done")) + "</li>");
+      }
+    });
+    var truoc = []; try { truoc = JSON.parse(localStorage.getItem(KEY_STORE + "_ketqua") || "[]"); } catch (e) {}
+    if (HAS_KEY){
+      var tl = tong ? diem/tong : 0;
+      var khen = tl >= 0.9 ? bi("Tuyệt vời! 🎉", "Excellent! 🎉")
+               : (tl >= 0.6 ? bi("Giỏi lắm! Cố gắng thêm nhé 👍", "Well done! Keep going 👍")
+                            : bi("Cố gắng lên, em xem lại các bài chưa đúng nhé 💪", "Keep trying, look at the exercises that are not right yet 💪"));
+      html += "<h2>" + bi("Kết quả", "Results") + "</h2><p class='diem'>" +
+              bi("Điểm: " + fmtVi(diem) + " / " + tong + " ô", "Score: " + fmtEn(diem) + " / " + tong + " boxes") + " &nbsp; " + khen + "</p>";
+      if (chuaLam) html += "<p>" + bi("Còn " + chuaLam + " ô chưa điền.", chuaLam + " boxes are still empty.") + "</p>";
+      html += "<ul>" + rows.join("") + "</ul>";
+      if (reviewList.length) html += "<p class='small'>" + bi("Ba mẹ xem lại cùng bé (không chấm tự động): ", "Parents, please review with your child (not auto-graded): ") + reviewList.join("; ") + ".</p>";
+      if (truoc.length){
+        html += "<p class='small'>" + bi("Các lần nộp trước: ", "Previous submissions: ") + truoc.slice(-3).map(function(x){
+          var d = x.iso ? dstr(x.iso) : (x.t || "");
+          return d + " – " + bi(fmtVi(x.diem) + "/" + x.tong, fmtEn(x.diem) + "/" + x.tong);
+        }).join(" | ") + "</p>";
+      }
+      truoc.push({iso:new Date().toISOString(), diem:diem, tong:tong});
+      try { localStorage.setItem(KEY_STORE + "_ketqua", JSON.stringify(truoc.slice(-20))); } catch (e) {}
+    } else {
+      html += "<h2>" + bi("Bài đã làm", "Work done") + "</h2><ul>" + rows.join("") + "</ul>";
+    }
+    box.innerHTML = html; box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("btnLam").addEventListener("click", function(){
+    if (confirm(tx("Em có chắc muốn xóa hết bài làm để làm lại không?", "Are you sure you want to erase all your work and start over?"))){
+      S = {v:{}, att:{}}; save(); location.reload();
+    }
+  });
+
+  if (HAS_KEY){ phu.hidden = false; }
+  phu.addEventListener("click", function(){
+    if (document.body.classList.contains("phuhuynh")){ document.body.classList.remove("phuhuynh"); refreshPhuBtn(); return; }
+    var m = prompt(tx("Nhập mã của ba mẹ:", "Enter the parents' code:"));
+    if (m === MA_BA_ME){ document.body.classList.add("phuhuynh"); refreshPhuBtn(); }
+    else if (m !== null) alert(tx("Mã chưa đúng.", "Wrong code."));
+  });
+
+  applyLang(getLang(), false);
+})();
+</script>
+</body>
+</html>
