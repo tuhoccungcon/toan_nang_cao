@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập toán lớp 4 - Tuần 9 / Grade 4 Math - Week 9</title>
+<script>/* nhớ ngôn ngữ đã chọn, chạy sớm để không bị nháy */try{var l=localStorage.getItem("baitap_lang");if(l==="en"||l==="vi"){document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);}}catch(e){}</script>
+<style>
+/* ===== Giao diện chung ===== */
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2b3a;--main:#4f8cff;--main2:#2f6fe0;--ok:#1e9e5a;--warn:#d99a00;--bad:#d9434e;--line:#cfd8ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:21px;line-height:1.75;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--main);padding:6px 14px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+header h1{margin:0;font-size:28px;text-align:center;color:var(--main2)}
+.tien{height:14px;background:#e7edf9;border-radius:99px;overflow:hidden;margin-top:4px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#37c38a);transition:width .3s}
+#tiendo{display:block;text-align:center;font-size:16px;color:#556}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+.luuy{font-size:16px;color:#667;text-align:center;margin:6px 0 0}
+h2.phan{margin:26px 0 6px;font-size:26px;color:#1b3a8c}
+p.hd{margin:12px 2px 8px;font-weight:700;font-style:italic}
+.bai{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(79,140,255,.12)}
+.bai h3{margin:0 0 4px;font-size:22px;color:#1b3a8c}
+.bai p{margin:4px 0}
+.dong{margin:6px 0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px}
+.dong .so{font-weight:700;min-width:28px}
+.dong > .so + span{flex:1 1 240px;min-width:0}
+.blk{display:block}
+/* ===== Ô nhập ===== */
+.slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;vertical-align:middle}
+.slot.blk{display:flex;width:100%}
+.in,.ta{font:inherit;font-size:22px;border:none;border-bottom:3px dashed #8aa4d6;background:#f4f8ff;border-radius:8px 8px 0 0;padding:2px 8px;color:#143;outline:none}
+.in:focus,.ta:focus{background:#e6f0ff;border-bottom-color:var(--main2)}
+.w-xs{width:72px;text-align:center}.w-s{width:110px}.w-m{width:170px}.w-l{width:300px;max-width:100%}.w-xl{width:540px;max-width:100%}
+.ta{width:100%;border:2px dashed #8aa4d6;border-radius:12px;padding:8px 10px;line-height:1.5;resize:vertical}
+.giai label,.dapso{font-weight:700}
+.giai{margin-top:8px}
+.dapso{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dsb,.ch{font:inherit;cursor:pointer;border:3px solid #9db4e3;background:#fff;color:#234;border-radius:12px;min-width:52px;min-height:52px;padding:2px 12px}
+.dsb.on{background:#fff0b8;border-color:#e0a100;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choices.row{flex-direction:row;flex-wrap:wrap;gap:10px}
+.ch{text-align:left;border-radius:14px;padding:4px 16px;border-color:#cdd8f0}
+.ch.on{border:4px solid #e0334c;border-radius:999px;background:#fff1f3;font-weight:700}
+/* ===== Dấu chấm điểm ===== */
+.mk{font-weight:700;font-size:22px}
+.mk small{font-size:15px;font-weight:400;margin-left:4px}
+.slot.ok .in,.slot.ok .ta{border-color:var(--ok);background:#e8f8ef}.slot.ok .mk{color:var(--ok)}
+.slot.gan .in,.slot.gan .ta{border-color:var(--warn);background:#fff8e1}.slot.gan .mk{color:var(--warn)}
+.slot.sai .in,.slot.sai .ta{border-color:var(--bad);background:#fdeceb}.slot.sai .mk{color:var(--bad)}
+.slot.ok .dsb.on,.slot.ok .ch.on{outline:3px solid var(--ok)}
+.slot.sai .dsb.on,.slot.sai .ch.on{outline:3px solid var(--bad)}
+.dapan-slot,.dapan-note{display:none;color:#0b6b3a;background:#e6f7ee;border-radius:8px;padding:0 8px;font-size:18px;font-weight:600}
+.dapan-note{padding:6px 10px;margin-top:8px}
+body.phuhuynh .dapan-slot,.bai.lo .dapan-slot{display:inline-block}
+body.phuhuynh .dapan-note,.bai.lo .dapan-note{display:block}
+/* ===== Nút bấm ===== */
+.btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:14px;padding:8px 20px;min-height:52px;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--main2)}
+.btn.phu{background:#8a93a8;box-shadow:0 4px 0 #6b748a}
+.btn.nop{background:#25b36b;box-shadow:0 4px 0 #168a50;font-size:24px;padding:10px 30px}
+.btn.lam{background:#f08a24;box-shadow:0 4px 0 #c46c10}
+.btn[hidden]{display:none}
+.chan{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{font-size:18px;font-weight:600}
+.hanh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+#ketqua{display:none;background:#fff;border:3px solid #25b36b;border-radius:18px;padding:12px 20px;margin:14px 0}
+#ketqua h2{margin:4px 0;color:#168a50}
+#ketqua .diem{font-size:28px;font-weight:700}
+#ketqua ul{margin:6px 0 6px 22px;padding:0;font-size:19px}
+.small{font-size:17px;color:#556}
+/* ===== Hình vẽ ===== */
+.hinh{max-width:100%;height:auto;display:block;margin:8px 0;border:1.5px solid #e2e8f5;border-radius:10px;background:#fff;padding:6px}
+.hinh2{width:min(100%,260px);height:auto;margin:6px 0;display:block}
+.hinh2 text{font-family:inherit;font-size:17px;fill:#222}
+.hinh2 .lb{font-weight:700;font-size:19px}
+.hinh2 .ln{stroke:#222;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ngang{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.cauhoi{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+/* ===== Song ngữ Việt - Anh ===== */
+html[data-lang="vi"] .en{display:none!important}
+html[data-lang="en"] .vi{display:none!important}
+header .hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+header .hd-top h1{text-align:left}
+.lang{display:inline-flex;border:3px solid var(--main);border-radius:14px;overflow:hidden}
+.lg{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:2px 14px;border:none;background:#fff;color:var(--main2);cursor:pointer}
+.lg.on{background:var(--main);color:#fff}
+.tuvung{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.tuvung summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tuvung ul{columns:2 260px;margin:4px 0 8px 18px;padding:0;font-size:19px;line-height:1.6}
+@media(max-width:560px){body{font-size:19px}.bai{padding:10px 12px}.w-xl{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <h1><span class="vi">TOÁN LỚP 4 – TUẦN 9</span><span class="en">GRADE 4 MATH – WEEK 9</span></h1>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lg on" data-l="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lg" data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="tien"><div id="bar"></div></div>
+  <span id="tiendo"></span>
+</header>
+<main>
+<details class="tuvung"><summary><span class="vi">📘 Từ vựng</span><span class="en">📘 Vocabulary</span></summary>
+<ul>
+  <li>song song – parallel</li>
+  <li>vuông góc – perpendicular</li>
+  <li>cặp đoạn thẳng song song – pair of parallel segments</li>
+  <li>chu vi – perimeter</li>
+  <li>diện tích – area</li>
+  <li>hình vuông – square</li>
+  <li>hình chữ nhật – rectangle</li>
+  <li>tấm biển / viền nhôm – signboard / aluminium frame</li>
+  <li>đoạn dây thép – steel wire</li>
+  <li>số liền trước / số liền sau – predecessor / successor</li>
+  <li>số tròn chục – round-ten number (multiple of 10)</li>
+  <li>que diêm – matchstick</li>
+</ul></details>
+<p class="luuy"><span class="vi">Số lớn có thể gõ liền hoặc có dấu cách hàng nghìn (vd: 1089999 hoặc 1 089 999). Khi liệt kê nhiều cạnh, viết cách nhau bằng dấu phẩy hoặc dấu chấm phẩy.</span><span class="en">Large numbers can be typed with or without spaces (e.g. 1089999 or 1 089 999). Separate multiple segments with commas or semicolons.</span></p>
+
+<h2 class="phan"><span class="vi">Phần I. Trắc nghiệm khách quan</span><span class="en">Part I. Objective questions</span></h2>
+
+<section class="bai" data-bai="p1_b1" data-ten-vi="Phần I - Bài 1" data-ten-en="Part I - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Trong hình dưới đây :</span><span class="en">In the figure below:</span></p>
+  <img class="hinh" src="data:image/png;base64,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" alt="Hình chữ nhật ABCD có MN và HK" style="max-width:380px">
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Cạnh AB song song với các cạnh :</span><span class="en">Side AB is parallel to segments:</span> <span class="slot" data-id="p1_b1_a" data-kind="text" data-w="l"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Cạnh MN vuông góc với các cạnh :</span><span class="en">Segment MN is perpendicular to sides:</span> <span class="slot" data-id="p1_b1_b" data-kind="text" data-w="m"></span></span></div>
+  <div class="dong"><span class="so">c)</span><span><span class="vi">Cạnh AD vuông góc với các cạnh :</span><span class="en">Side AD is perpendicular to segments:</span> <span class="slot" data-id="p1_b1_c" data-kind="text" data-w="l"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b2" data-ten-vi="Phần I - Bài 2" data-ten-en="Part I - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Khoanh vào chữ đặt trước câu trả lời đúng. Hình bên có :</span><span class="en">Choose the letter before the correct answer. The figure below has:</span></p>
+  <div class="ngang">
+    <div class="slot" data-id="p1_b2_c" data-kind="choice">
+      <div class="choices">
+        <button type="button" class="ch" data-v="A"><span class="vi">A. 2 cặp đoạn thẳng song song</span><span class="en">A. 2 pairs of parallel segments</span></button>
+        <button type="button" class="ch" data-v="B"><span class="vi">B. 3 cặp đoạn thẳng song song</span><span class="en">B. 3 pairs of parallel segments</span></button>
+        <button type="button" class="ch" data-v="C"><span class="vi">C. 4 cặp đoạn thẳng song song</span><span class="en">C. 4 pairs of parallel segments</span></button>
+      </div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình bài 2" style="max-width:250px">
+  </div>
+</section>
+
+<section class="bai" data-bai="p1_b3" data-ten-vi="Phần I - Bài 3" data-ten-en="Part I - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Khi cộng 10 000 với một số tự nhiên ta được kết quả bằng hiệu của 10 000 và số tự nhiên đó. Vậy số tự nhiên đó là</span><span class="en">When adding 10 000 and a natural number, the sum equals the difference of 10 000 and that natural number. That natural number is</span> <span class="slot" data-id="p1_b3_c" data-kind="text" data-w="xs" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b4" data-ten-vi="Phần I - Bài 4" data-ten-en="Part I - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Đúng ghi Đ, sai ghi S vào ô trống. Cho 8 mảnh gỗ hình vuông có kích thước như nhau. Người ta ghép 4 mảnh để được một hình vuông và bốn mảnh còn lại để được hình chữ nhật.</span><span class="en">Choose T (True) or F (False). Given 8 identical square wooden pieces: 4 pieces are joined to form a square, and the other 4 pieces are joined to form a rectangle.</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Chu vi của hình vuông tạo thành bằng chu vi của hình chữ nhật tạo thành.</span><span class="en">The perimeter of the square equals the perimeter of the rectangle.</span> &nbsp;<span class="slot" data-id="p1_b4_a" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Chu vi của hình vuông tạo thành nhỏ hơn chu vi của hình chữ nhật tạo thành.</span><span class="en">The perimeter of the square is smaller than the perimeter of the rectangle.</span> &nbsp;<span class="slot" data-id="p1_b4_b" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">c)</span><span><span class="vi">Chu vi của hình vuông tạo thành lớn hơn chu vi của hình chữ nhật tạo thành.</span><span class="en">The perimeter of the square is greater than the perimeter of the rectangle.</span> &nbsp;<span class="slot" data-id="p1_b4_c" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">d)</span><span><span class="vi">Diện tích của hình vuông tạo thành bằng diện tích của hình chữ nhật tạo thành.</span><span class="en">The area of the square equals the area of the rectangle.</span> &nbsp;<span class="slot" data-id="p1_b4_d" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">e)</span><span><span class="vi">Diện tích của hình vuông tạo thành lớn hơn diện tích của hình chữ nhật tạo thành.</span><span class="en">The area of the square is greater than the area of the rectangle.</span> &nbsp;<span class="slot" data-id="p1_b4_e" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">g)</span><span><span class="vi">Diện tích của hình vuông tạo thành nhỏ hơn diện tích của hình chữ nhật tạo thành.</span><span class="en">The area of the square is smaller than the area of the rectangle.</span> &nbsp;<span class="slot" data-id="p1_b4_g" data-kind="ds"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b5" data-ten-vi="Phần I - Bài 5" data-ten-en="Part I - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Gấp một đoạn dây thép dài 1m 6dm để được một hình chữ nhật có chiều dài hơn chiều rộng 2dm. Diện tích của hình chữ nhật nói trên là</span><span class="en">Bend a 1 m 6 dm steel wire into a rectangle whose length is 2 dm longer than its width. The area of that rectangle is</span> <span class="slot" data-id="p1_b5_c" data-kind="text" data-w="s" data-num="1"></span> cm².</p>
+</section>
+
+<section class="bai" data-bai="p1_b6" data-ten-vi="Phần I - Bài 6" data-ten-en="Part I - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Khoanh vào chữ đặt trước câu trả lời đúng :</span><span class="en">Choose the letter before the correct answer:</span></p>
+  <p><b>1.</b> <span class="vi">16 tấn 2 yến bằng :</span><span class="en">16 tonnes 2 yến equals:</span></p>
+  <div class="slot" data-id="p1_b6_1" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. 162 kg</button>
+      <button type="button" class="ch" data-v="B">B. 1620 kg</button>
+      <button type="button" class="ch" data-v="C">C. 16 002 kg</button>
+      <button type="button" class="ch" data-v="D">D. 16 020 kg</button>
+    </div>
+  </div>
+  <p class="cauhoi"><b>2.</b> <span class="vi">25 tạ 8 yến bằng :</span><span class="en">25 quintals 8 yến equals:</span></p>
+  <div class="slot" data-id="p1_b6_2" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. 258 kg</button>
+      <button type="button" class="ch" data-v="B">B. 25 008 kg</button>
+      <button type="button" class="ch" data-v="C">C. 2508 kg</button>
+      <button type="button" class="ch" data-v="D">D. 2580 kg</button>
+    </div>
+  </div>
+  <p class="cauhoi"><b>3.</b> <span class="vi">5 giờ 25 giây bằng :</span><span class="en">5 hours 25 seconds equals:</span></p>
+  <div class="slot" data-id="p1_b6_3" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A"><span class="vi">A. 525 giây</span><span class="en">A. 525 seconds</span></button>
+      <button type="button" class="ch" data-v="B"><span class="vi">B. 325 giây</span><span class="en">B. 325 seconds</span></button>
+      <button type="button" class="ch" data-v="C"><span class="vi">C. 18 025 giây</span><span class="en">C. 18 025 seconds</span></button>
+      <button type="button" class="ch" data-v="D"><span class="vi">D. 75 giây</span><span class="en">D. 75 seconds</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="bai" data-bai="p1_b7" data-ten-vi="Phần I - Bài 7" data-ten-en="Part I - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Tổng của số liền trước số lớn nhất có sáu chữ số khác nhau và số liền sau của số nhỏ nhất có sáu chữ số khác nhau là</span><span class="en">The sum of the number before the largest six-digit number with different digits and the number after the smallest six-digit number with different digits is</span> <span class="slot" data-id="p1_b7_c" data-kind="text" data-w="m" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b8" data-ten-vi="Phần I - Bài 8" data-ten-en="Part I - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Hiệu của số liền trước số lớn nhất có sáu chữ số khác nhau có hàng nghìn bằng 9 và số liền trước của số nhỏ nhất có sáu chữ số khác nhau là</span><span class="en">The difference between the number before the largest six-digit number with different digits whose thousands digit is 9 and the number before the smallest six-digit number with different digits is</span> <span class="slot" data-id="p1_b8_c" data-kind="text" data-w="m" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b9" data-ten-vi="Phần I - Bài 9" data-ten-en="Part I - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Áp dụng quy luật của các số hình A để điền số thích hợp thay cho dấu ? trong hình B :</span><span class="en">Apply the rule of the numbers in Figure A to find the two ? numbers in Figure B:</span></p>
+  <div class="ngang">
+    <svg class="hinh2" viewBox="0 0 240 225" role="img" aria-label="Triangle A">
+      <polygon class="ln" points="120,34 38,180 202,180"/>
+      <text x="120" y="24" text-anchor="middle" class="lb">5</text>
+      <text x="120" y="68" text-anchor="middle" class="lb">12</text>
+      <text x="120" y="132" text-anchor="middle" class="lb">60</text>
+      <text x="68" y="170" text-anchor="middle" class="lb">20</text>
+      <text x="176" y="170" text-anchor="middle" class="lb">4</text>
+      <text x="20" y="198" text-anchor="middle" class="lb">3</text>
+      <text x="220" y="198" text-anchor="middle" class="lb">15</text>
+      <text x="120" y="216" text-anchor="middle" class="lb">A</text>
+    </svg>
+    <svg class="hinh2" viewBox="0 0 240 225" role="img" aria-label="Triangle B">
+      <polygon class="ln" points="120,34 38,180 202,180"/>
+      <text x="120" y="24" text-anchor="middle" class="lb">4</text>
+      <text x="120" y="68" text-anchor="middle" class="lb">20</text>
+      <text x="120" y="132" text-anchor="middle" class="lb">80</text>
+      <text x="68" y="170" text-anchor="middle" class="lb" fill="#d9434e">?</text>
+      <text x="174" y="170" text-anchor="middle" class="lb">16</text>
+      <text x="20" y="198" text-anchor="middle" class="lb">8</text>
+      <text x="218" y="198" text-anchor="middle" class="lb" fill="#d9434e">?</text>
+      <text x="120" y="216" text-anchor="middle" class="lb">B</text>
+    </svg>
+  </div>
+  <div class="dong"><span><span class="vi">Số ở góc trong bên trái (?) :</span><span class="en">Inner bottom-left (?):</span> <span class="slot" data-id="p1_b9_in" data-kind="text" data-w="xs" data-num="1"></span> &nbsp;;&nbsp; <span class="vi">số ở góc ngoài bên phải (?) :</span><span class="en">outer bottom-right (?):</span> <span class="slot" data-id="p1_b9_out" data-kind="text" data-w="xs" data-num="1"></span></span></div>
+</section>
+
+<h2 class="phan"><span class="vi">Phần II. Tự luận</span><span class="en">Part II. Written problems</span></h2>
+
+<section class="bai" data-bai="p2_b1" data-ten-vi="Phần II - Bài 1" data-ten-en="Part II - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Một mảnh bìa hình chữ nhật có chu vi 60cm, chiều rộng kém chiều dài 4cm. Tìm diện tích mảnh bìa đó.</span><span class="en">A rectangular piece of cardboard has a perimeter of 60 cm, and its width is 4 cm shorter than its length. Find the area of the cardboard.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b1_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b1_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b2" data-ten-vi="Phần II - Bài 2" data-ten-en="Part II - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Một tấm biển hình chữ nhật có diện tích 300cm² và chiều dài gấp 3 lần chiều rộng. Hỏi cần bao nhiêu đề-xi-mét nhôm để viền xung quanh tấm biển đó ?</span><span class="en">A rectangular signboard has an area of 300 cm², and its length is 3 times its width. How many decimetres of aluminium strip are needed to frame around the signboard?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b2_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b2_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b3" data-ten-vi="Phần II - Bài 3" data-ten-en="Part II - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Tìm một hình vuông có số đo chu vi bằng số đo diện tích của hình đó.</span><span class="en">Find a square whose perimeter value equals its area value.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b3_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Cạnh hình vuông bằng :</span><span class="en">Side length of the square:</span> <span class="slot" data-id="p2_b3_ds" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">(đơn vị độ dài)</span><span class="en">(units)</span></div>
+</section>
+
+<section class="bai" data-bai="p2_b4" data-ten-vi="Phần II - Bài 4" data-ten-en="Part II - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Tìm các cặp đoạn thẳng song song trong hình dưới đây :</span><span class="en">Find all pairs of parallel line segments in the figure below:</span></p>
+  <svg class="hinh2" viewBox="0 0 320 175" style="max-width:320px" role="img" aria-label="Parallel segments MN, AB, DC, EH">
+    <line class="ln" x1="40" y1="22" x2="280" y2="22"/>
+    <rect class="ln" x="40" y="50" width="240" height="75"/>
+    <line class="ln" x1="40" y1="153" x2="280" y2="153"/>
+    <text x="16" y="28" class="lb">M</text><text x="290" y="28" class="lb">N</text>
+    <text x="18" y="56" class="lb">A</text><text x="290" y="56" class="lb">B</text>
+    <text x="18" y="130" class="lb">D</text><text x="290" y="130" class="lb">C</text>
+    <text x="18" y="159" class="lb">E</text><text x="290" y="159" class="lb">H</text>
+  </svg>
+  <p class="small"><span class="vi">(Bài này máy không chấm tự động. Ba mẹ xem lại cùng bé, đáp án có ở chế độ ba mẹ.)</span><span class="en">(This exercise is not auto-graded. Parents, please review it with your child; the answer is in parent mode.)</span></p>
+  <div class="giai"><label><span class="vi">Các cặp đoạn thẳng song song :</span><span class="en">Pairs of parallel segments:</span></label><span class="slot blk" data-id="p2_b4_giai" data-kind="ta" data-rows="3"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b5" data-ten-vi="Phần II - Bài 5" data-ten-en="Part II - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Có hai đoạn dây đều dài 32cm. Người thợ gấp đoạn thứ nhất thành một hình vuông, đoạn thứ hai thành một hình chữ nhật có chiều dài hơn chiều rộng 4cm. Hỏi hình nào có diện tích lớn hơn ? Lớn hơn bao nhiêu xăng-ti-mét vuông ?</span><span class="en">Two wires are each 32 cm long. A worker bends the first wire into a square and the second into a rectangle whose length is 4 cm longer than its width. Which shape has the greater area, and by how many square centimetres?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b5_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Hình lớn hơn :</span><span class="en">Larger shape:</span> <span class="slot" data-id="p2_b5_a" data-kind="text" data-w="m"></span> &nbsp;;&nbsp; <span class="vi">lớn hơn :</span><span class="en">greater by:</span> <span class="slot" data-id="p2_b5_b" data-kind="text" data-w="s"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b6" data-ten-vi="Phần II - Bài 6" data-ten-en="Part II - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Trong hình bên, có :</span><span class="en">In the figure below, how many:</span></p>
+  <div class="ngang">
+    <div style="flex:1 1 260px">
+      <div class="dong"><span class="so">a)</span><span><span class="vi">Bao nhiêu hình vuông ?</span><span class="en">Squares?</span> <span class="slot" data-id="p2_b6_a" data-kind="text" data-w="xs" data-num="1"></span></span></div>
+      <div class="dong"><span class="so">b)</span><span><span class="vi">Bao nhiêu hình chữ nhật (không phải hình vuông) ?</span><span class="en">Non-square rectangles?</span> <span class="slot" data-id="p2_b6_b" data-kind="text" data-w="xs" data-num="1"></span></span></div>
+    </div>
+    <svg class="hinh2" viewBox="0 0 220 195" style="max-width:210px" role="img" aria-label="2x2 square grid 4cm each">
+      <g class="ln">
+        <rect x="65" y="15" width="130" height="130"/>
+        <line x1="130" y1="15" x2="130" y2="145"/>
+        <line x1="65" y1="80" x2="195" y2="80"/>
+      </g>
+      <text x="12" y="54">4cm</text>
+      <text x="12" y="118">4cm</text>
+      <text x="80" y="172">4cm</text>
+      <text x="145" y="172">4cm</text>
+    </svg>
+  </div>
+</section>
+
+<section class="bai" data-bai="p2_b7" data-ten-vi="Phần II - Bài 7" data-ten-en="Part II - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Tìm tổng chu vi và tổng diện tích các hình vuông tạo thành trong hình vẽ của bài 6.</span><span class="en">Find the sum of the perimeters and the sum of the areas of all squares formed in the figure of Exercise 6.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b7_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Tổng chu vi :</span><span class="en">Total perimeter:</span> <span class="slot" data-id="p2_b7_a" data-kind="text" data-w="m"></span> &nbsp;;&nbsp; <span class="vi">tổng diện tích :</span><span class="en">total area:</span> <span class="slot" data-id="p2_b7_b" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b8" data-ten-vi="Phần II - Bài 8" data-ten-en="Part II - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Khi cộng hai số tự nhiên, do sơ suất, một học sinh đã chép nhầm dấu cộng thành dấu trừ nên được kết quả bằng 1240. Tìm hai số đó, biết rằng kết quả của phép tính đúng bằng 14 080.</span><span class="en">When adding two natural numbers, a pupil mistakenly copied + as – and got 1240. Find the two numbers, given that the correct sum is 14 080.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b8_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Hai số đó là :</span><span class="en">The two numbers are:</span> <span class="slot" data-id="p2_b8_a" data-kind="text" data-w="s" data-num="1"></span> <span class="vi">và</span><span class="en">and</span> <span class="slot" data-id="p2_b8_b" data-kind="text" data-w="s" data-num="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b9" data-ten-vi="Phần II - Bài 9" data-ten-en="Part II - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Có bao nhiêu số tròn chục có bốn chữ số ?</span><span class="en">How many four-digit round-ten numbers (multiples of 10) are there?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b9_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b9_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b10" data-ten-vi="Phần II - Bài 10" data-ten-en="Part II - Exercise 10">
+  <p><b><span class="vi">Bài 10. Trò chơi bốc diêm :</span><span class="en">Exercise 10. Matchstick game:</span></b> <span class="vi">Trên bàn có 40 que diêm, hai người chơi, mỗi người lần lượt lấy từ 1 đến 5 que, ai lấy được que cuối cùng là người thắng cuộc. Nếu bạn muốn thắng cuộc thì phải chọn đi trước hay đi sau ? Chiến thuật chơi như thế nào ?</span><span class="en">There are 40 matchsticks on the table. Two players take turns taking 1 to 5 sticks each; whoever takes the last stick wins. If you want to win, should you go first or second? What is the winning strategy?</span></p>
+  <p class="small"><span class="vi">(Bài này máy không chấm tự động. Ba mẹ xem lại cùng bé, đáp án có ở chế độ ba mẹ.)</span><span class="en">(This exercise is not auto-graded. Parents, please review it with your child; the answer is in parent mode.)</span></p>
+  <div class="giai"><label><span class="vi">Bài làm</span><span class="en">Your work</span></label><span class="slot blk" data-id="p2_b10_giai" data-kind="ta" data-rows="4"></span></div>
+</section>
+
+<div class="hanh">
+  <button class="btn nop" id="btnNop" type="button"><span class="vi">Nộp bài</span><span class="en">Submit</span></button>
+  <button class="btn lam" id="btnLam" type="button"><span class="vi">Làm lại</span><span class="en">Start over</span></button>
+  <button class="btn phu" id="btnPhu" type="button" hidden><span class="vi">Chế độ ba mẹ</span><span class="en">Parent mode</span></button>
+</div>
+<div id="ketqua"></div>
+</main>
+
+<!-- ================= SCRIPT 1: DỮ LIỆU + HÀM CHẤM ================= -->
+<script id="logic">
+var KEY_STORE = "baitap_l4_tuan09";
+var LANG_KEY = "baitap_lang";
+var MA_BA_ME = "1234";
+
+var ANSWER_KEY = {
+  p1_b1_a:{kieu:"seglist",set:["MN","HK","DC"]},
+  p1_b1_b:{kieu:"seglist",set:["AD","BC"]},
+  p1_b1_c:{kieu:"seglist",set:["AB","MN","HK","DC"]},
+  p1_b2_c:{kieu:"chon",dapan:"C"},
+  p1_b3_c:{kieu:"so",dapan:"0"},
+  p1_b4_a:{kieu:"dungsai",dapan:"S"},
+  p1_b4_b:{kieu:"dungsai",dapan:"Đ"},
+  p1_b4_c:{kieu:"dungsai",dapan:"S"},
+  p1_b4_d:{kieu:"dungsai",dapan:"Đ"},
+  p1_b4_e:{kieu:"dungsai",dapan:"S"},
+  p1_b4_g:{kieu:"dungsai",dapan:"S"},
+  p1_b5_c:{kieu:"so",dapan:"1500"},
+  p1_b6_1:{kieu:"chon",dapan:"D"},
+  p1_b6_2:{kieu:"chon",dapan:"D"},
+  p1_b6_3:{kieu:"chon",dapan:"C"},
+  p1_b7_c:{kieu:"so",dapan:"1089999",hien:"1 089 999"},
+  p1_b8_c:{kieu:"so",dapan:"777309",hien:"777 309"},
+  p1_b9_in:{kieu:"so",dapan:"10"},
+  p1_b9_out:{kieu:"so",dapan:"5"},
+  p2_b1_ds:{kieu:"dapso",tu:[],so:"221",donvi:["cm2","cm²","xăng-ti-mét vuông","square cm","sq cm"],hien:["221 cm²","221 cm²"]},
+  p2_b2_ds:{kieu:"dapso",tu:[],so:"8",donvi:["dm","đề-xi-mét","de-xi-met","decimeter","decimeters","decimetre","decimetres"],hien:["8 dm","8 dm"]},
+  p2_b3_ds:{kieu:"so",dapan:"4"},
+  p2_b5_a:{kieu:"chu",dapan:"hình vuông",en:["square","the square"],them:["vuông"]},
+  p2_b5_b:{kieu:"dapso",tu:[],so:"4",donvi:["cm2","cm²","xăng-ti-mét vuông","square cm","sq cm"],hien:["4 cm²","4 cm²"]},
+  p2_b6_a:{kieu:"so",dapan:"5"},
+  p2_b6_b:{kieu:"so",dapan:"4"},
+  p2_b7_a:{kieu:"dapso",tu:[],so:"96",donvi:["cm","xăng-ti-mét","centimeter","centimeters","centimetre","centimetres"],hien:["96 cm","96 cm"]},
+  p2_b7_b:{kieu:"dapso",tu:[],so:"128",donvi:["cm2","cm²","xăng-ti-mét vuông","square cm","sq cm"],hien:["128 cm²","128 cm²"]},
+  p2_b8_a:{kieu:"soset",set:[7660,6420],show:"7660",nhom:"p2b8"},
+  p2_b8_b:{kieu:"soset",set:[7660,6420],show:"6420",nhom:"p2b8"},
+  p2_b9_ds:{kieu:"dapso",tu:[],so:"900",donvi:["số","so","number","numbers"],hien:["900 số","900 numbers"]}
+};
+
+var ANSWER_NOTES = {
+  p1_b9:["Quy luật: Tích của hai số kề mỗi đỉnh bằng số ở giữa (8 × 10 = 80; 5 × 16 = 80).","Rule: The product of the two numbers at each vertex equals the center number (8 × 10 = 80; 5 × 16 = 80)."],
+  p2_b2:["Gợi ý: Chia tấm biển thành 3 hình vuông bằng nhau, mỗi hình có diện tích 100cm² ⇒ cạnh 10cm. Chiều rộng 10cm, chiều dài 30cm ⇒ chu vi = (10 + 30) × 2 = 80cm = 8dm.","Hint: Divide the signboard into 3 equal squares of area 100 cm² each ⇒ side 10 cm. Width = 10 cm, length = 30 cm ⇒ perimeter = 80 cm = 8 dm."],
+  p2_b4:["Các cặp đoạn thẳng song song: AB // DC, AB // EH, MN // AB, MN // DC, MN // EH, DC // EH, AD // BC (tổng cộng 7 cặp).","Pairs of parallel segments: AB // DC, AB // EH, MN // AB, MN // DC, MN // EH, DC // EH, AD // BC (7 pairs in total)."],
+  p2_b10:["Để chắc thắng: ta phải chọn đi trước. Chiến thuật: Lần đầu lấy 4 que; mỗi lần sau lấy (6 – số que đối phương vừa lấy).","To be sure to win, go first. Strategy: First take 4 sticks; on each later turn, take (6 minus the number of sticks the opponent just took)."]
+};
+
+var HAS_KEY = Object.keys(ANSWER_KEY).length > 0;
+
+function getLang(){ return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi"; }
+function bi(vi, en){ return '<span class="vi">' + vi + '</span><span class="en">' + en + '</span>'; }
+function tx(vi, en){ return getLang() === "en" ? en : vi; }
+function numOf(v){ var n = Number(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEn(x){ return (Math.round(numOf(x) * 2) / 2).toString(); }
+function fmtVi(x){ return fmtEn(x).replace(".", ","); }
+
+var S = {v:{}, att:{}};
+try {
+  var raw = localStorage.getItem(KEY_STORE);
+  if (raw) { S = JSON.parse(raw); if (!S.v) S.v = {}; if (!S.att) S.att = {}; }
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY_STORE, JSON.stringify(S)); } catch (e) {} }
+
+function nfc(s){ return (s||"").toString().normalize("NFC"); }
+function cleanText(s){ return nfc(s).toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim(); }
+function noAccent(s){ return cleanText(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d"); }
+function joinThousands(s){
+  var r = nfc(s);
+  while (/\d[\s.]\d{3}(?!\d)/.test(r)) r = r.replace(/(\d)[\s.](\d{3})(?!\d)/g, "$1$2");
+  return r;
+}
+function normSegList(s){
+  var t = noAccent(s).replace(/cac doan thang|doan thang|cac canh|doan|canh|segments|segment|sides|side|va|and/g," ").toUpperCase();
+  var parts = t.match(/[A-Z]{2}/g) || [];
+  return parts.map(function(p){ return p[0] > p[1] ? p[1] + p[0] : p; });
+}
+
+function fmtAns(k, lang){
+  var en = lang === "en";
+  switch (k.kieu){
+    case "so": return k.hien || k.dapan;
+    case "soset": return k.show;
+    case "seglist": return k.set.join("; ");
+    case "chu": return en && k.en && k.en.length ? k.en[0] : k.dapan;
+    case "dungsai": return en ? (k.dapan === "Đ" ? "T" : "F") : k.dapan;
+    case "dapso":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      var u = (k.donvi && k.donvi.length) ? (en ? k.donvi[k.donvi.length - 1] : k.donvi[0]) : "";
+      return k.so + (u ? " " + u : "");
+    default: return k.dapan;
+  }
+}
+
+function gradeCell(id){
+  var k = ANSWER_KEY[id]; if (!k) return null;
+  var val = (S.v[id] || "").toString();
+  if (!val.trim()) return {st:"trong", sc:0};
+  var ok = false, t, low, na, nums, okNum, okTu, okDv, acc;
+  switch (k.kieu){
+    case "so":
+      t = joinThousands(val).replace(/\s/g,"").replace(/^[xy]=/i,"").replace(/[.,;]+$/,"");
+      ok = (/^\d+$/.test(t) && /^\d+$/.test(k.dapan)) ? Number(t) === Number(k.dapan) : cleanText(t) === cleanText(k.dapan);
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "soset":
+      t = joinThousands(val).replace(/\s/g,"").replace(/[.,;]+$/,"");
+      if (!/^\d+$/.test(t)) return {st:"sai",sc:0};
+      var nv = Number(t);
+      if (k.set.indexOf(nv) < 0) return {st:"sai",sc:0};
+      var ks = Object.keys(ANSWER_KEY);
+      for (var i = 0; i < ks.length && ks[i] !== id; i++){
+        var o = ANSWER_KEY[ks[i]];
+        if (o.kieu === "soset" && o.nhom === k.nhom){
+          var ov = joinThousands(S.v[ks[i]] || "").replace(/\s/g,"").replace(/[.,;]+$/,"");
+          if (/^\d+$/.test(ov) && Number(ov) === nv)
+            return {st:"sai",sc:0,msg:["Số này trùng với ô trước!","Same number as the previous box!"]};
+        }
+      }
+      return {st:"dung",sc:1};
+    case "seglist":
+      var got = normSegList(val);
+      var exp = k.set.map(function(p){ return p[0] > p[1] ? p[1] + p[0] : p; });
+      var uniq = got.filter(function(x,idx){ return got.indexOf(x) === idx; });
+      return (uniq.length === got.length && got.length === exp.length && exp.every(function(x){ return got.indexOf(x) >= 0; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "chu":
+      acc = [k.dapan].concat(k.en || []).concat(k.them || []);
+      if (acc.some(function(a){ return cleanText(val) === cleanText(a); })) return {st:"dung",sc:1};
+      if ([k.dapan].concat(k.them || []).some(function(a){ return noAccent(val) === noAccent(a); })) return {st:"gan",sc:0.5,msg:["Đúng chữ rồi, nhớ gõ dấu nhé!","The word is right, remember the accent marks!"]};
+      return {st:"sai",sc:0};
+    case "dungsai": case "chon":
+      return val === k.dapan ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dapso":
+      low = cleanText(val); na = noAccent(val);
+      nums = (joinThousands(val).match(/\d+/g) || []).map(Number);
+      okNum = nums.indexOf(Number(k.so)) >= 0;
+      okTu = (k.tu || []).every(function(gr){ return gr.some(function(w){ return low.indexOf(cleanText(w)) >= 0 || na.indexOf(noAccent(w)) >= 0; }); });
+      okDv = !k.donvi || !k.donvi.length || k.donvi.some(function(u){ return low.indexOf(cleanText(u)) >= 0 || na.indexOf(noAccent(u)) >= 0; });
+      if (okNum && okTu && okDv) return {st:"dung",sc:1};
+      if (okNum && okTu) return {st:"gan",sc:0.5,msg:["Đúng số rồi, nhớ ghi đơn vị nhé!","The number is right, remember the unit!"]};
+      return {st:"sai",sc:0};
+  }
+  return {st:"sai",sc:0};
+}
+</script>
+
+<!-- ================= SCRIPT 2: GIAO DIỆN ================= -->
+<script>
+(function(){
+  var SL = {};
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bai"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lg"));
+  var phu = document.getElementById("btnPhu");
+
+  function refreshPhuBtn(){
+    var on = document.body.classList.contains("phuhuynh");
+    phu.innerHTML = on ? bi("Tắt chế độ ba mẹ", "Exit parent mode") : bi("Chế độ ba mẹ", "Parent mode");
+  }
+  function applyLang(l, persist){
+    var h = document.documentElement;
+    h.setAttribute("data-lang", l); h.setAttribute("lang", l);
+    langBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+    updateProgress(); refreshPhuBtn();
+  }
+  langBtns.forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.l, true); }); });
+
+  function setVal(id, v){
+    S.v[id] = v; save();
+    var s = SL[id]; if (s) clearMark(s);
+    updateProgress();
+  }
+  function clearMark(s){
+    s.classList.remove("ok","gan","sai");
+    var m = s.querySelector(".mk"); if (m) m.innerHTML = "";
+  }
+  function showMark(s, r){
+    clearMark(s);
+    var m = s.querySelector(".mk"); if (!m || !r) return;
+    var msg = r.msg ? "<small>" + bi(r.msg[0], r.msg[1]) + "</small>" : "";
+    if (r.st === "dung"){ s.classList.add("ok"); m.textContent = "✔"; }
+    else if (r.st === "gan"){ s.classList.add("gan"); m.innerHTML = "⚠" + msg; }
+    else if (r.st === "sai"){ s.classList.add("sai"); m.innerHTML = "✘" + msg; }
+  }
+
+  slots.forEach(function(slot){
+    var id = slot.dataset.id, kind = slot.dataset.kind;
+    SL[id] = slot;
+    if (kind === "text"){
+      var i = document.createElement("input");
+      i.type = "text"; i.className = "in w-" + (slot.dataset.w || "m");
+      i.setAttribute("autocomplete","off"); i.setAttribute("autocapitalize","off"); i.spellcheck = false;
+      if (slot.dataset.ph) i.placeholder = slot.dataset.ph;
+      if (slot.dataset.num) i.inputMode = "numeric";
+      i.value = S.v[id] || "";
+      i.addEventListener("input", function(){ setVal(id, i.value); });
+      slot.appendChild(i);
+    } else if (kind === "ta"){
+      var t = document.createElement("textarea");
+      t.className = "ta"; t.rows = +(slot.dataset.rows || 4); t.spellcheck = false;
+      t.value = S.v[id] || "";
+      t.addEventListener("input", function(){ setVal(id, t.value); });
+      slot.appendChild(t);
+    } else if (kind === "ds"){
+      ["Đ","S"].forEach(function(l){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dsb"; b.dataset.v = l;
+        b.innerHTML = bi(l, l === "Đ" ? "T" : "F");
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === l ? "" : l); sync(slot); });
+        slot.appendChild(b);
+      });
+      sync(slot);
+    } else if (kind === "choice"){
+      Array.prototype.forEach.call(slot.querySelectorAll(".ch"), function(b){
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === b.dataset.v ? "" : b.dataset.v); sync(slot); });
+      });
+      sync(slot);
+    }
+    var mk = document.createElement("span"); mk.className = "mk"; slot.appendChild(mk);
+    if (ANSWER_KEY[id]){
+      var da = document.createElement("span"); da.className = "dapan-slot";
+      da.innerHTML = bi("Đáp án: " + fmtAns(ANSWER_KEY[id], "vi"), "Answer: " + fmtAns(ANSWER_KEY[id], "en"));
+      slot.appendChild(da);
+    }
+  });
+
+  function sync(slot){
+    var id = slot.dataset.id, v = S.v[id] || "";
+    Array.prototype.forEach.call(slot.querySelectorAll(".dsb,.ch"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+  }
+
+  function updateProgress(){
+    var all = slots.filter(function(s){ return !s.dataset.nocount; });
+    var done = all.filter(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; }).length;
+    document.getElementById("bar").style.width = (all.length ? done*100/all.length : 0) + "%";
+    document.getElementById("tiendo").innerHTML = bi("Đã làm " + done + " / " + all.length + " ô", "Done " + done + " / " + all.length + " boxes");
+  }
+
+  function keyedSlots(card){ return Array.prototype.slice.call(card.querySelectorAll(".slot")).filter(function(s){ return ANSWER_KEY[s.dataset.id]; }); }
+  function checkCard(card){
+    var r = {sc:0, n:0, wrong:0, empty:0, near:0};
+    keyedSlots(card).forEach(function(s){
+      var g = gradeCell(s.dataset.id); showMark(s, g);
+      r.n++; r.sc += g.sc;
+      if (g.st === "sai") r.wrong++; else if (g.st === "trong") r.empty++; else if (g.st === "gan") r.near++;
+    });
+    return r;
+  }
+
+  cards.forEach(function(card){
+    var bai = card.dataset.bai, n = keyedSlots(card).length;
+    var note = ANSWER_NOTES[bai];
+    if (note){ var dn = document.createElement("div"); dn.className = "dapan-note"; dn.innerHTML = bi("Đáp án: " + note[0], "Answer: " + note[1]); card.appendChild(dn); }
+    if (!HAS_KEY || !n) return;
+    var f = document.createElement("div"); f.className = "chan";
+    f.innerHTML = '<button type="button" class="btn kt">' + bi("Kiểm tra", "Check") + '</button>' +
+                  '<button type="button" class="btn phu xem" hidden>' + bi("Xem đáp án", "Show answer") + '</button><span class="tb"></span>';
+    card.appendChild(f);
+    var tb = f.querySelector(".tb"), xem = f.querySelector(".xem");
+    f.querySelector(".kt").addEventListener("click", function(){
+      var r = checkCard(card);
+      var giai = card.querySelector(".giai") ? bi(" Ba mẹ xem lại phần bài giải nhé.", " Parents, please check the solution.") : "";
+      if (!r.wrong && !r.empty && !r.near){ tb.style.color = "#1e9e5a"; tb.innerHTML = bi("Giỏi quá! Đúng hết rồi 🎉", "Great job! All correct 🎉") + giai; return; }
+      S.att[bai] = (S.att[bai] || 0) + 1; save();
+      tb.style.color = "#c0392b";
+      if (r.empty) tb.innerHTML = bi("Em còn ô chưa điền nhé!", "Some boxes are still empty!");
+      else if (!r.wrong) tb.innerHTML = bi("Gần đúng rồi, xem dấu ⚠ nhé!", "Almost there, look at the ⚠ marks!");
+      else tb.innerHTML = S.att[bai] >= 2 ? bi("Vẫn còn chỗ chưa đúng. Bấm “Xem đáp án” nhé.", "Still some mistakes. Tap “Show answer”.")
+                                           : bi("Thử lại nhé! Có chỗ chưa đúng.", "Try again! Something isn't right yet.");
+      if (S.att[bai] >= 2){ xem.hidden = false; }
+    });
+    xem.addEventListener("click", function(){ card.classList.add("lo"); });
+    if ((S.att[bai] || 0) >= 2) xem.hidden = false;
+  });
+
+  function dstr(iso){ var d = new Date(iso); return bi(d.toLocaleString("vi-VN"), d.toLocaleString("en-GB")); }
+  document.getElementById("btnNop").addEventListener("click", function(){
+    var box = document.getElementById("ketqua"), html = "", tong = 0, diem = 0, chuaLam = 0, reviewList = [], rows = [];
+    cards.forEach(function(card){
+      var ten = bi(card.dataset.tenVi, card.dataset.tenEn), ks = keyedSlots(card);
+      if (HAS_KEY && ks.length){
+        var r = checkCard(card); tong += r.n; diem += r.sc; chuaLam += r.empty;
+        var icon = (r.sc === r.n) ? "✔" : (r.sc === 0 ? "✘" : "⚠");
+        rows.push("<li>" + ten + ": " + bi(fmtVi(r.sc) + "/" + r.n, fmtEn(r.sc) + "/" + r.n) + " " + icon +
+                  (r.empty ? " " + bi("(còn " + r.empty + " ô chưa điền)", "(" + r.empty + " empty)") : "") + "</li>");
+      } else {
+        var any = Array.prototype.slice.call(card.querySelectorAll(".slot")).some(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; });
+        if (HAS_KEY) reviewList.push(ten + (any ? "" : bi(" (chưa làm)", " (not done)")));
+        else rows.push("<li>" + ten + ": " + (any ? bi("đã làm", "done") : bi("chưa làm", "not done")) + "</li>");
+      }
+    });
+    var truoc = []; try { truoc = JSON.parse(localStorage.getItem(KEY_STORE + "_ketqua") || "[]"); } catch (e) {}
+    if (HAS_KEY){
+      var tl = tong ? diem/tong : 0;
+      var khen = tl >= 0.9 ? bi("Tuyệt vời! 🎉", "Excellent! 🎉")
+               : (tl >= 0.6 ? bi("Giỏi lắm! Cố gắng thêm nhé 👍", "Well done! Keep going 👍")
+                            : bi("Cố gắng lên, em xem lại các bài chưa đúng nhé 💪", "Keep trying, look at the exercises that are not right yet 💪"));
+      html += "<h2>" + bi("Kết quả", "Results") + "</h2><p class='diem'>" +
+              bi("Điểm: " + fmtVi(diem) + " / " + tong + " ô", "Score: " + fmtEn(diem) + " / " + tong + " boxes") + " &nbsp; " + khen + "</p>";
+      if (chuaLam) html += "<p>" + bi("Còn " + chuaLam + " ô chưa điền.", chuaLam + " boxes are still empty.") + "</p>";
+      html += "<ul>" + rows.join("") + "</ul>";
+      if (reviewList.length) html += "<p class='small'>" + bi("Ba mẹ xem lại cùng bé (không chấm tự động): ", "Parents, please review with your child (not auto-graded): ") + reviewList.join("; ") + ".</p>";
+      if (truoc.length){
+        html += "<p class='small'>" + bi("Các lần nộp trước: ", "Previous submissions: ") + truoc.slice(-3).map(function(x){
+          var d = x.iso ? dstr(x.iso) : (x.t || "");
+          return d + " – " + bi(fmtVi(x.diem) + "/" + x.tong, fmtEn(x.diem) + "/" + x.tong);
+        }).join(" | ") + "</p>";
+      }
+      truoc.push({iso:new Date().toISOString(), diem:diem, tong:tong});
+      try { localStorage.setItem(KEY_STORE + "_ketqua", JSON.stringify(truoc.slice(-20))); } catch (e) {}
+    } else {
+      html += "<h2>" + bi("Bài đã làm", "Work done") + "</h2><ul>" + rows.join("") + "</ul>";
+    }
+    box.innerHTML = html; box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("btnLam").addEventListener("click", function(){
+    if (confirm(tx("Em có chắc muốn xóa hết bài làm để làm lại không?", "Are you sure you want to erase all your work and start over?"))){
+      S = {v:{}, att:{}}; save(); location.reload();
+    }
+  });
+
+  if (HAS_KEY){ phu.hidden = false; }
+  phu.addEventListener("click", function(){
+    if (document.body.classList.contains("phuhuynh")){ document.body.classList.remove("phuhuynh"); refreshPhuBtn(); return; }
+    var m = prompt(tx("Nhập mã của ba mẹ:", "Enter the parents' code:"));
+    if (m === MA_BA_ME){ document.body.classList.add("phuhuynh"); refreshPhuBtn(); }
+    else if (m !== null) alert(tx("Mã chưa đúng.", "Wrong code."));
+  });
+
+  applyLang(getLang(), false);
+})();
+</script>
+</body>
+</html>

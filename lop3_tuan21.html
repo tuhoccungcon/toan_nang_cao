@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập toán lớp 3 - Tuần 21 / Grade 3 Math - Week 21</title>
+<script>/* nhớ ngôn ngữ đã chọn, chạy sớm để không bị nháy */try{var l=localStorage.getItem("baitap_lang");if(l==="en"||l==="vi"){document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);}}catch(e){}</script>
+<style>
+/* ===== Giao diện chung ===== */
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2b3a;--main:#4f8cff;--main2:#2f6fe0;--ok:#1e9e5a;--warn:#d99a00;--bad:#d9434e;--line:#cfd8ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:21px;line-height:1.75;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--main);padding:6px 14px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+header h1{margin:0;font-size:28px;text-align:center;color:var(--main2)}
+.tien{height:14px;background:#e7edf9;border-radius:99px;overflow:hidden;margin-top:4px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#37c38a);transition:width .3s}
+#tiendo{display:block;text-align:center;font-size:16px;color:#556}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+.luuy{font-size:16px;color:#667;text-align:center;margin:6px 0 0}
+h2.phan{margin:26px 0 6px;font-size:26px;color:#1b3a8c}
+p.hd{margin:12px 2px 8px;font-weight:700;font-style:italic}
+.bai{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(79,140,255,.12)}
+.bai h3{margin:0 0 4px;font-size:22px;color:#1b3a8c}
+.bai p{margin:4px 0}
+.dong{margin:6px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.dong .so{font-weight:700;min-width:28px}
+.blk{display:block}
+/* ===== Ô nhập ===== */
+.slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;vertical-align:middle}
+.slot.blk{display:flex;width:100%}
+.in,.ta{font:inherit;font-size:22px;border:none;border-bottom:3px dashed #8aa4d6;background:#f4f8ff;border-radius:8px 8px 0 0;padding:2px 8px;color:#143;outline:none}
+.in:focus,.ta:focus{background:#e6f0ff;border-bottom-color:var(--main2)}
+.w-s{width:84px}.w-m{width:170px}.w-l{width:300px;max-width:100%}.w-xl{width:540px;max-width:100%}
+.ta{width:100%;border:2px dashed #8aa4d6;border-radius:12px;padding:8px 10px;line-height:1.5;resize:vertical}
+.giai label,.dapso{font-weight:700}
+.giai{margin-top:8px}
+.dapso{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dsb,.ch,.daub{font:inherit;cursor:pointer;border:3px solid #9db4e3;background:#fff;color:#234;border-radius:12px;min-width:52px;min-height:52px;padding:2px 12px}
+.dsb.on{background:#fff0b8;border-color:#e0a100;font-weight:700}
+.daub{width:56px;font-size:30px;font-weight:700;border-radius:10px}
+.daub.on{background:#fff0b8;border-color:#e0a100}
+.choices{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ch{text-align:left;border-radius:14px;padding:4px 16px;border-color:#cdd8f0}
+.ch.on{border:4px solid #e0334c;border-radius:999px;background:#fff1f3;font-weight:700}
+/* ===== Dấu chấm điểm ===== */
+.mk{font-weight:700;font-size:22px}
+.mk small{font-size:15px;font-weight:400;margin-left:4px}
+.slot.ok .in,.slot.ok .ta{border-color:var(--ok);background:#e8f8ef}.slot.ok .mk{color:var(--ok)}
+.slot.gan .in,.slot.gan .ta{border-color:var(--warn);background:#fff8e1}.slot.gan .mk{color:var(--warn)}
+.slot.sai .in,.slot.sai .ta{border-color:var(--bad);background:#fdeceb}.slot.sai .mk{color:var(--bad)}
+.slot.ok .dsb.on,.slot.ok .ch.on,.slot.ok .daub.on{outline:3px solid var(--ok)}
+.slot.sai .dsb.on,.slot.sai .ch.on,.slot.sai .daub.on{outline:3px solid var(--bad)}
+.slot.gan .daub.on{outline:3px solid var(--warn)}
+.dapan-slot,.dapan-note{display:none;color:#0b6b3a;background:#e6f7ee;border-radius:8px;padding:0 8px;font-size:18px;font-weight:600}
+.dapan-note{padding:6px 10px;margin-top:8px}
+body.phuhuynh .dapan-slot,.bai.lo .dapan-slot{display:inline-block}
+body.phuhuynh .dapan-note,.bai.lo .dapan-note{display:block}
+/* ===== Nút bấm ===== */
+.btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:14px;padding:8px 20px;min-height:52px;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--main2)}
+.btn.phu{background:#8a93a8;box-shadow:0 4px 0 #6b748a}
+.btn.nop{background:#25b36b;box-shadow:0 4px 0 #168a50;font-size:24px;padding:10px 30px}
+.btn.lam{background:#f08a24;box-shadow:0 4px 0 #c46c10}
+.btn[hidden]{display:none}
+.chan{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{font-size:18px;font-weight:600}
+.hanh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+#ketqua{display:none;background:#fff;border:3px solid #25b36b;border-radius:18px;padding:12px 20px;margin:14px 0}
+#ketqua h2{margin:4px 0;color:#168a50}
+#ketqua .diem{font-size:28px;font-weight:700}
+#ketqua ul{margin:6px 0 6px 22px;padding:0;font-size:19px}
+.small{font-size:17px;color:#556}
+/* ===== Hình vẽ ===== */
+.hinh{max-width:100%}
+.ngang{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.sodo7{position:relative;width:100%;max-width:460px;aspect-ratio:400/130}
+.sodo7 svg{position:absolute;inset:0;width:100%;height:100%}
+.sodo7 .lb{position:absolute;left:0;display:flex;align-items:center;gap:4px}
+.board{position:relative;width:200px;height:308px;background:#fffdf5;border:2px solid #e3d9b8;border-radius:10px;touch-action:none}
+.board svg,.board canvas{position:absolute;inset:0;width:100%;height:100%}
+.board canvas{touch-action:none;cursor:crosshair}
+.mini{width:260px;max-width:100%}
+@media(max-width:560px){body{font-size:19px}.bai{padding:10px 12px}.w-xl{width:100%}}
+.cauhoi{border-top:2px dashed var(--line);margin-top:10px;padding-top:6px}
+/* ----- Bài nối ----- */
+.noi{position:relative;display:grid;grid-template-columns:minmax(170px,290px) minmax(50px,150px) minmax(110px,150px);max-width:620px;margin:8px 0}
+.noi-col{display:flex;flex-direction:column}
+.noi .noi-l,.noi .noi-r{display:flex;align-items:center;gap:8px;min-height:50px;padding:2px 12px;border:2px solid #333;background:#fff;margin-top:-2px;cursor:pointer;user-select:none}
+.noi .noi-col>:first-child{margin-top:0}
+.noi .noi-l.mau{cursor:default;background:#f2f2f2}
+.noi .noi-l.sel{background:#fff0b8;border-color:#e0a100}
+.noi .noi-r:hover{background:#eef4ff}
+.noi .noi-l.ok{background:#e8f8ef}.noi .noi-l.sai{background:#fdeceb}
+.noi-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.noi-svg line{stroke:#2f6fe0;stroke-width:3;stroke-linecap:round}
+.noi-svg line.mau{stroke:#333;stroke-width:2}
+.noi-svg line.ok{stroke:#1e9e5a}.noi-svg line.sai{stroke:#d9434e}
+
+/* ===== Song ngữ Việt - Anh ===== */
+html[data-lang="vi"] .en{display:none!important}
+html[data-lang="en"] .vi{display:none!important}
+header .hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+header .hd-top h1{text-align:left}
+.lang{display:inline-flex;border:3px solid var(--main);border-radius:14px;overflow:hidden}
+.lg{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:2px 14px;border:none;background:#fff;color:var(--main2);cursor:pointer}
+.lg.on{background:var(--main);color:#fff}
+.dong{align-items:flex-start}
+.dong > .so + span{flex:1 1 240px;min-width:0}
+.tuvung{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.tuvung summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tuvung ul{columns:2 260px;margin:4px 0 8px 18px;padding:0;font-size:19px;line-height:1.6}
+
+.hinh2{width:min(100%,380px);height:auto;margin:6px 0 10px;display:block}
+.hinh2 text{font-family:inherit;font-size:13px;fill:#222}
+.hinh2 .lb{font-weight:700;font-size:15px}
+.hinh2 .ln{stroke:#222;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hinh2 .dt{stroke:#222;stroke-width:1.6;fill:none;stroke-dasharray:4 3}
+
+.bang{width:100%;border-collapse:collapse;margin:8px 0 12px}
+.bang th,.bang td{border:1.5px solid #9db4e3;padding:4px 6px;text-align:center;font-size:.9em}
+.bang th{background:#eef3ff}
+.bang .slot{display:block}
+.bang .in{width:100%;min-width:0;text-align:center;padding:4px 2px}
+.bang td.rd{min-width:120px}
+@media(max-width:560px){.bang th,.bang td{padding:3px 2px;font-size:.78em}}
+
+.chuoi2.sm .ov .nv{font-size:clamp(9px,2.7vw,17px)}
+
+.w-op{width:52px;text-align:center}
+.chuoi2.sm{--w:clamp(36px,9.6vw,86px);--h:clamp(28px,7vw,50px)}
+.ab{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;margin:4px 0 6px 14px}
+.cmpwrap{display:inline-flex;vertical-align:middle;margin:0 6px}
+.cmpwrap .choices{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:4px;width:auto!important}
+.cmpwrap .ch{display:inline-block!important;width:auto!important;min-width:38px;padding:2px 8px!important;font-size:1.1em;font-weight:700;text-align:center}
+
+.chuoi2{--w:clamp(46px,12.5vw,96px);--h:clamp(32px,8vw,54px);display:flex;align-items:center;flex:1 1 0;min-width:0;margin:26px 0 12px}
+.ov{position:relative;flex:0 0 var(--w);width:var(--w);height:var(--h);border:2.5px solid #222;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.ov .slot,.ov .nv{margin:0;flex-wrap:nowrap}
+.ov .nv{font-size:clamp(12px,3.4vw,20px);font-weight:700}
+.ov .in.w-n{width:calc(var(--w)*.8);min-width:0;text-align:center;padding:0;background:transparent;border-bottom:2px dashed #8aa4d6;border-radius:0;font-size:clamp(12px,3.4vw,20px);font-weight:700}
+.ov .in.w-n::placeholder{color:#8aa4d6}
+.ov .mk{position:absolute;right:0;top:-24px;font-size:16px;white-space:nowrap}
+.ov .mk small{display:none}
+.ov .dapan-slot{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px}
+.ov .slot.ok .in{background:#e8f8ef}.ov .slot.sai .in{background:#fdeceb}
+.sodo{align-items:center!important}
+.ar{position:relative;flex:1 1 0;min-width:22px;height:var(--h)}
+.ar::before{content:"";position:absolute;left:0;right:7px;top:50%;height:2px;background:#222}
+.ar::after{content:"";position:absolute;right:0;top:calc(50% - 5px);border-left:8px solid #222;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ar b{position:absolute;left:50%;top:calc(50% - 24px);transform:translateX(-50%);font-size:clamp(10px,3vw,16px);white-space:nowrap}
+.tt{margin:2px 0 2px 14px}
+
+/* ===== Sơ đồ mũi tên (Bài 1) ===== */
+.sodo{align-items:center!important}
+.chuoi{--n:clamp(38px,9.5vw,72px);display:flex;align-items:center;flex:1 1 0;min-width:0;margin:24px 0 8px}
+.nd{position:relative;flex:0 0 var(--n);width:var(--n);height:var(--n);display:inline-block}
+.nd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.nd svg *{fill:#fff;stroke:#222;stroke-width:2.5;stroke-linejoin:round}
+.nd .slot,.nd .nv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex-wrap:nowrap;margin:0}
+.nd.tri .slot,.nd.tri .nv{top:64%}
+.nd .nv{font-size:clamp(15px,4vw,22px);font-weight:700}
+.nd .in.w-n{width:calc(var(--n)*.6);min-width:0;text-align:center;padding:0;background:transparent;border-bottom:2px dashed #8aa4d6;border-radius:0;font-size:clamp(14px,3.8vw,22px);font-weight:700}
+.nd .in.w-n::placeholder{color:#8aa4d6}
+.nd .mk{position:absolute;left:100%;top:-18px;font-size:18px;white-space:nowrap}
+.nd .mk small{display:none}
+.nd .dapan-slot{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:15px;padding:0 6px}
+.nd .slot.ok .in{background:#e8f8ef}.nd .slot.sai .in{background:#fdeceb}
+.ar{position:relative;flex:1 1 0;min-width:24px;height:var(--n)}
+.ar::before{content:"";position:absolute;left:0;right:7px;top:50%;height:2px;background:#222}
+.ar::after{content:"";position:absolute;right:0;top:calc(50% - 5px);border-left:8px solid #222;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ar b{position:absolute;left:50%;top:calc(50% - 26px);transform:translateX(-50%);font-size:clamp(12px,3.3vw,17px);white-space:nowrap}
+.fig{width:min(100%,300px);height:auto;margin:6px 0 10px}
+.tt{margin:2px 0 2px 14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <h1><span class="vi">TUẦN 21</span><span class="en">WEEK 21</span></h1>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lg on" data-l="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lg" data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="tien"><div id="bar"></div></div>
+  <span id="tiendo"></span>
+</header>
+<main>
+<details class="tuvung"><summary><span class="vi">📘 Từ vựng</span><span class="en">📘 Vocabulary</span></summary>
+<ul>
+  <li>hiệu – difference</li>
+  <li>hình tam giác / hình chữ nhật – triangle / rectangle</li>
+  <li>quy luật – rule / pattern</li>
+  <li>thứ hai … chủ nhật – Monday … Sunday</li>
+  <li>tháng tư / tháng năm / tháng hai – April / May / February</li>
+</ul></details>
+<p class="luuy"><span class="vi">Khi gõ phép tính, dấu trừ em gõ là “-”, dấu cộng là “+”.</span><span class="en">When you type a calculation, use “-” for minus and “+” for plus.</span></p>
+
+<h2 class="phan"><span class="vi">Phần I. Trắc nghiệm khách quan</span><span class="en">Part I. Objective questions</span></h2>
+
+<section class="bai" data-bai="p1_b1" data-ten-vi="Phần I - Bài 1" data-ten-en="Part I - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Điền số thích hợp vào chỗ trống :</span><span class="en">Fill in each blank with a suitable number:</span></p>
+  <div class="dong"><span class="so">.</span><span><span class="vi">Hiệu của số tròn chục lớn nhất có bốn chữ số có hàng nghìn bằng 5 và số nhỏ nhất có bốn chữ số khác nhau là</span><span class="en">The difference of the largest round ten with four digits and thousands digit 5, and the smallest four-digit number with different digits, is</span> <span class="slot" data-id="p1_b1_c1" data-kind="text" data-w="s" data-num="1"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b2" data-ten-vi="Phần I - Bài 2" data-ten-en="Part I - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Điền số thích hợp vào chỗ trống :</span><span class="en">Fill in the blank with a suitable number:</span></p>
+  <div class="dong"><span class="so">.</span><span><span class="vi">Hiệu của số có bốn chữ số giống nhau có hàng chục bằng 3 và số có bốn chữ số lớn nhất có hàng nghìn bằng 2 là</span><span class="en">The difference of the four-digit number with identical digits and tens digit 3, and the largest four-digit number with thousands digit 2, is</span> <span class="slot" data-id="p1_b2_c1" data-kind="text" data-w="s" data-num="1"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b3" data-ten-vi="Phần I - Bài 3" data-ten-en="Part I - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Điền số thích hợp vào chỗ trống :</span><span class="en">Fill in each blank with a suitable number:</span></p>
+  <div class="dong"><span class="so">.</span><span><span class="vi">Hiệu của số nhỏ nhất có bốn chữ số khác nhau có hàng nghìn bằng 8 và số có bốn chữ số giống nhau có hàng chục bằng 6 là</span><span class="en">The difference of the smallest four-digit number with different digits and thousands digit 8, and the four-digit number with identical digits and tens digit 6, is</span> <span class="slot" data-id="p1_b3_a" data-kind="text" data-w="s" data-num="1"></span></span></div>
+  <div class="dong"><span class="so">.</span><span><span class="vi">Hiệu của số liền trước của số lớn nhất có bốn chữ số và số lớn nhất có ba chữ số là</span><span class="en">The difference of the number before the largest four-digit number and the largest three-digit number is</span> <span class="slot" data-id="p1_b3_b" data-kind="text" data-w="s" data-num="1"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b4" data-ten-vi="Phần I - Bài 4" data-ten-en="Part I - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Điền số thích hợp vào chỗ trống :</span><span class="en">Fill in each blank with a suitable number:</span></p>
+  <div class="dong"><span class="so">1.</span><span><span class="vi">Giá trị thích hợp của x để x + 4357 = 2186 + 5468 là</span><span class="en">The suitable value of x so that x + 4357 = 2186 + 5468 is</span> x = <span class="slot" data-id="p1_b4_1" data-kind="text" data-w="s" data-num="1"></span></span></div>
+  <div class="dong"><span class="so">2.</span><span><span class="vi">Giá trị thích hợp của x để x – 2109 = 8106 – 2537 là</span><span class="en">The suitable value of x so that x – 2109 = 8106 – 2537 is</span> x = <span class="slot" data-id="p1_b4_2" data-kind="text" data-w="s" data-num="1"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b5" data-ten-vi="Phần I - Bài 5" data-ten-en="Part I - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Khoanh vào chữ đặt trước câu trả lời đúng :</span><span class="en">Choose the letter in front of the correct answer:</span></p>
+  <p><span class="vi">Hình vẽ bên có :</span><span class="en">The figure has:</span></p>
+  <div><svg class="hinh2" viewBox="0 0 200 180" style="max-width:200px" role="img" aria-label="figure"><g class="ln"><polygon points="20,10 20,160 170,160"/><line x1="20" y1="80" x2="95" y2="80"/><line x1="20" y1="160" x2="95" y2="80"/></g></svg></div>
+  <div class="ab"><span class="slot" data-id="p1_b5" data-kind="choice"><span class="choices" style="display:flex!important;flex-direction:column!important;align-items:flex-start;flex-wrap:wrap;gap:6px"><button type="button" class="ch" data-v="A">A. <span class="vi">1 hình tam giác</span><span class="en">1 triangle</span></button><button type="button" class="ch" data-v="B">B. <span class="vi">4 hình tam giác</span><span class="en">4 triangles</span></button><button type="button" class="ch" data-v="C">C. <span class="vi">5 hình tam giác</span><span class="en">5 triangles</span></button></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b6" data-ten-vi="Phần I - Bài 6" data-ten-en="Part I - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Khoanh vào chữ đặt trước câu trả lời đúng :</span><span class="en">Choose the letter in front of the correct answer:</span></p>
+  <p><span class="vi">Hình bên có :</span><span class="en">The figure has:</span></p>
+  <div><svg class="hinh2" viewBox="0 0 200 100" style="max-width:200px" role="img" aria-label="figure"><g class="ln"><rect x="10" y="10" width="180" height="80"/><line x1="100" y1="10" x2="100" y2="90"/><line x1="10" y1="62" x2="190" y2="62"/></g></svg></div>
+  <div class="ab"><span class="slot" data-id="p1_b6" data-kind="choice"><span class="choices" style="display:flex!important;flex-direction:column!important;align-items:flex-start;flex-wrap:wrap;gap:6px"><button type="button" class="ch" data-v="A">A. <span class="vi">1 hình chữ nhật</span><span class="en">1 rectangle</span></button><button type="button" class="ch" data-v="B">B. <span class="vi">4 hình chữ nhật</span><span class="en">4 rectangles</span></button><button type="button" class="ch" data-v="C">C. <span class="vi">5 hình chữ nhật</span><span class="en">5 rectangles</span></button><button type="button" class="ch" data-v="D">D. <span class="vi">9 hình chữ nhật</span><span class="en">9 rectangles</span></button></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b7" data-ten-vi="Phần I - Bài 7" data-ten-en="Part I - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Quan sát bảng số sau :</span><span class="en">Look at the number tables:</span></p>
+  <div><svg class="hinh2" viewBox="0 0 420 100" style="max-width:420px" role="img" aria-label="figure"><g transform="translate(0,5)"><rect class="ln" x="0" y="0" width="48" height="40"/><text x="24" y="27" text-anchor="middle" font-size="18">12</text><rect class="ln" x="48" y="0" width="48" height="40"/><text x="72" y="27" text-anchor="middle" font-size="18">2</text><rect class="ln" x="0" y="40" width="48" height="40"/><text x="24" y="67" text-anchor="middle" font-size="18">18</text><rect class="ln" x="48" y="40" width="48" height="40"/><text x="72" y="67" text-anchor="middle" font-size="18">3</text></g><g transform="translate(130,5)"><rect class="ln" x="0" y="0" width="48" height="40"/><text x="24" y="27" text-anchor="middle" font-size="18">18</text><rect class="ln" x="48" y="0" width="48" height="40"/><text x="72" y="27" text-anchor="middle" font-size="18">3</text><rect class="ln" x="0" y="40" width="48" height="40"/><text x="24" y="67" text-anchor="middle" font-size="18">24</text><rect class="ln" x="48" y="40" width="48" height="40"/><text x="72" y="67" text-anchor="middle" font-size="18">4</text></g><g transform="translate(260,5)"><rect class="ln" x="0" y="0" width="48" height="40"/><text x="24" y="27" text-anchor="middle" font-size="18">8</text><rect class="ln" x="48" y="0" width="48" height="40"/><text x="72" y="27" text-anchor="middle" font-size="18">2</text><rect class="ln" x="0" y="40" width="48" height="40"/><text x="24" y="67" text-anchor="middle" font-size="18">20</text><rect class="ln" x="48" y="40" width="48" height="40"/><text x="72" y="67" text-anchor="middle" font-size="18">5</text></g></svg></div>
+  <p><span class="vi">Theo quy luật của các bảng số trên, hãy điền số thích hợp vào ô trống :</span><span class="en">Following the rule of the tables above, fill in the empty cell:</span></p>
+  <div><svg class="hinh2" viewBox="0 0 110 100" style="max-width:110px" role="img" aria-label="figure"><g transform="translate(5,5)"><rect class="ln" x="0" y="0" width="48" height="40"/><text x="24" y="27" text-anchor="middle" font-size="18">14</text><rect class="ln" x="48" y="0" width="48" height="40"/><text x="72" y="27" text-anchor="middle" font-size="18">7</text><rect class="ln" x="0" y="40" width="48" height="40"/><rect class="ln" x="48" y="40" width="48" height="40"/><text x="72" y="67" text-anchor="middle" font-size="18">5</text></g></svg></div>
+  <p><span class="vi">Số cần điền là</span><span class="en">The missing number is</span> <span class="slot" data-id="p1_b7_c1" data-kind="text" data-w="s" data-num="1"></span></p>
+</section>
+
+<h2 class="phan"><span class="vi">Phần II. Tự luận</span><span class="en">Part II. Written problems</span></h2>
+
+<section class="bai" data-bai="p2_b1" data-ten-vi="Phần II - Bài 1" data-ten-en="Part II - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Một cửa hàng buổi sáng bán được 215kg gạo và bằng <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 4px"><span>1</span><span style="border-top:1.8px solid #222;padding:0 3px">4</span></span> số gạo bán trong buổi chiều. Hỏi cả ngày cửa hàng bán được bao nhiêu ki-lô-gam gạo ?</span><span class="en">In the morning a shop sold 215 kg of rice, which is <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 4px"><span>1</span><span style="border-top:1.8px solid #222;padding:0 3px">4</span></span> of the rice sold in the afternoon. How many kilograms of rice did the shop sell in the whole day?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b1_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b1_c1" data-kind="text" data-w="xl"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b2" data-ten-vi="Phần II - Bài 2" data-ten-en="Part II - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Nhà Hà ở trên đường từ vườn cây ăn quả đến trạm bơm (xem hình dưới). Biết đoạn đường từ nhà đến trạm bơm dài 984m và gấp 4 lần từ nhà ra vườn cây ăn quả. Hỏi đoạn đường từ vườn cây ăn quả đến trạm bơm dài bao nhiêu mét ?</span><span class="en">Ha's house is on the road from the orchard to the pump station (see the figure). The road from the house to the pump station is 984 m long and is 4 times the distance from the house to the orchard. How long is the road from the orchard to the pump station?</span></p>
+  <div><svg class="hinh2" viewBox="0 0 360 70" style="max-width:360px" role="img" aria-label="figure"><g class="ln"><rect x="8" y="14" width="22" height="22"/><line x1="30" y1="25" x2="320" y2="25"/><line x1="72" y1="15" x2="72" y2="35"/><rect x="320" y="14" width="22" height="22"/></g><g class="vi"><text x="5" y="58" class="start">Vườn cây</text><text x="62" y="58" class="start">nhà</text><text x="285" y="58" class="start">trạm bơm</text></g><g class="en"><text x="5" y="58" class="start">Orchard</text><text x="62" y="58" class="start">house</text><text x="270" y="58" class="start">pump station</text></g></svg></div>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b2_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b2_c1" data-kind="text" data-w="xl"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b3" data-ten-vi="Phần II - Bài 3" data-ten-en="Part II - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Xe thứ nhất chở được 4550 lít xăng và nhiều hơn xe thứ hai 735 lít. Hỏi cả hai xe chở được bao nhiêu lít xăng ?</span><span class="en">The first truck carries 4550 litres of petrol, which is 735 litres more than the second truck. How many litres do both trucks carry?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b3_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b3_c1" data-kind="text" data-w="xl"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b4" data-ten-vi="Phần II - Bài 4" data-ten-en="Part II - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Một cửa hàng bán được 846m vải hoa. Số mét vải hoa bán được gấp ba lần vải trắng. Hỏi cửa hàng bán được bao nhiêu mét vải hai loại ?</span><span class="en">A shop sold 846 m of flowered cloth. The flowered cloth sold is 3 times the white cloth. How many metres of cloth of both kinds did the shop sell?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b4_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b4_c1" data-kind="text" data-w="xl"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b5" data-ten-vi="Phần II - Bài 5" data-ten-en="Part II - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Cho 8 mảnh gỗ hình tam giác vuông như hình vẽ bên. Hãy ghép 8 mảnh gỗ đó để được một hình chữ nhật. Tìm chu vi hình chữ nhật đó.</span><span class="en">There are 8 right-angled triangular wooden pieces as drawn. Arrange the 8 pieces into a rectangle. Find the perimeter of that rectangle.</span></p>
+  <div><svg class="hinh2" viewBox="0 0 70 120" style="max-width:90px" role="img" aria-label="figure"><polygon class="ln" points="15,10 15,100 45,100"/><text x="2" y="60" class="end">4cm</text><text x="20" y="116" class="start">2cm</text></svg></div>
+  <p class="small"><span class="vi">(Bài này máy không chấm tự động. Ba mẹ xem lại cùng bé, đáp án có ở chế độ ba mẹ.)</span><span class="en">(This exercise is not auto-graded. Parents, please review it with your child; the answer is in parent mode.)</span></p>
+  <div class="giai"><label><span class="vi">Em mô tả cách ghép</span><span class="en">Describe how you arranged them</span></label><span class="slot blk" data-id="p2_b5_giai" data-kind="ta" data-rows="3"></span></div>
+  <div class="dapso"><span class="vi">Chu vi hình chữ nhật :</span><span class="en">Perimeter of the rectangle:</span> <span class="slot" data-id="p2_b5_b" data-kind="text" data-w="m" data-num="1"></span> cm</div>
+  <div class="dapan-note"><b><span class="vi">Hình đáp án (vẽ lại theo sách) :</span><span class="en">Answer figure (redrawn from the book):</span></b><br><svg class="hinh2" viewBox="0 0 120 190" style="max-width:120px" role="img" aria-label="figure"><g class="ln"><rect x="20" y="10" width="80" height="160"/><line x1="20" y1="50" x2="100" y2="50"/><line x1="20" y1="90" x2="100" y2="90"/><line x1="20" y1="130" x2="100" y2="130"/><line x1="20" y1="10" x2="100" y2="50"/><line x1="20" y1="90" x2="100" y2="50"/><line x1="20" y1="90" x2="100" y2="130"/><line x1="20" y1="170" x2="100" y2="130"/></g></svg></div>
+</section>
+
+<section class="bai" data-bai="p2_b6" data-ten-vi="Phần II - Bài 6" data-ten-en="Part II - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Ngày 30 tháng tư là chủ nhật. Hỏi tháng tư có mấy ngày chủ nhật ? Ngày 1 tháng tư là thứ mấy ?</span><span class="en">30 April is a Sunday. How many Sundays are there in April? What day of the week is 1 April?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b6_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Số ngày chủ nhật :</span><span class="en">Number of Sundays:</span> <span class="slot" data-id="p2_b6_a" data-kind="text" data-w="s" data-num="1"></span></div>
+  <div class="dapso"><span class="vi">Ngày 1 tháng tư là :</span><span class="en">1 April is:</span> <span class="slot" data-id="p2_b6_b" data-kind="text" data-w="l"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b7" data-ten-vi="Phần II - Bài 7" data-ten-en="Part II - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Tháng năm có 5 ngày chủ nhật. Hỏi ngày 1 tháng năm có thể là thứ năm được không ? Tại sao ?</span><span class="en">May has 5 Sundays. Can 1 May be a Thursday? Why?</span></p>
+  <div class="dapso"><span class="vi">Trả lời (có / không) :</span><span class="en">Answer (yes / no):</span> <span class="slot" data-id="p2_b7_c1" data-kind="text" data-w="m"></span></div>
+  <div class="giai"><label><span class="vi">Giải thích tại sao</span><span class="en">Explain why</span></label><span class="slot blk" data-id="p2_b7_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b8" data-ten-vi="Phần II - Bài 8" data-ten-en="Part II - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Tháng hai có 29 ngày. Nếu tháng hai đó có 5 ngày chủ nhật thì ngày 3 tháng hai là thứ mấy ?</span><span class="en">February has 29 days. If that February has 5 Sundays, what day of the week is 3 February?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b8_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Ngày 3 tháng hai là :</span><span class="en">3 February is:</span> <span class="slot" data-id="p2_b8_c1" data-kind="text" data-w="l"></span></div>
+</section>
+
+<div class="hanh">
+  <button class="btn nop" id="btnNop" type="button"><span class="vi">Nộp bài</span><span class="en">Submit</span></button>
+  <button class="btn lam" id="btnLam" type="button"><span class="vi">Làm lại</span><span class="en">Start over</span></button>
+  <button class="btn phu" id="btnPhu" type="button" hidden><span class="vi">Chế độ ba mẹ</span><span class="en">Parent mode</span></button>
+</div>
+<div id="ketqua"></div>
+</main>
+
+<!-- ================= SCRIPT 1: DỮ LIỆU + HÀM CHẤM (không đụng tới giao diện) ================= -->
+<script id="logic">
+var KEY_STORE = "baitap_l3_tuan21";
+var LANG_KEY = "baitap_lang"; /* khóa ghi nhớ ngôn ngữ, dùng chung mọi tuần */
+var MA_BA_ME = "1234"; /* mã vào chế độ ba mẹ, đổi ở đây */
+
+/* ANSWER_KEY: lấy từ ảnh đáp án (ảnh 4-5). Sửa tay được; xóa hết các mục để tắt chế độ chấm.
+   kieu: so | chu | ngay | dungsai | chon | noi | dapso
+   Chấp nhận đáp án gõ bằng tiếng Việt HOẶC tiếng Anh ở mọi chế độ.
+   donvi: phần tử đầu là cách viết tiếng Việt, phần tử cuối là cách viết tiếng Anh dùng để hiển thị. */
+var ANSWER_KEY = {
+  p1_b1_c1:{kieu:"dapso",tu:[],so:"4967",donvi:[]},
+  p1_b2_c1:{kieu:"dapso",tu:[],so:"334",donvi:[]},
+  p1_b3_a:{kieu:"dapso",tu:[],so:"1346",donvi:[]},
+  p1_b3_b:{kieu:"dapso",tu:[],so:"8999",donvi:[]},
+  p1_b4_1:{kieu:"dapso",tu:[],so:"3297",donvi:[]},
+  p1_b4_2:{kieu:"dapso",tu:[],so:"7678",donvi:[]},
+  p1_b5:{kieu:"chon",dapan:"C"},
+  p1_b6:{kieu:"chon",dapan:"D"},
+  p1_b7_c1:{kieu:"dapso",tu:[],so:"10",donvi:[]},
+  p2_b1_c1:{kieu:"dapso",tu:[],so:"1075",donvi:["kg","ki-lô-gam","kilôgam","ki lô gam","kilogram","kilograms","kilo"]},
+  p2_b2_c1:{kieu:"dapso",tu:[],so:"1230",donvi:["m","mét","met","meter","meters","metre","metres"]},
+  p2_b3_c1:{kieu:"dapso",tu:[],so:"8365",donvi:["lít","l","liter","liters","litre","litres"]},
+  p2_b4_c1:{kieu:"dapso",tu:[],so:"1128",donvi:["m","mét","met","meter","meters","metre","metres"]},
+  p2_b5_b:{kieu:"baso",ok:[24, 36]},
+  p2_b6_a:{kieu:"dapso",tu:[],so:"5",donvi:[]},
+  p2_b6_b:{kieu:"chu",dapan:"Thứ bảy",en:["Saturday"],them:["thu bay", "thứ 7", "thu 7", "saturday"]},
+  p2_b7_c1:{kieu:"chu",dapan:"Không",en:["No"],them:["khong", "không thể", "không được", "không thể được", "no"]},
+  p2_b8_c1:{kieu:"chu",dapan:"Thứ ba",en:["Tuesday"],them:["thu ba", "thứ 3", "thu 3", "tuesday"]}
+};
+/* Ghi chú đáp án cho các bài không chấm tự động (chỉ hiện ở chế độ ba mẹ): { mã_bài: [tiếng Việt, English] } */
+var ANSWER_NOTES = {"p2_b5": ["Cách xếp trong sách : hình chữ nhật 4cm × 8cm (4 hàng, mỗi hàng 2 mảnh), chu vi 24cm. Cách khác : 2cm × 16cm, chu vi 36cm (máy cũng chấp nhận).", "Book arrangement: a 4 cm × 8 cm rectangle (4 rows of 2 pieces), perimeter 24 cm. Another: 2 cm × 16 cm, perimeter 36 cm (also accepted)."], "p2_b7": ["Nếu 1 tháng 5 là thứ năm thì Chủ nhật rơi vào các ngày 4, 11, 18, 25 : chỉ có 4 ngày, không thể có 5 ngày Chủ nhật.", "If 1 May is a Thursday, Sundays fall on 4, 11, 18, 25: only 4 Sundays, so 5 is impossible."]};
+var HAS_KEY = Object.keys(ANSWER_KEY).length > 0;
+/* Tên tháng tiếng Anh để hiển thị và để chấp nhận khi bé gõ "19 July", "July 19th" */
+var MONTH_EN = ["","January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTHS = {january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12,
+              jan:1,feb:2,mar:3,apr:4,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+
+/* ----- Ngôn ngữ: mọi chữ có hai bản vi / en, CSS ẩn bản không dùng ----- */
+function getLang(){ return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi"; }
+function bi(vi, en){ return '<span class="vi">' + vi + '</span><span class="en">' + en + '</span>'; }
+function tx(vi, en){ return getLang() === "en" ? en : vi; } /* cho alert / confirm / prompt */
+function numOf(v){ var n = Number(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEn(x){ return (Math.round(numOf(x) * 2) / 2).toString(); }
+function fmtVi(x){ return fmtEn(x).replace(".", ","); }
+
+/* ----- Trạng thái bài làm (giá trị lưu không phụ thuộc ngôn ngữ: Đ/S, số, chữ bé gõ) ----- */
+var S = {v:{}, att:{}};
+try {
+  var raw = localStorage.getItem(KEY_STORE);
+  if (raw) { S = JSON.parse(raw); if (!S.v) S.v = {}; if (!S.att) S.att = {}; }
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY_STORE, JSON.stringify(S)); } catch (e) {} }
+
+/* ----- Chuẩn hóa chuỗi ----- */
+function nfc(s){ return (s||"").toString().normalize("NFC"); }
+function cleanText(s){ return nfc(s).toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim(); }
+function noAccent(s){ return cleanText(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d"); }
+function normExpr(s){ return nfc(s).toLowerCase().replace(/[–−—‒]/g,"-").replace(/\s+/g,"").replace(/[.=]+$/,""); }
+function parseExpr(s){
+  var m = normExpr(s).match(/^(\d+)([+\-])(\d+)(?:=(\d+))?$/);
+  return m ? {a:+m[1], op:m[2], b:+m[3], r:(m[4]===undefined?null:+m[4])} : null;
+}
+function sameExpr(inp, exp){
+  var x = parseExpr(inp), y = parseExpr(exp);
+  if (!x || !y || x.op !== y.op) return false;
+  if (y.r !== null && x.r !== null && x.r !== y.r) return false;
+  if (x.op === "+") return (x.a===y.a && x.b===y.b) || (x.a===y.b && x.b===y.a); /* phép cộng đổi chỗ được */
+  return x.a===y.a && x.b===y.b; /* phép trừ phải đúng thứ tự */
+}
+function parseDiv(s){
+  var t = nfc(s).toLowerCase().replace(/[÷:\/]/g,":").replace(/\s+/g,"").replace(/[.]+$/,"");
+  var m = t.match(/^(\d+):(\d+)(?:=(\d+))?$/);
+  return m ? {a:+m[1], b:+m[2], r:(m[3]===undefined?null:+m[3])} : null;
+}
+function parseMul(s){
+  var t = nfc(s).toLowerCase().replace(/[×x*·]/g,"*").replace(/\s+/g,"").replace(/[.]+$/,"");
+  var m = t.match(/^(\d+)\*(\d+)(?:=(\d+))?$/);
+  return m ? {a:+m[1], b:+m[2], r:(m[3]===undefined?null:+m[3])} : null;
+}
+function parseSum(s){
+  var t = nfc(s).replace(/\s+/g,"").replace(/[.]+$/,"");
+  var m = t.match(/^(\d+(?:\+\d+)*)(?:=(\d+))?$/); if (!m) return null;
+  var parts = m[1].split("+").map(Number);
+  return {parts:parts, r:(m[2]===undefined?null:+m[2])};
+}
+function fmtExpr(e){ return e.replace(/-/g," – ").replace(/\+/g," + ").replace(/=/g," = "); }
+
+function parseDate(s){
+  var low = cleanText(s).replace(/(\d)(st|nd|rd|th)\b/g, "$1");
+  var nums = (low.match(/\d+/g) || []).map(Number);
+  var words = low.match(/[a-z]+/g) || [], mon = null;
+  words.forEach(function(w){ if (MONTHS[w]) mon = MONTHS[w]; });
+  if (mon !== null) return nums.length >= 1 ? {d:nums[0], m:mon} : null;
+  if (nums.length >= 2) return {d:nums[0], m:nums[1]};
+  return null;
+}
+
+/* Chữ hiển thị đáp án đúng theo ngôn ngữ (ở chế độ ba mẹ / sau khi bấm "Xem đáp án") */
+function fmtAns(k, lang){
+  var en = lang === "en";
+  switch (k.kieu){
+    case "phep": return fmtExpr(k.dapan);
+    case "ptkq": return fmtExpr(k.dapan);
+    case "hang": case "tongs": case "giua": case "doan": return k.show.join(" ; ");
+    case "baso": return k.ok.join(" ; ");
+    case "gocs": return k.show.join(" ; ");
+    case "ptc": var o0 = k.ok[0]; return o0[0] + " " + ({"*":"×",":":":","+":"+","-":"–"})[o0[1]] + " " + o0[2] + " = " + k.r;
+    case "pheplist": return k.items.map(function(p){ return k.op === "*" ? p[0] + " × " + p[1] + " = " + p[0]*p[1] : p[0] + " : " + p[1] + " = " + p[0]/p[1]; }).join(" ; ");
+    case "truhp": return k.show[0] + " – " + k.show[1] + " = " + k.r;
+    case "congp": return k.show[0] + " + " + k.show[1] + " = " + k.total;
+    case "bo": return String(k.combos[k.r][k.pos]);
+    case "phepct": return fmtExpr(k.dapan);
+    case "thutu": return k.seq.join(", ");
+    case "tapso": return k.set.join(" ; ");
+    case "chia": return k.a + " : " + k.d + " = " + k.r;
+    case "chiap": return k.show + " : " + k.d + " = " + (k.show / k.d);
+    case "nhanp": return k.show[0] + " × " + k.show[1] + " = " + (k.show[0]*k.show[1]);
+    case "nhan": return k.a + " × " + k.b + " = " + k.r;
+    case "tong": var a = []; for (var q=0;q<k.n;q++) a.push(k.t); return a.join(" + ");
+    case "chu": return en && k.en && k.en.length ? k.en[0] : k.dapan;
+    case "dungsai": return en ? (k.dapan === "Đ" ? "T" : "F") : k.dapan;
+    case "noi": return k.dapan + ")";
+    case "ngay": return en ? (k.d + " " + MONTH_EN[k.m]) : (k.d + " tháng " + k.m);
+    case "dapso":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      var u = (k.donvi && k.donvi.length) ? (en ? k.donvi[k.donvi.length - 1] : k.donvi[0]) : "";
+      return k.so + (u ? " " + u : "");
+    default: return k.dapan;
+  }
+}
+
+/* ----- Chấm một ô: trả về {st: dung|gan|sai|trong, sc, msg:[vi,en]} ----- */
+function gradeCell(id){
+  var k = ANSWER_KEY[id]; if (!k) return null;
+  var val = (S.v[id] || "").toString();
+  if (!val.trim()) return {st:"trong", sc:0};
+  var ok = false, t, low, na, nums, okNum, okTu, okDv, acc;
+  switch (k.kieu){
+    case "so":
+      t = val.replace(/\s/g,"").replace(/^y=/i,"").replace(/[.,;]+$/,"").replace(/(\d)(st|nd|rd|th)$/i,"$1");
+      ok = (/^\d+$/.test(t) && /^\d+$/.test(k.dapan)) ? Number(t) === Number(k.dapan) : cleanText(t) === cleanText(k.dapan);
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "chu":
+      acc = [k.dapan].concat(k.en || []).concat(k.them || []);
+      if (acc.some(function(a){ return cleanText(val) === cleanText(a); })) return {st:"dung",sc:1};
+      if ([k.dapan].concat(k.them || []).some(function(a){ return noAccent(val) === noAccent(a); })) return {st:"gan",sc:0.5,msg:["Đúng chữ rồi, nhớ gõ dấu nhé!","The word is right, remember the accent marks!"]};
+      return {st:"sai",sc:0};
+    case "phep":
+      return sameExpr(val, k.dapan) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "phepct":
+      t = normExpr(val);
+      return (t === k.dapan || t === k.dapan.split("=")[0]) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "hang":
+      var tq = noAccent(val), fd = {}, bad = false, wm = {khong:0,mot:1,hai:2,ba:3,bon:4,tu:4,nam:5,lam:5,sau:6,bay:7,tam:8,chin:9};
+      tq.replace(/(\d+|khong|mot|hai|ba|bon|tu|nam|lam|sau|bay|tam|chin)\s*(nghin|ngan|tram|chuc|don vi)/g, function(m0, a0, u0){
+        var uu = (u0 === "nghin" || u0 === "ngan") ? "n" : (u0 === "tram" ? "t" : (u0 === "chuc" ? "c" : "u"));
+        var vv = /^\d+$/.test(a0) ? +a0 : wm[a0];
+        if (fd[uu] !== undefined) bad = true;
+        fd[uu] = vv; return m0; });
+      if (bad) return {st:"sai",sc:0};
+      var okh = Object.keys(fd).every(function(u1){ return fd[u1] === (k.d[u1] || 0); }) && Object.keys(k.d).every(function(u2){ return !(k.d[u2] > 0) || fd[u2] !== undefined; });
+      return okh ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "tongs":
+      var nm = (nfc(val).replace(/(\d)[ .](?=\d{3}\b)/g,"$1").match(/\d+/g) || []).map(Number);
+      var sm = function(a){ return a.reduce(function(x,y){ return x + y; }, 0); };
+      var ix = nm.indexOf(k.tot);
+      if (ix >= 0 && nm.length === k.set.length + 1) nm.splice(ix,1);
+      var s1 = nm.slice().sort(function(x,y){ return x - y; }).join(","), s2 = k.set.slice().sort(function(x,y){ return x - y; }).join(",");
+      return (s1 === s2 && sm(nm) === k.tot) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "giua":
+      var lt = (nfc(val).match(/\b[A-Z]+\b/g) || []).join("");
+      if (!lt && /^[A-Za-z]{3}$/.test(val.trim())) lt = val.trim().toUpperCase();
+      if (lt.length !== 3) return {st:"sai",sc:0};
+      return k.set.indexOf(lt[0] + "|" + [lt[1], lt[2]].sort().join("")) >= 0 ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "doan":
+      var sg = (nfc(val).match(/\b[A-Z]{2}\b/g) || []).map(function(w){ return w.split("").sort().join(""); });
+      var sgu = sg.filter(function(x,i){ return sg.indexOf(x) === i; });
+      var need = k.set.map(function(w){ return w.split("").sort().join(""); }), extra = (k.xt || []).map(function(w){ return w.split("").sort().join(""); });
+      return (need.every(function(x){ return sgu.indexOf(x) >= 0; }) && sgu.every(function(x){ return need.indexOf(x) >= 0 || extra.indexOf(x) >= 0; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "baso":
+      nums = (val.match(/\d+/g) || []).map(Number);
+      return (nums.length && nums.every(function(x,i){ return k.ok.indexOf(x) >= 0 && nums.indexOf(x) === i; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "gocs":
+      var toks = nfc(val).toUpperCase().split(/[^A-Z]+/), keys2 = [], ps = k.pts;
+      var okl = function(w){ return w.split("").every(function(ch){ return ps.indexOf(ch) >= 0; }); };
+      var t3 = toks.filter(function(w){ return w.length === 3 && okl(w); });
+      if (t3.length) t3.forEach(function(w){ keys2.push(w[1] + [w[0], w[2]].sort().join("")); });
+      else {
+        var t2 = toks.filter(function(w){ return w.length === 2 && okl(w); });
+        for (var q2 = 0; q2 + 1 < t2.length; q2 += 2){
+          var a1 = t2[q2], b1 = t2[q2+1], vx = a1.split("").filter(function(c){ return b1.indexOf(c) >= 0; })[0];
+          if (!vx) return {st:"sai",sc:0};
+          keys2.push(vx + [a1.replace(vx,""), b1.replace(vx,"")].sort().join(""));
+        }
+      }
+      var uq2 = keys2.filter(function(x,i){ return keys2.indexOf(x) === i; });
+      return (uq2.length === keys2.length && keys2.length === k.set.length && k.set.every(function(x){ return keys2.indexOf(x) >= 0; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "ptc":
+      if (k.bare !== undefined && /^\d+$/.test(val.trim())) return Number(val) === k.bare ? {st:"dung",sc:1} : {st:"sai",sc:0};
+      t = nfc(val).toLowerCase().replace(/[×x·]/g,"*").replace(/[÷]/g,":").replace(/[–−—‒]/g,"-").replace(/\s+/g,"").replace(/[.=]+$/,"").match(/^(\d+)([+\-*:])(\d+)(?:=(\d+))?$/);
+      if (!t || (t[4] !== undefined && +t[4] !== k.r)) return {st:"sai",sc:0};
+      return k.ok.some(function(p){ return p[0] === +t[1] && p[1] === t[2] && p[2] === +t[3]; }) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "pheplist":
+      var sv = nfc(val).toLowerCase().replace(/[–−—‒]/g,"-"), keys = [], rg = /(\d+)\s*([x×*·:÷])\s*(\d+)(?:\s*=\s*\d+)?/g, mm, bad = false;
+      while ((mm = rg.exec(sv))){
+        var pa = +mm[1], pb = +mm[3], isM = /[x×*·]/.test(mm[2]);
+        if (isM !== (k.op === "*")) bad = true;
+        keys.push(isM ? Math.min(pa,pb) + "*" + Math.max(pa,pb) : pa + ":" + pb);
+      }
+      var rest = sv.replace(rg, " ");
+      if (k.op === ":") (rest.match(/\d+/g) || []).forEach(function(nn){
+        nn = +nn; var isDiv = k.items.some(function(p){ return p[0] === nn; });
+        keys.push((isDiv ? nn : nn * k.d) + ":" + k.d);
+      });
+      else {
+        var prods = keys.map(function(x){ var q = x.split("*"); return q[0] * q[1]; });
+        (rest.match(/\d+/g) || []).forEach(function(nn){
+          nn = +nn;
+          if (prods.indexOf(nn) >= 0) return;
+          var it = k.items.filter(function(p){ return p[0] * p[1] === nn; });
+          if (it.length === 1) keys.push(Math.min(it[0][0], it[0][1]) + "*" + Math.max(it[0][0], it[0][1])); else bad = true;
+        });
+      }
+      var need = k.items.map(function(p){ return k.op === "*" ? Math.min(p[0],p[1]) + "*" + Math.max(p[0],p[1]) : p[0] + ":" + p[1]; });
+      var uq = keys.filter(function(x,i){ return keys.indexOf(x) === i; });
+      return (!bad && uq.length === keys.length && keys.length === need.length && need.every(function(x){ return keys.indexOf(x) >= 0; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "ptkq":
+      if (/^\d+$/.test(val.trim())) return Number(val) === k.r ? {st:"dung",sc:1} : {st:"sai",sc:0};
+      return sameExpr(val, k.dapan) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "truhp":
+      t = normExpr(val).match(/^(\d+)-(\d+)(?:=(\d+))?$/);
+      if (!t) return {st:"sai",sc:0};
+      var ta = +t[1], tb = +t[2];
+      if (ta - tb !== k.r || (t[3] !== undefined && +t[3] !== k.r)) return {st:"sai",sc:0};
+      if (!k.ok.some(function(p){ return p[0] === ta && p[1] === tb; })) return {st:"sai",sc:0};
+      var kt = Object.keys(ANSWER_KEY);
+      for (var v2 = 0; v2 < kt.length && kt[v2] !== id; v2++){
+        var ot3 = ANSWER_KEY[kt[v2]];
+        if (ot3.kieu === "truhp" && ot3.nhom === k.nhom){
+          var om = normExpr(S.v[kt[v2]] || "").match(/^(\d+)-(\d+)/);
+          if (om && +om[1] === ta && +om[2] === tb) return {st:"sai",sc:0,msg:["Phép trừ này trùng với ô trước, hãy viết phép khác!","This is the same as an earlier box, write a different subtraction!"]};
+        }
+      }
+      return {st:"dung",sc:1};
+    case "congp":
+      t = normExpr(val).match(/^(\d+)\+(\d+)(?:=(\d+))?$/);
+      if (!t) return {st:"sai",sc:0};
+      var pa = +t[1], pb = +t[2], pmin = Math.min(pa,pb), pmax = Math.max(pa,pb);
+      if (pa + pb !== k.total || (t[3] !== undefined && +t[3] !== k.total)) return {st:"sai",sc:0};
+      if (!k.ok.some(function(p){ return Math.min(p[0],p[1]) === pmin && Math.max(p[0],p[1]) === pmax; })) return {st:"sai",sc:0};
+      var kc = Object.keys(ANSWER_KEY);
+      for (var u = 0; u < kc.length && kc[u] !== id; u++){
+        var oc = ANSWER_KEY[kc[u]];
+        if (oc.kieu === "congp" && oc.nhom === k.nhom){
+          var ot = normExpr(S.v[kc[u]] || "").match(/^(\d+)\+(\d+)/);
+          if (ot && Math.min(+ot[1],+ot[2]) === pmin && Math.max(+ot[1],+ot[2]) === pmax) return {st:"sai",sc:0,msg:["Phép cộng này trùng với ô trước, hãy viết phép khác!","This is the same as an earlier box, write a different addition!"]};
+        }
+      }
+      return {st:"dung",sc:1};
+    case "bo":
+      var vals = k.hang.map(function(h){ var m = (S.v[h] || "").match(/\d+/); return m ? Number(m[0]) : null; });
+      var used = {}, kb = Object.keys(ANSWER_KEY);
+      kb.forEach(function(x){
+        var o2 = ANSWER_KEY[x];
+        if (o2.kieu === "bo" && o2.nhom === k.nhom && o2.r < k.r && o2.pos === 0){
+          var vv = o2.hang.map(function(h){ var m = (S.v[h] || "").match(/\d+/); return m ? Number(m[0]) : null; });
+          if (vv.every(function(z){ return z !== null; })) k.combos.forEach(function(c,ci){ if (c.every(function(z,zi){ return z === vv[zi]; })) used[ci] = 1; });
+        }
+      });
+      return k.combos.some(function(c,ci){ return !used[ci] && c.every(function(z,zi){ return vals[zi] === null || z === vals[zi]; }); }) && vals[k.pos] !== null ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "thutu":
+      nums = (val.match(/\d+/g) || []).map(Number);
+      return (nums.length === k.seq.length && nums.every(function(x,i){ return x === k.seq[i]; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "tapso":
+      nums = (val.match(/\d+/g) || []).map(Number);
+      if (!nums.length) return {st:"sai",sc:0};
+      var uniq = nums.filter(function(x,i){ return nums.indexOf(x) === i; });
+      return (uniq.length === nums.length && nums.length === k.set.length && k.set.every(function(x){ return nums.indexOf(x) >= 0; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "chia":
+      if (k.bare && /^\d+$/.test(val.trim())) return Number(val) === k.r ? {st:"dung",sc:1} : {st:"sai",sc:0};
+      t = parseDiv(val);
+      return (t && t.a === k.a && t.b === k.d && (t.r === null || t.r === k.r)) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "chiap":
+      var X;
+      if (k.bare && /^\d+$/.test(val.trim())) X = Number(val) * k.d;
+      else {
+        t = parseDiv(val);
+        if (!t || t.b !== k.d || t.a % k.d !== 0 || (t.r !== null && t.r !== t.a / k.d)) return {st:"sai",sc:0};
+        X = t.a;
+      }
+      if (k.ds.indexOf(X) < 0) return {st:"sai",sc:0};
+      var kk = Object.keys(ANSWER_KEY);
+      for (var w = 0; w < kk.length && kk[w] !== id; w++){
+        var oo = ANSWER_KEY[kk[w]];
+        if (oo.kieu === "chiap" && oo.nhom === k.nhom){
+          var ov2 = S.v[kk[w]] || "", Y = null, ot2;
+          if (oo.bare && /^\d+$/.test(ov2.trim())) Y = Number(ov2) * oo.d;
+          else { ot2 = parseDiv(ov2); if (ot2) Y = ot2.a; }
+          if (Y === X) return {st:"sai",sc:0,msg:["Phép chia này trùng với ô trước, hãy viết phép khác!","This is the same as an earlier box, write a different division!"]};
+        }
+      }
+      return {st:"dung",sc:1};
+    case "nhanp":
+      t = parseMul(val);
+      if (!t || t.a < 1 || t.b < 1) return {st:"sai",sc:0};
+      var pr = t.a * t.b;
+      if (t.r !== null && t.r !== pr) return {st:"sai",sc:0};
+      if (k.a && t.a !== k.a) return {st:"sai",sc:0};
+      if (k.p.indexOf(pr) < 0) return {st:"sai",sc:0};
+      if (k.d1 && (t.a > 9 || t.b > 9)) return {st:"sai",sc:0};
+      var ks = Object.keys(ANSWER_KEY);
+      for (var q = 0; q < ks.length && ks[q] !== id; q++){
+        var o = ANSWER_KEY[ks[q]];
+        if (o.kieu === "nhanp" && o.nhom === k.nhom){
+          var ot = parseMul(S.v[ks[q]] || "");
+          if (ot && ot.a === t.a && ot.b === t.b) return {st:"sai",sc:0,msg:["Phép nhân này trùng với ô trước, hãy viết phép khác!","This is the same as an earlier box, write a different multiplication!"]};
+        }
+      }
+      return {st:"dung",sc:1};
+    case "nhan":
+      t = parseMul(val);
+      return (t && t.a === k.a && t.b === k.b && (t.r === null || t.r === k.r)) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "tong":
+      t = parseSum(val);
+      return (t && t.parts.length === k.n && t.parts.every(function(x){ return x === k.t; }) && (t.r === null || t.r === k.t*k.n)) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "ngay":
+      t = parseDate(val);
+      return (t && t.d === k.d && t.m === k.m) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dungsai": case "chon": case "noi":
+      return val === k.dapan ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dapso":
+      low = cleanText(val); na = noAccent(val);
+      nums = (val.replace(/(\d)[ .](?=\d{3}(?!\d))/g, "$1").match(/\d+/g) || []).map(Number);
+      okNum = nums.indexOf(Number(k.so)) >= 0;
+      okTu = (k.tu || []).every(function(gr){ return gr.some(function(w){ return low.indexOf(cleanText(w)) >= 0 || na.indexOf(noAccent(w)) >= 0; }); });
+      okDv = !k.donvi || !k.donvi.length || k.donvi.some(function(u){ return low.indexOf(cleanText(u)) >= 0 || na.indexOf(noAccent(u)) >= 0; });
+      if (okNum && okTu && okDv) return {st:"dung",sc:1};
+      if (okNum && okTu) return {st:"gan",sc:0.5,msg:["Đúng số rồi, nhớ ghi đơn vị nhé!","The number is right, remember the unit!"]};
+      return {st:"sai",sc:0};
+  }
+  return {st:"sai",sc:0};
+}
+</script>
+
+<!-- ================= SCRIPT 2: GIAO DIỆN ================= -->
+<script>
+(function(){
+  var SL = {}, NOIS = [];
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bai"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lg"));
+  var phu = document.getElementById("btnPhu");
+
+  function redrawNoi(){ NOIS.forEach(function(f){ f(); }); }
+
+  /* ----- Nút chuyển ngôn ngữ: đổi ngay, không tải lại, không mất bài ----- */
+  function refreshPhuBtn(){
+    var on = document.body.classList.contains("phuhuynh");
+    phu.innerHTML = on ? bi("Tắt chế độ ba mẹ", "Exit parent mode") : bi("Chế độ ba mẹ", "Parent mode");
+  }
+  function applyLang(l, persist){
+    var h = document.documentElement;
+    h.setAttribute("data-lang", l); h.setAttribute("lang", l);
+    langBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+    updateProgress(); refreshPhuBtn(); redrawNoi();
+  }
+  langBtns.forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.l, true); }); });
+
+  function setVal(id, v){
+    S.v[id] = v; save();
+    var s = SL[id]; if (s) clearMark(s);
+    updateProgress();
+  }
+  function clearMark(s){
+    s.classList.remove("ok","gan","sai");
+    var m = s.querySelector(".mk"); if (m) m.innerHTML = "";
+  }
+  function showMark(s, r){
+    clearMark(s);
+    var m = s.querySelector(".mk"); if (!m || !r) return;
+    var msg = r.msg ? "<small>" + bi(r.msg[0], r.msg[1]) + "</small>" : "";
+    if (r.st === "dung"){ s.classList.add("ok"); m.textContent = "✔"; }
+    else if (r.st === "gan"){ s.classList.add("gan"); m.innerHTML = "⚠" + msg; }
+    else if (r.st === "sai"){ s.classList.add("sai"); m.innerHTML = "✘" + msg; }
+    redrawNoi();
+  }
+
+  /* ----- Tạo ô nhập theo loại (mỗi ô chỉ có MỘT bản, dùng chung cho hai ngôn ngữ) ----- */
+  slots.forEach(function(slot){
+    var id = slot.dataset.id, kind = slot.dataset.kind;
+    SL[id] = slot;
+    if (kind === "text"){
+      var i = document.createElement("input");
+      i.type = "text"; i.className = "in w-" + (slot.dataset.w || "m");
+      i.setAttribute("autocomplete","off"); i.setAttribute("autocapitalize","off"); i.spellcheck = false;
+      if (slot.dataset.ph) i.placeholder = slot.dataset.ph;
+      if (slot.dataset.num) i.inputMode = "numeric";
+      i.value = S.v[id] || "";
+      i.addEventListener("input", function(){ setVal(id, i.value); });
+      slot.appendChild(i);
+    } else if (kind === "ta"){
+      var t = document.createElement("textarea");
+      t.className = "ta"; t.rows = +(slot.dataset.rows || 4); t.spellcheck = false;
+      t.value = S.v[id] || "";
+      t.addEventListener("input", function(){ setVal(id, t.value); });
+      slot.appendChild(t);
+    } else if (kind === "ds"){
+      ["Đ","S"].forEach(function(l){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dsb"; b.dataset.v = l;
+        b.innerHTML = bi(l, l === "Đ" ? "T" : "F"); /* hiển thị Đ/S hoặc T/F, giá trị lưu vẫn là Đ/S */
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === l ? "" : l); sync(slot); });
+        slot.appendChild(b);
+      });
+      sync(slot);
+    } else if (kind === "choice"){
+      Array.prototype.forEach.call(slot.querySelectorAll(".ch"), function(b){
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === b.dataset.v ? "" : b.dataset.v); sync(slot); });
+      });
+      sync(slot);
+    }
+    var mk = document.createElement("span"); mk.className = "mk"; slot.appendChild(mk);
+    if (ANSWER_KEY[id]){
+      var da = document.createElement("span"); da.className = "dapan-slot";
+      da.innerHTML = bi("Đáp án: " + fmtAns(ANSWER_KEY[id], "vi"), "Answer: " + fmtAns(ANSWER_KEY[id], "en"));
+      slot.appendChild(da);
+    }
+  });
+
+  function sync(slot){
+    var id = slot.dataset.id, v = S.v[id] || "";
+    Array.prototype.forEach.call(slot.querySelectorAll(".dsb,.ch"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+  }
+
+  /* ----- Bài nối: bấm phép tính bên trái rồi bấm kết quả bên phải ----- */
+  function initNoi(wrap){
+    var svg = wrap.querySelector(".noi-svg");
+    var lefts = Array.prototype.slice.call(wrap.querySelectorAll(".noi-l"));
+    var rights = Array.prototype.slice.call(wrap.querySelectorAll(".noi-r"));
+    var sel = null;
+    function pt(el, side){
+      var a = el.getBoundingClientRect(), b = wrap.getBoundingClientRect();
+      return {x:(side === "r" ? a.right : a.left) - b.left, y:(a.top + a.bottom)/2 - b.top};
+    }
+    function draw(){
+      var b = wrap.getBoundingClientRect(), h = "";
+      svg.setAttribute("width", b.width); svg.setAttribute("height", b.height);
+      svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+      lefts.forEach(function(l){
+        var key = l.dataset.mau || (l.dataset.id ? S.v[l.dataset.id] : "");
+        if (!key) return;
+        var r = rights.filter(function(x){ return x.dataset.key === key; })[0]; if (!r) return;
+        var p = pt(l, "r"), q = pt(r, "l");
+        var cls = l.dataset.mau ? "mau" : (l.classList.contains("ok") ? "ok" : (l.classList.contains("sai") ? "sai" : ""));
+        h += '<line class="' + cls + '" x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '"/>';
+      });
+      svg.innerHTML = h;
+    }
+    lefts.forEach(function(l){
+      if (l.dataset.mau) return;
+      l.addEventListener("click", function(){
+        sel = (sel === l) ? null : l;
+        lefts.forEach(function(x){ x.classList.toggle("sel", x === sel); });
+      });
+    });
+    rights.forEach(function(r){
+      r.addEventListener("click", function(){
+        if (!sel) return;
+        var id = sel.dataset.id;
+        setVal(id, S.v[id] === r.dataset.key ? "" : r.dataset.key);
+        sel.classList.remove("sel"); sel = null; draw();
+      });
+    });
+    var xoa = wrap.parentNode.querySelector(".noi-xoa");
+    if (xoa) xoa.addEventListener("click", function(){
+      lefts.forEach(function(l){ if (l.dataset.id) setVal(l.dataset.id, ""); l.classList.remove("sel"); });
+      sel = null; draw();
+    });
+    NOIS.push(draw); draw();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".noi"), initNoi);
+  window.addEventListener("resize", redrawNoi);
+  window.addEventListener("load", redrawNoi);
+
+  /* ----- Thanh tiến độ ----- */
+  function updateProgress(){
+    var all = slots.filter(function(s){ return !s.dataset.nocount; });
+    var done = all.filter(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; }).length;
+    document.getElementById("bar").style.width = (all.length ? done*100/all.length : 0) + "%";
+    document.getElementById("tiendo").innerHTML = bi("Đã làm " + done + " / " + all.length + " ô", "Done " + done + " / " + all.length + " boxes");
+  }
+
+  /* ----- Chấm theo từng bài ----- */
+  function keyedSlots(card){ return Array.prototype.slice.call(card.querySelectorAll(".slot")).filter(function(s){ return ANSWER_KEY[s.dataset.id]; }); }
+  function checkCard(card){
+    var r = {sc:0, n:0, wrong:0, empty:0, near:0};
+    keyedSlots(card).forEach(function(s){
+      var g = gradeCell(s.dataset.id); showMark(s, g);
+      r.n++; r.sc += g.sc;
+      if (g.st === "sai") r.wrong++; else if (g.st === "trong") r.empty++; else if (g.st === "gan") r.near++;
+    });
+    return r;
+  }
+
+  cards.forEach(function(card){
+    var bai = card.dataset.bai, n = keyedSlots(card).length;
+    var note = ANSWER_NOTES[bai];
+    if (note){ var dn = document.createElement("div"); dn.className = "dapan-note"; dn.innerHTML = bi("Đáp án: " + note[0], "Answer: " + note[1]); card.appendChild(dn); }
+    if (!HAS_KEY || !n) return;
+    var f = document.createElement("div"); f.className = "chan";
+    f.innerHTML = '<button type="button" class="btn kt">' + bi("Kiểm tra", "Check") + '</button>' +
+                  '<button type="button" class="btn phu xem" hidden>' + bi("Xem đáp án", "Show answer") + '</button><span class="tb"></span>';
+    card.appendChild(f);
+    var tb = f.querySelector(".tb"), xem = f.querySelector(".xem");
+    f.querySelector(".kt").addEventListener("click", function(){
+      var r = checkCard(card);
+      var giai = card.querySelector(".giai") ? bi(" Ba mẹ xem lại phần bài giải nhé.", " Parents, please check the solution.") : "";
+      if (!r.wrong && !r.empty && !r.near){ tb.style.color = "#1e9e5a"; tb.innerHTML = bi("Giỏi quá! Đúng hết rồi 🎉", "Great job! All correct 🎉") + giai; return; }
+      S.att[bai] = (S.att[bai] || 0) + 1; save();
+      tb.style.color = "#c0392b";
+      if (r.empty) tb.innerHTML = bi("Em còn ô chưa điền nhé!", "Some boxes are still empty!");
+      else if (!r.wrong) tb.innerHTML = bi("Gần đúng rồi, xem dấu ⚠ nhé!", "Almost there, look at the ⚠ marks!");
+      else tb.innerHTML = S.att[bai] >= 2 ? bi("Vẫn còn chỗ chưa đúng. Bấm “Xem đáp án” nhé.", "Still some mistakes. Tap “Show answer”.")
+                                           : bi("Thử lại nhé! Có chỗ chưa đúng.", "Try again! Something isn't right yet.");
+      if (S.att[bai] >= 2){ xem.hidden = false; }
+    });
+    xem.addEventListener("click", function(){ card.classList.add("lo"); });
+    if ((S.att[bai] || 0) >= 2) xem.hidden = false;
+  });
+
+  /* ----- Nộp bài ----- */
+  function dstr(iso){ var d = new Date(iso); return bi(d.toLocaleString("vi-VN"), d.toLocaleString("en-GB")); }
+  document.getElementById("btnNop").addEventListener("click", function(){
+    var box = document.getElementById("ketqua"), html = "", tong = 0, diem = 0, chuaLam = 0, reviewList = [], rows = [];
+    cards.forEach(function(card){
+      var ten = bi(card.dataset.tenVi, card.dataset.tenEn), ks = keyedSlots(card);
+      if (HAS_KEY && ks.length){
+        var r = checkCard(card); tong += r.n; diem += r.sc; chuaLam += r.empty;
+        var icon = (r.sc === r.n) ? "✔" : (r.sc === 0 ? "✘" : "⚠");
+        rows.push("<li>" + ten + ": " + bi(fmtVi(r.sc) + "/" + r.n, fmtEn(r.sc) + "/" + r.n) + " " + icon +
+                  (r.empty ? " " + bi("(còn " + r.empty + " ô chưa điền)", "(" + r.empty + " empty)") : "") + "</li>");
+      } else {
+        var any = Array.prototype.slice.call(card.querySelectorAll(".slot")).some(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; });
+        if (HAS_KEY) reviewList.push(ten + (any ? "" : bi(" (chưa làm)", " (not done)")));
+        else rows.push("<li>" + ten + ": " + (any ? bi("đã làm", "done") : bi("chưa làm", "not done")) + "</li>");
+      }
+    });
+    var truoc = []; try { truoc = JSON.parse(localStorage.getItem(KEY_STORE + "_ketqua") || "[]"); } catch (e) {}
+    if (HAS_KEY){
+      var tl = tong ? diem/tong : 0;
+      var khen = tl >= 0.9 ? bi("Tuyệt vời! 🎉", "Excellent! 🎉")
+               : (tl >= 0.6 ? bi("Giỏi lắm! Cố gắng thêm nhé 👍", "Well done! Keep going 👍")
+                            : bi("Cố gắng lên, em xem lại các bài chưa đúng nhé 💪", "Keep trying, look at the exercises that are not right yet 💪"));
+      html += "<h2>" + bi("Kết quả", "Results") + "</h2><p class='diem'>" +
+              bi("Điểm: " + fmtVi(diem) + " / " + tong + " ô", "Score: " + fmtEn(diem) + " / " + tong + " boxes") + " &nbsp; " + khen + "</p>";
+      if (chuaLam) html += "<p>" + bi("Còn " + chuaLam + " ô chưa điền.", chuaLam + " boxes are still empty.") + "</p>";
+      html += "<ul>" + rows.join("") + "</ul>";
+      if (reviewList.length) html += "<p class='small'>" + bi("Ba mẹ xem lại cùng bé (không chấm tự động): ", "Parents, please review with your child (not auto-graded): ") + reviewList.join("; ") + ".</p>";
+      if (truoc.length){
+        html += "<p class='small'>" + bi("Các lần nộp trước: ", "Previous submissions: ") + truoc.slice(-3).map(function(x){
+          var d = x.iso ? dstr(x.iso) : (x.t || "");
+          return d + " – " + bi(fmtVi(x.diem) + "/" + x.tong, fmtEn(x.diem) + "/" + x.tong);
+        }).join(" | ") + "</p>";
+      }
+      truoc.push({iso:new Date().toISOString(), diem:diem, tong:tong});
+      try { localStorage.setItem(KEY_STORE + "_ketqua", JSON.stringify(truoc.slice(-20))); } catch (e) {}
+    } else {
+      html += "<h2>" + bi("Bài đã làm", "Work done") + "</h2><ul>" + rows.join("") + "</ul>";
+    }
+    box.innerHTML = html; box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  /* ----- Làm lại ----- */
+  document.getElementById("btnLam").addEventListener("click", function(){
+    if (confirm(tx("Em có chắc muốn xóa hết bài làm để làm lại không?", "Are you sure you want to erase all your work and start over?"))){
+      S = {v:{}, att:{}}; save(); location.reload();
+    }
+  });
+
+  /* ----- Chế độ ba mẹ ----- */
+  if (HAS_KEY){ phu.hidden = false; }
+  phu.addEventListener("click", function(){
+    if (document.body.classList.contains("phuhuynh")){ document.body.classList.remove("phuhuynh"); refreshPhuBtn(); return; }
+    var m = prompt(tx("Nhập mã của ba mẹ:", "Enter the parents' code:"));
+    if (m === MA_BA_ME){ document.body.classList.add("phuhuynh"); refreshPhuBtn(); }
+    else if (m !== null) alert(tx("Mã chưa đúng.", "Wrong code."));
+  });
+
+  applyLang(getLang(), false);
+  setTimeout(redrawNoi, 50);
+})();
+</script>
+</body>
+</html>

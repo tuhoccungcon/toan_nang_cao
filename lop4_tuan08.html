@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập toán lớp 4 - Tuần 8 / Grade 4 Math - Week 8</title>
+<script>/* nhớ ngôn ngữ đã chọn, chạy sớm để không bị nháy */try{var l=localStorage.getItem("baitap_lang");if(l==="en"||l==="vi"){document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);}}catch(e){}</script>
+<style>
+/* ===== Giao diện chung ===== */
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2b3a;--main:#4f8cff;--main2:#2f6fe0;--ok:#1e9e5a;--warn:#d99a00;--bad:#d9434e;--line:#cfd8ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:21px;line-height:1.75;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--main);padding:6px 14px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+header h1{margin:0;font-size:28px;text-align:center;color:var(--main2)}
+.tien{height:14px;background:#e7edf9;border-radius:99px;overflow:hidden;margin-top:4px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#37c38a);transition:width .3s}
+#tiendo{display:block;text-align:center;font-size:16px;color:#556}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+.luuy{font-size:16px;color:#667;text-align:center;margin:6px 0 0}
+h2.phan{margin:26px 0 6px;font-size:26px;color:#1b3a8c}
+p.hd{margin:12px 2px 8px;font-weight:700;font-style:italic}
+.bai{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(79,140,255,.12)}
+.bai h3{margin:0 0 4px;font-size:22px;color:#1b3a8c}
+.bai p{margin:4px 0}
+.dong{margin:6px 0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px}
+.dong .so{font-weight:700;min-width:28px}
+.dong > .so + span{flex:1 1 240px;min-width:0}
+.blk{display:block}
+/* ===== Ô nhập ===== */
+.slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;vertical-align:middle}
+.slot.blk{display:flex;width:100%}
+.in,.ta{font:inherit;font-size:22px;border:none;border-bottom:3px dashed #8aa4d6;background:#f4f8ff;border-radius:8px 8px 0 0;padding:2px 8px;color:#143;outline:none}
+.in:focus,.ta:focus{background:#e6f0ff;border-bottom-color:var(--main2)}
+.w-xs{width:72px;text-align:center}.w-s{width:110px}.w-m{width:170px}.w-l{width:300px;max-width:100%}.w-xl{width:540px;max-width:100%}
+.ta{width:100%;border:2px dashed #8aa4d6;border-radius:12px;padding:8px 10px;line-height:1.5;resize:vertical}
+.giai label,.dapso{font-weight:700}
+.giai{margin-top:8px}
+.dapso{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dsb,.ch{font:inherit;cursor:pointer;border:3px solid #9db4e3;background:#fff;color:#234;border-radius:12px;min-width:52px;min-height:52px;padding:2px 12px}
+.dsb.on{background:#fff0b8;border-color:#e0a100;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choices.row{flex-direction:row;flex-wrap:wrap;gap:10px}
+.ch{text-align:left;border-radius:14px;padding:4px 16px;border-color:#cdd8f0}
+.ch.on{border:4px solid #e0334c;border-radius:999px;background:#fff1f3;font-weight:700}
+/* ===== Dấu chấm điểm ===== */
+.mk{font-weight:700;font-size:22px}
+.mk small{font-size:15px;font-weight:400;margin-left:4px}
+.slot.ok .in,.slot.ok .ta{border-color:var(--ok);background:#e8f8ef}.slot.ok .mk{color:var(--ok)}
+.slot.gan .in,.slot.gan .ta{border-color:var(--warn);background:#fff8e1}.slot.gan .mk{color:var(--warn)}
+.slot.sai .in,.slot.sai .ta{border-color:var(--bad);background:#fdeceb}.slot.sai .mk{color:var(--bad)}
+.slot.ok .dsb.on,.slot.ok .ch.on{outline:3px solid var(--ok)}
+.slot.sai .dsb.on,.slot.sai .ch.on{outline:3px solid var(--bad)}
+.dapan-slot,.dapan-note{display:none;color:#0b6b3a;background:#e6f7ee;border-radius:8px;padding:0 8px;font-size:18px;font-weight:600}
+.dapan-note{padding:6px 10px;margin-top:8px}
+body.phuhuynh .dapan-slot,.bai.lo .dapan-slot{display:inline-block}
+body.phuhuynh .dapan-note,.bai.lo .dapan-note{display:block}
+/* ===== Nút bấm ===== */
+.btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:14px;padding:8px 20px;min-height:52px;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--main2)}
+.btn.phu{background:#8a93a8;box-shadow:0 4px 0 #6b748a}
+.btn.nop{background:#25b36b;box-shadow:0 4px 0 #168a50;font-size:24px;padding:10px 30px}
+.btn.lam{background:#f08a24;box-shadow:0 4px 0 #c46c10}
+.btn[hidden]{display:none}
+.chan{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{font-size:18px;font-weight:600}
+.hanh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+#ketqua{display:none;background:#fff;border:3px solid #25b36b;border-radius:18px;padding:12px 20px;margin:14px 0}
+#ketqua h2{margin:4px 0;color:#168a50}
+#ketqua .diem{font-size:28px;font-weight:700}
+#ketqua ul{margin:6px 0 6px 22px;padding:0;font-size:19px}
+.small{font-size:17px;color:#556}
+/* ===== Bài nối ===== */
+.noi{position:relative;display:grid;grid-template-columns:minmax(200px,380px) minmax(42px,100px) minmax(130px,180px);max-width:700px;margin:8px 0}
+.noi-col{display:flex;flex-direction:column}
+.noi .noi-l,.noi .noi-r{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 12px;border:2px solid #333;background:#fff;margin-top:-2px;cursor:pointer;user-select:none;font-size:19px}
+.noi .noi-col>:first-child{margin-top:0}
+.noi .noi-l.mau{cursor:default;background:#f2f2f2}
+.noi .noi-l.sel{background:#fff0b8;border-color:#e0a100}
+.noi .noi-r:hover{background:#eef4ff}
+.noi .noi-l.ok{background:#e8f8ef}.noi .noi-l.sai{background:#fdeceb}
+.noi-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.noi-svg line{stroke:#2f6fe0;stroke-width:3;stroke-linecap:round}
+.noi-svg line.mau{stroke:#333;stroke-width:2}
+.noi-svg line.ok{stroke:#1e9e5a}.noi-svg line.sai{stroke:#d9434e}
+/* ===== Hình vẽ ===== */
+.hinh{max-width:100%;height:auto;display:block;margin:8px 0;border:1.5px solid #e2e8f5;border-radius:10px;background:#fff;padding:6px}
+.hinh2{width:min(100%,240px);height:auto;margin:6px 0;display:block}
+.hinh2 text{font-family:inherit;font-size:18px;fill:#222}
+.hinh2 .lb{font-weight:700;font-size:20px}
+.hinh2 .ln{stroke:#222;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ngang{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.cauhoi{border-top:2px dashed var(--line);margin-top:10px;padding-top:8px}
+/* ===== Song ngữ Việt - Anh ===== */
+html[data-lang="vi"] .en{display:none!important}
+html[data-lang="en"] .vi{display:none!important}
+header .hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+header .hd-top h1{text-align:left}
+.lang{display:inline-flex;border:3px solid var(--main);border-radius:14px;overflow:hidden}
+.lg{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:2px 14px;border:none;background:#fff;color:var(--main2);cursor:pointer}
+.lg.on{background:var(--main);color:#fff}
+.tuvung{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.tuvung summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tuvung ul{columns:2 260px;margin:4px 0 8px 18px;padding:0;font-size:19px;line-height:1.6}
+@media(max-width:560px){body{font-size:19px}.bai{padding:10px 12px}.w-xl{width:100%}.noi .noi-l,.noi .noi-r{font-size:16px;padding:3px 6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <h1><span class="vi">TOÁN LỚP 4 – TUẦN 8</span><span class="en">GRADE 4 MATH – WEEK 8</span></h1>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lg on" data-l="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lg" data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="tien"><div id="bar"></div></div>
+  <span id="tiendo"></span>
+</header>
+<main>
+<details class="tuvung"><summary><span class="vi">📘 Từ vựng</span><span class="en">📘 Vocabulary</span></summary>
+<ul>
+  <li>góc nhọn – acute angle</li>
+  <li>góc vuông – right angle</li>
+  <li>góc tù – obtuse angle</li>
+  <li>góc bẹt – straight angle</li>
+  <li>hình tam giác – triangle</li>
+  <li>số tự nhiên liên tiếp – consecutive natural numbers</li>
+  <li>trung bình cộng – average / arithmetic mean</li>
+  <li>tính bằng cách nhanh nhất – calculate in the quickest way</li>
+  <li>chép nhầm dấu – miscopy the sign</li>
+  <li>góc trong / góc ngoài – inner corner / outer corner</li>
+  <li>que diêm – matchstick</li>
+  <li>đi trước / đi sau – go first / go second</li>
+</ul></details>
+<p class="luuy"><span class="vi">Số lớn có thể gõ liền hoặc có dấu cách hàng nghìn (vd: 2000000 hoặc 2 000 000). Khi kể nhiều tam giác, viết cách nhau bằng dấu phẩy hoặc dấu chấm phẩy.</span><span class="en">Large numbers can be typed with or without spaces (e.g. 2000000 or 2 000 000). Separate multiple triangle names with commas or semicolons.</span></p>
+
+<h2 class="phan"><span class="vi">Phần I. Trắc nghiệm khách quan</span><span class="en">Part I. Objective questions</span></h2>
+
+<section class="bai" data-bai="p1_b1" data-ten-vi="Phần I - Bài 1" data-ten-en="Part I - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <b><i><span class="vi">Nối theo mẫu :</span><span class="en">Match (follow the example):</span></i></b></p>
+  <p class="small"><span class="vi">(Bấm vào phép tính bên trái, rồi bấm vào kết quả bên phải để nối. Bấm lại cùng kết quả để bỏ nối.)</span><span class="en">(Tap a calculation on the left, then tap a result on the right to connect them. Tap the same result again to unlink.)</span></p>
+  <div class="noi">
+    <div class="noi-col">
+      <div class="noi-l mau" data-mau="b">1) 43 + 73 + 61 + 57 + 49 =</div>
+      <span class="slot noi-l" data-id="p1_b1_2" data-kind="noi">2) 325 + 742 + 259 + 175 + 641 =</span>
+      <span class="slot noi-l" data-id="p1_b1_3" data-kind="noi">3) 3366 – 4 × (322 – 42 : 7) =</span>
+      <span class="slot noi-l" data-id="p1_b1_4" data-kind="noi">4) 325 × 4 + 3648 : 4 =</span>
+      <span class="slot noi-l" data-id="p1_b1_5" data-kind="noi">5) 1247 + 246 + 352 + 53 + 354 =</span>
+    </div>
+    <div></div>
+    <div class="noi-col">
+      <div class="noi-r" data-key="a">a) 2142</div>
+      <div class="noi-r" data-key="b">b) 283</div>
+      <div class="noi-r" data-key="c">c) 2252</div>
+      <div class="noi-r" data-key="d">d) 2102</div>
+      <div class="noi-r" data-key="e">e) 2212</div>
+    </div>
+    <svg class="noi-svg" aria-hidden="true"></svg>
+  </div>
+  <div class="chan"><button class="btn phu noi-xoa" type="button"><span class="vi">Xóa nối</span><span class="en">Clear links</span></button></div>
+</section>
+
+<p class="hd"><span class="vi">Điền chữ hoặc số thích hợp vào chỗ trống (Bài 2 và Bài 3) :</span><span class="en">Fill in each blank with a suitable number (Exercises 2 and 3):</span></p>
+
+<section class="bai" data-bai="p1_b2" data-ten-vi="Phần I - Bài 2" data-ten-en="Part I - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Trong hình bên có :</span><span class="en">In the figure below, there are:</span></p>
+  <div class="ngang">
+    <div style="flex:1 1 260px">
+      <div class="dong"><span class="so">a)</span><span><span class="slot" data-id="p1_b2_a" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc nhọn ;</span><span class="en">acute angles;</span></span></div>
+      <div class="dong"><span class="so">b)</span><span><span class="slot" data-id="p1_b2_b" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc vuông ;</span><span class="en">right angles;</span></span></div>
+      <div class="dong"><span class="so">c)</span><span><span class="slot" data-id="p1_b2_c" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc tù ;</span><span class="en">obtuse angles;</span></span></div>
+      <div class="dong"><span class="so">d)</span><span><span class="slot" data-id="p1_b2_d" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc bẹt.</span><span class="en">straight angles.</span></span></div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình bài 2" style="max-width:250px">
+  </div>
+</section>
+
+<section class="bai" data-bai="p1_b3" data-ten-vi="Phần I - Bài 3" data-ten-en="Part I - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Trong hình bên có :</span><span class="en">In the figure below, there are:</span></p>
+  <div class="ngang">
+    <div style="flex:1 1 260px">
+      <div class="dong"><span class="so">a)</span><span><span class="slot" data-id="p1_b3_a" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc nhọn ;</span><span class="en">acute angles;</span></span></div>
+      <div class="dong"><span class="so">b)</span><span><span class="slot" data-id="p1_b3_b" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc vuông ;</span><span class="en">right angles;</span></span></div>
+      <div class="dong"><span class="so">c)</span><span><span class="slot" data-id="p1_b3_c" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc tù ;</span><span class="en">obtuse angles;</span></span></div>
+      <div class="dong"><span class="so">d)</span><span><span class="slot" data-id="p1_b3_d" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc bẹt.</span><span class="en">straight angles.</span></span></div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình bài 3" style="max-width:250px">
+  </div>
+</section>
+
+<section class="bai" data-bai="p1_b4" data-ten-vi="Phần I - Bài 4" data-ten-en="Part I - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Đúng ghi Đ, sai ghi S vào ô trống :</span><span class="en">Choose T (True) or F (False) for each statement:</span></p>
+  <p><b>1)</b> <span class="vi">Giá trị của biểu thức 12 472 : (2 × 4) là :</span><span class="en">The value of 12 472 : (2 × 4) is:</span></p>
+  <div class="dong"><span class="so">a)</span><span>24 944 &nbsp;<span class="slot" data-id="p1_b4_1a" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span>1559 &nbsp;<span class="slot" data-id="p1_b4_1b" data-kind="ds"></span></span></div>
+  <p class="cauhoi"><b>2)</b> <span class="vi">Giá trị của biểu thức 34 014 : (3 × 2) là :</span><span class="en">The value of 34 014 : (3 × 2) is:</span></p>
+  <div class="dong"><span class="so">a)</span><span>5669 &nbsp;<span class="slot" data-id="p1_b4_2a" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span>22 676 &nbsp;<span class="slot" data-id="p1_b4_2b" data-kind="ds"></span></span></div>
+  <p class="cauhoi"><b>3)</b> <span class="vi">Giá trị của biểu thức 46 512 – 3 × 4 là :</span><span class="en">The value of 46 512 – 3 × 4 is:</span></p>
+  <div class="dong"><span class="so">a)</span><span>186 036 &nbsp;<span class="slot" data-id="p1_b4_3a" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span>46 500 &nbsp;<span class="slot" data-id="p1_b4_3b" data-kind="ds"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b5" data-ten-vi="Phần I - Bài 5" data-ten-en="Part I - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Khoanh vào chữ đặt trước câu trả lời đúng :</span><span class="en">Choose the letter before the correct answer:</span></p>
+  <p><b>a)</b> <span class="vi">Giá trị của biểu thức <i>a</i> × (<i>b</i> – <i>c</i> : 3) với <i>a</i> = 1024, <i>b</i> = 9 và <i>c</i> = 15 là :</span><span class="en">The value of <i>a</i> × (<i>b</i> – <i>c</i> : 3) for <i>a</i> = 1024, <i>b</i> = 9, and <i>c</i> = 15 is:</span></p>
+  <div class="slot" data-id="p1_b5_a" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. 1024 × (9 – 15 : 3)</button>
+      <button type="button" class="ch" data-v="B">B. 3067</button>
+      <button type="button" class="ch" data-v="C">C. 4096</button>
+    </div>
+  </div>
+  <p class="cauhoi"><b>b)</b> <span class="vi">Giá trị của biểu thức <i>a</i> – (<i>b</i> + 7544 : <i>c</i>) với <i>a</i> = 84 032, <i>b</i> = 32 608 và <i>c</i> = 8 là :</span><span class="en">The value of <i>a</i> – (<i>b</i> + 7544 : <i>c</i>) for <i>a</i> = 84 032, <i>b</i> = 32 608, and <i>c</i> = 8 is:</span></p>
+  <div class="slot" data-id="p1_b5_b" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="A">A. 84 032 – (32 608 + 7544 : 8)</button>
+      <button type="button" class="ch" data-v="B">B. 7371</button>
+      <button type="button" class="ch" data-v="C">C. 50 481</button>
+      <button type="button" class="ch" data-v="D">D. 79 013</button>
+    </div>
+  </div>
+</section>
+
+<section class="bai" data-bai="p1_b6" data-ten-vi="Phần I - Bài 6" data-ten-en="Part I - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Trung bình cộng của hai số tự nhiên bằng 2012. Nếu tăng số thứ nhất gấp ba lần thì trung bình cộng của chúng bằng 4020. Vậy hai số đó là</span><span class="en">The average of two natural numbers is 2012. If the first number is tripled, their average becomes 4020. The two numbers are</span> <span class="slot" data-id="p1_b6_a" data-kind="text" data-w="s" data-num="1"></span> <span class="vi">và</span><span class="en">and</span> <span class="slot" data-id="p1_b6_b" data-kind="text" data-w="s" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b7" data-ten-vi="Phần I - Bài 7" data-ten-en="Part I - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Trung bình cộng của hai số bằng 540. Số thứ nhất hơn số thứ hai 140 đơn vị. Vậy hai số đó là</span><span class="en">The average of two numbers is 540. The first number is 140 greater than the second number. The two numbers are</span> <span class="slot" data-id="p1_b7_a" data-kind="text" data-w="s" data-num="1"></span> <span class="vi">và</span><span class="en">and</span> <span class="slot" data-id="p1_b7_b" data-kind="text" data-w="s" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b8" data-ten-vi="Phần I - Bài 8" data-ten-en="Part I - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Trung bình cộng của ba số bằng 60, trong đó số thứ nhất hơn số thứ hai 14 và kém số thứ ba 8 đơn vị. Vậy ba số đó là</span><span class="en">The average of three numbers is 60; the first number is 14 greater than the second and 8 less than the third. The three numbers are</span> <span class="slot" data-id="p1_b8_a" data-kind="text" data-w="xs" data-num="1"></span> ; <span class="slot" data-id="p1_b8_b" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">và</span><span class="en">and</span> <span class="slot" data-id="p1_b8_c" data-kind="text" data-w="xs" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b9" data-ten-vi="Phần I - Bài 9" data-ten-en="Part I - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Áp dụng quy luật của các số trong hình A để điền số thích hợp thay cho dấu ? trong hình B :</span><span class="en">Apply the rule of the numbers in Figure A to find the two ? numbers in Figure B:</span></p>
+  <div class="ngang">
+    <svg class="hinh2" viewBox="0 0 240 225" role="img" aria-label="Triangle A">
+      <polygon class="ln" points="120,34 38,180 202,180"/>
+      <text x="120" y="24" text-anchor="middle" class="lb">5</text>
+      <text x="120" y="68" text-anchor="middle" class="lb">3</text>
+      <text x="120" y="132" text-anchor="middle" class="lb">60</text>
+      <text x="64" y="170" text-anchor="middle" class="lb">5</text>
+      <text x="176" y="170" text-anchor="middle" class="lb">4</text>
+      <text x="20" y="198" text-anchor="middle" class="lb">40</text>
+      <text x="220" y="198" text-anchor="middle" class="lb">15</text>
+      <text x="120" y="216" text-anchor="middle" class="lb">A</text>
+    </svg>
+    <svg class="hinh2" viewBox="0 0 240 225" role="img" aria-label="Triangle B">
+      <polygon class="ln" points="120,34 38,180 202,180"/>
+      <text x="120" y="24" text-anchor="middle" class="lb">4</text>
+      <text x="120" y="68" text-anchor="middle" class="lb">1</text>
+      <text x="120" y="132" text-anchor="middle" class="lb">100</text>
+      <text x="64" y="170" text-anchor="middle" class="lb" fill="#d9434e">?</text>
+      <text x="174" y="170" text-anchor="middle" class="lb">20</text>
+      <text x="20" y="198" text-anchor="middle" class="lb">26</text>
+      <text x="218" y="198" text-anchor="middle" class="lb" fill="#d9434e">?</text>
+      <text x="120" y="216" text-anchor="middle" class="lb">B</text>
+    </svg>
+  </div>
+  <div class="dong"><span><span class="vi">Số ở góc trong bên trái (?) :</span><span class="en">Inner bottom-left (?):</span> <span class="slot" data-id="p1_b9_in" data-kind="text" data-w="xs" data-num="1"></span> &nbsp;;&nbsp; <span class="vi">số ở góc ngoài bên phải (?) :</span><span class="en">outer bottom-right (?):</span> <span class="slot" data-id="p1_b9_out" data-kind="text" data-w="xs" data-num="1"></span></span></div>
+</section>
+
+<h2 class="phan"><span class="vi">Phần II. Tự luận</span><span class="en">Part II. Written problems</span></h2>
+
+<section class="bai" data-bai="p2_b1" data-ten-vi="Phần II - Bài 1" data-ten-en="Part II - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Tính giá trị của biểu thức sau bằng cách nhanh nhất :</span><span class="en">Calculate the value of each expression in the quickest way:</span></p>
+  <div class="dong"><span class="so">a)</span><span>571 + 785 + 817 + 429 + 215 + 183 = <span class="slot" data-id="p2_b1_a" data-kind="text" data-w="m" data-num="1"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span>327 413 + 450 621 + 672 587 + 549 379 = <span class="slot" data-id="p2_b1_b" data-kind="text" data-w="m" data-num="1"></span></span></div>
+  <div class="giai"><label><span class="vi">Nháp / Bài giải</span><span class="en">Working / Solution</span></label><span class="slot blk" data-id="p2_b1_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b2" data-ten-vi="Phần II - Bài 2" data-ten-en="Part II - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Trung bình cộng của ba số tự nhiên liên tiếp bằng 103. Tìm ba số đó.</span><span class="en">The average of three consecutive natural numbers is 103. Find the three numbers.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b2_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Ba số đó là :</span><span class="en">The three numbers are:</span> <span class="slot" data-id="p2_b2_a" data-kind="text" data-w="xs" data-num="1"></span> ; <span class="slot" data-id="p2_b2_b" data-kind="text" data-w="xs" data-num="1"></span> ; <span class="slot" data-id="p2_b2_c" data-kind="text" data-w="xs" data-num="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b3" data-ten-vi="Phần II - Bài 3" data-ten-en="Part II - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Trung bình cộng của 7 số tự nhiên liên tiếp bằng 2011. Tìm trung bình cộng của năm số cuối trong dãy số đó.</span><span class="en">The average of 7 consecutive natural numbers is 2011. Find the average of the last 5 numbers in that sequence.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b3_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b3_ds" data-kind="text" data-w="s" data-num="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b4" data-ten-vi="Phần II - Bài 4" data-ten-en="Part II - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Trung bình cộng của năm số tự nhiên liên tiếp bằng 2012. Tìm trung bình cộng của ba số ở giữa (không kể số đầu và số cuối) trong dãy số đó.</span><span class="en">The average of 5 consecutive natural numbers is 2012. Find the average of the 3 middle numbers (excluding the first and last).</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b4_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b4_ds" data-kind="text" data-w="s" data-num="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b5" data-ten-vi="Phần II - Bài 5" data-ten-en="Part II - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Năm năm trước, cha hơn con 32 tuổi. Năm nay tổng số tuổi của hai cha con bằng 48. Tìm tuổi của mỗi người hiện nay.</span><span class="en">Five years ago, a father was 32 years older than his child. This year the sum of their ages is 48. Find each person’s current age.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b5_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Tuổi con :</span><span class="en">Child:</span> <span class="slot" data-id="p2_b5_a" data-kind="text" data-w="m"></span> &nbsp;;&nbsp; <span class="vi">tuổi cha :</span><span class="en">father:</span> <span class="slot" data-id="p2_b5_b" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b6" data-ten-vi="Phần II - Bài 6" data-ten-en="Part II - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Khi trừ một số tự nhiên với một số tự nhiên, do sơ suất, một học sinh đã chép nhầm dấu trừ thành dấu cộng nên nhận được kết quả bằng 2012. Tìm hai số đó, biết rằng kết quả của phép tính đúng bằng 540.</span><span class="en">When subtracting one natural number from another, a pupil miscopied – as + and got 2012. Find the two numbers, given that the correct difference is 540.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b6_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Số bị trừ :</span><span class="en">Larger number:</span> <span class="slot" data-id="p2_b6_a" data-kind="text" data-w="s" data-num="1"></span> &nbsp;;&nbsp; <span class="vi">số trừ :</span><span class="en">smaller number:</span> <span class="slot" data-id="p2_b6_b" data-kind="text" data-w="s" data-num="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b7" data-ten-vi="Phần II - Bài 7" data-ten-en="Part II - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Trong hình vẽ bên có :</span><span class="en">In the figure below, how many:</span></p>
+  <div class="ngang">
+    <div style="flex:1 1 260px">
+      <div class="dong"><span class="so">a)</span><span><span class="vi">Bao nhiêu góc nhọn ?</span><span class="en">Acute angles?</span> <span class="slot" data-id="p2_b7_a" data-kind="text" data-w="m"></span></span></div>
+      <div class="dong"><span class="so">b)</span><span><span class="vi">Bao nhiêu góc tù ?</span><span class="en">Obtuse angles?</span> <span class="slot" data-id="p2_b7_b" data-kind="text" data-w="m"></span></span></div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình bài 7" style="max-width:270px">
+  </div>
+</section>
+
+<section class="bai" data-bai="p2_b8" data-ten-vi="Phần II - Bài 8" data-ten-en="Part II - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Cho hình vẽ bên. Hãy kể tên những tam giác :</span><span class="en">Look at the figure below. Name the triangles that have:</span></p>
+  <div class="ngang">
+    <div style="flex:1 1 300px">
+      <div class="dong"><span class="so">a)</span><span><span class="vi">Có 3 góc nhọn :</span><span class="en">3 acute angles:</span> <span class="slot" data-id="p2_b8_a" data-kind="text" data-w="m"></span></span></div>
+      <div class="dong"><span class="so">b)</span><span><span class="vi">Có 1 góc tù :</span><span class="en">1 obtuse angle:</span> <span class="slot" data-id="p2_b8_b" data-kind="text" data-w="m"></span></span></div>
+      <div class="dong"><span class="so">c)</span><span><span class="vi">Có 1 góc vuông :</span><span class="en">1 right angle:</span> <span class="slot" data-id="p2_b8_c" data-kind="text" data-w="l"></span></span></div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình tam giác ABC bài 8" style="max-width:210px">
+  </div>
+</section>
+
+<section class="bai" data-bai="p2_b9" data-ten-vi="Phần II - Bài 9" data-ten-en="Part II - Exercise 9">
+  <p><b><span class="vi">Bài 9. Trò chơi bốc diêm :</span><span class="en">Exercise 9. Matchstick game:</span></b> <span class="vi">Trên bàn có 30 que diêm, hai người chơi, mỗi người lần lượt lấy từ 1 đến 4 que, ai lấy được que cuối cùng là người thắng cuộc. Nếu bạn muốn thắng cuộc thì phải chọn đi trước hay đi sau ? Chiến thuật chơi như thế nào ?</span><span class="en">There are 30 matchsticks on the table. Two players take turns taking 1 to 4 sticks each; whoever takes the last stick wins. If you want to win, should you go first or second? What is the winning strategy?</span></p>
+  <p class="small"><span class="vi">(Bài này máy không chấm tự động. Ba mẹ xem lại cùng bé, đáp án có ở chế độ ba mẹ.)</span><span class="en">(This exercise is not auto-graded. Parents, please review it with your child; the answer is in parent mode.)</span></p>
+  <div class="giai"><label><span class="vi">Bài làm</span><span class="en">Your work</span></label><span class="slot blk" data-id="p2_b9_giai" data-kind="ta" data-rows="4"></span></div>
+</section>
+
+<div class="hanh">
+  <button class="btn nop" id="btnNop" type="button"><span class="vi">Nộp bài</span><span class="en">Submit</span></button>
+  <button class="btn lam" id="btnLam" type="button"><span class="vi">Làm lại</span><span class="en">Start over</span></button>
+  <button class="btn phu" id="btnPhu" type="button" hidden><span class="vi">Chế độ ba mẹ</span><span class="en">Parent mode</span></button>
+</div>
+<div id="ketqua"></div>
+</main>
+
+<!-- ================= SCRIPT 1: DỮ LIỆU + HÀM CHẤM ================= -->
+<script id="logic">
+var KEY_STORE = "baitap_l4_tuan08";
+var LANG_KEY = "baitap_lang";
+var MA_BA_ME = "1234";
+
+var ANSWER_KEY = {
+  p1_b1_2:{kieu:"noi",dapan:"a"},
+  p1_b1_3:{kieu:"noi",dapan:"d"},
+  p1_b1_4:{kieu:"noi",dapan:"e"},
+  p1_b1_5:{kieu:"noi",dapan:"c"},
+  p1_b2_a:{kieu:"so",dapan:"12"},
+  p1_b2_b:{kieu:"so",dapan:"6"},
+  p1_b2_c:{kieu:"so",dapan:"7"},
+  p1_b2_d:{kieu:"so",dapan:"8"},
+  p1_b3_a:{kieu:"so",dapan:"7"},
+  p1_b3_b:{kieu:"so",dapan:"4"},
+  p1_b3_c:{kieu:"so",dapan:"2"},
+  p1_b3_d:{kieu:"so",dapan:"4"},
+  p1_b4_1a:{kieu:"dungsai",dapan:"S"},
+  p1_b4_1b:{kieu:"dungsai",dapan:"Đ"},
+  p1_b4_2a:{kieu:"dungsai",dapan:"Đ"},
+  p1_b4_2b:{kieu:"dungsai",dapan:"S"},
+  p1_b4_3a:{kieu:"dungsai",dapan:"S"},
+  p1_b4_3b:{kieu:"dungsai",dapan:"Đ"},
+  p1_b5_a:{kieu:"chon",dapan:"C"},
+  p1_b5_b:{kieu:"chon",dapan:"C"},
+  p1_b6_a:{kieu:"so",dapan:"2008"},
+  p1_b6_b:{kieu:"so",dapan:"2016"},
+  p1_b7_a:{kieu:"so",dapan:"610"},
+  p1_b7_b:{kieu:"so",dapan:"470"},
+  p1_b8_a:{kieu:"so",dapan:"62"},
+  p1_b8_b:{kieu:"so",dapan:"48"},
+  p1_b8_c:{kieu:"so",dapan:"70"},
+  p1_b9_in:{kieu:"so",dapan:"5"},
+  p1_b9_out:{kieu:"so",dapan:"70"},
+  p2_b1_a:{kieu:"so",dapan:"3000"},
+  p2_b1_b:{kieu:"so",dapan:"2000000",hien:"2 000 000"},
+  p2_b2_a:{kieu:"so",dapan:"102"},
+  p2_b2_b:{kieu:"so",dapan:"103"},
+  p2_b2_c:{kieu:"so",dapan:"104"},
+  p2_b3_ds:{kieu:"so",dapan:"2012"},
+  p2_b4_ds:{kieu:"so",dapan:"2012"},
+  p2_b5_a:{kieu:"dapso",tu:[],so:"8",donvi:["tuổi","tuoi","year","years"],hien:["8 tuổi","8 years"]},
+  p2_b5_b:{kieu:"dapso",tu:[],so:"40",donvi:["tuổi","tuoi","year","years"],hien:["40 tuổi","40 years"]},
+  p2_b6_a:{kieu:"so",dapan:"1276"},
+  p2_b6_b:{kieu:"so",dapan:"736"},
+  p2_b7_a:{kieu:"dapso",tu:[],so:"7",donvi:["góc","goc","góc nhọn","angle","angles"],hien:["7 góc nhọn","7 acute angles"]},
+  p2_b7_b:{kieu:"dapso",tu:[],so:"4",donvi:["góc","goc","góc tù","angle","angles"],hien:["4 góc tù","4 obtuse angles"]},
+  p2_b8_a:{kieu:"triset",set:["AMC"]},
+  p2_b8_b:{kieu:"triset",set:["ABM"]},
+  p2_b8_c:{kieu:"triset",set:["ABC","AHB","AHM","AHC"]}
+};
+
+var ANSWER_NOTES = {
+  p1_b9:["Quy luật: Tích của ba số ở góc trong bằng số ở giữa (1 × 5 × 20 = 100); tổng ba số ở góc ngoài bằng số ở giữa (4 + 26 + 70 = 100).","Rule: The product of the three inner corner numbers equals the center (1 × 5 × 20 = 100); the sum of the three outer corner numbers equals the center (4 + 26 + 70 = 100)."],
+  p2_b1:["a) (571 + 429) + (785 + 215) + (817 + 183) = 1000 + 1000 + 1000 = 3000. b) (327 413 + 672 587) + (450 621 + 549 379) = 1 000 000 + 1 000 000 = 2 000 000.","a) Group pairs that add to 1000 ⇒ 3000. b) Group pairs that add to 1 000 000 ⇒ 2 000 000."],
+  p2_b3:["Bảy số đó là: 2008; 2009; 2010; 2011; 2012; 2013; 2014. Trung bình cộng 5 số cuối là 2012.","The 7 numbers are 2008–2014; the average of the last 5 (2010–2014) is 2012."],
+  p2_b9:["Để chắc thắng phải chọn đi sau. Cách chơi: mỗi lần lấy số que bằng 5 – số que đối phương vừa lấy.","To be sure to win, go second. Strategy: on each turn, take (5 minus the number of sticks the opponent just took)."]
+};
+
+var HAS_KEY = Object.keys(ANSWER_KEY).length > 0;
+
+function getLang(){ return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi"; }
+function bi(vi, en){ return '<span class="vi">' + vi + '</span><span class="en">' + en + '</span>'; }
+function tx(vi, en){ return getLang() === "en" ? en : vi; }
+function numOf(v){ var n = Number(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEn(x){ return (Math.round(numOf(x) * 2) / 2).toString(); }
+function fmtVi(x){ return fmtEn(x).replace(".", ","); }
+
+var S = {v:{}, att:{}};
+try {
+  var raw = localStorage.getItem(KEY_STORE);
+  if (raw) { S = JSON.parse(raw); if (!S.v) S.v = {}; if (!S.att) S.att = {}; }
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY_STORE, JSON.stringify(S)); } catch (e) {} }
+
+function nfc(s){ return (s||"").toString().normalize("NFC"); }
+function cleanText(s){ return nfc(s).toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim(); }
+function noAccent(s){ return cleanText(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d"); }
+function joinThousands(s){
+  var r = nfc(s);
+  while (/\d[\s.]\d{3}(?!\d)/.test(r)) r = r.replace(/(\d)[\s.](\d{3})(?!\d)/g, "$1$2");
+  return r;
+}
+function normTriList(s){
+  var t = noAccent(s).replace(/tam giac|triangles|triangle|hinh|va|and/g," ").toUpperCase();
+  var parts = t.match(/[A-Z]{3}/g) || [];
+  return parts.map(function(p){ return p.split("").sort().join(""); });
+}
+
+function fmtAns(k, lang){
+  var en = lang === "en";
+  switch (k.kieu){
+    case "so": return k.hien || k.dapan;
+    case "noi": return k.dapan + ")";
+    case "triset": return k.set.join("; ");
+    case "dungsai": return en ? (k.dapan === "Đ" ? "T" : "F") : k.dapan;
+    case "dapso":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      var u = (k.donvi && k.donvi.length) ? (en ? k.donvi[k.donvi.length - 1] : k.donvi[0]) : "";
+      return k.so + (u ? " " + u : "");
+    default: return k.dapan;
+  }
+}
+
+function gradeCell(id){
+  var k = ANSWER_KEY[id]; if (!k) return null;
+  var val = (S.v[id] || "").toString();
+  if (!val.trim()) return {st:"trong", sc:0};
+  var ok = false, t, low, na, nums, okNum, okTu, okDv;
+  switch (k.kieu){
+    case "so":
+      t = joinThousands(val).replace(/\s/g,"").replace(/^[xy]=/i,"").replace(/[.,;]+$/,"");
+      ok = (/^\d+$/.test(t) && /^\d+$/.test(k.dapan)) ? Number(t) === Number(k.dapan) : cleanText(t) === cleanText(k.dapan);
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "triset":
+      var got = normTriList(val);
+      var exp = k.set.map(function(x){ return x.split("").sort().join(""); });
+      var uniq = got.filter(function(x,i){ return got.indexOf(x) === i; });
+      return (uniq.length === got.length && got.length === exp.length && exp.every(function(x){ return got.indexOf(x) >= 0; })) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dungsai": case "chon": case "noi":
+      return val === k.dapan ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dapso":
+      low = cleanText(val); na = noAccent(val);
+      nums = (joinThousands(val).match(/\d+/g) || []).map(Number);
+      okNum = nums.indexOf(Number(k.so)) >= 0;
+      okTu = (k.tu || []).every(function(gr){ return gr.some(function(w){ return low.indexOf(cleanText(w)) >= 0 || na.indexOf(noAccent(w)) >= 0; }); });
+      okDv = !k.donvi || !k.donvi.length || k.donvi.some(function(u){ return low.indexOf(cleanText(u)) >= 0 || na.indexOf(noAccent(u)) >= 0; });
+      if (okNum && okTu && okDv) return {st:"dung",sc:1};
+      if (okNum && okTu) return {st:"gan",sc:0.5,msg:["Đúng số rồi, nhớ ghi đơn vị nhé!","The number is right, remember the unit!"]};
+      return {st:"sai",sc:0};
+  }
+  return {st:"sai",sc:0};
+}
+</script>
+
+<!-- ================= SCRIPT 2: GIAO DIỆN ================= -->
+<script>
+(function(){
+  var SL = {}, NOIS = [];
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bai"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lg"));
+  var phu = document.getElementById("btnPhu");
+
+  function redrawNoi(){ NOIS.forEach(function(f){ f(); }); }
+
+  function refreshPhuBtn(){
+    var on = document.body.classList.contains("phuhuynh");
+    phu.innerHTML = on ? bi("Tắt chế độ ba mẹ", "Exit parent mode") : bi("Chế độ ba mẹ", "Parent mode");
+  }
+  function applyLang(l, persist){
+    var h = document.documentElement;
+    h.setAttribute("data-lang", l); h.setAttribute("lang", l);
+    langBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+    updateProgress(); refreshPhuBtn(); redrawNoi();
+  }
+  langBtns.forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.l, true); }); });
+
+  function setVal(id, v){
+    S.v[id] = v; save();
+    var s = SL[id]; if (s) clearMark(s);
+    updateProgress();
+  }
+  function clearMark(s){
+    s.classList.remove("ok","gan","sai");
+    var m = s.querySelector(".mk"); if (m) m.innerHTML = "";
+  }
+  function showMark(s, r){
+    clearMark(s);
+    var m = s.querySelector(".mk"); if (!m || !r) return;
+    var msg = r.msg ? "<small>" + bi(r.msg[0], r.msg[1]) + "</small>" : "";
+    if (r.st === "dung"){ s.classList.add("ok"); m.textContent = "✔"; }
+    else if (r.st === "gan"){ s.classList.add("gan"); m.innerHTML = "⚠" + msg; }
+    else if (r.st === "sai"){ s.classList.add("sai"); m.innerHTML = "✘" + msg; }
+    redrawNoi();
+  }
+
+  slots.forEach(function(slot){
+    var id = slot.dataset.id, kind = slot.dataset.kind;
+    SL[id] = slot;
+    if (kind === "text"){
+      var i = document.createElement("input");
+      i.type = "text"; i.className = "in w-" + (slot.dataset.w || "m");
+      i.setAttribute("autocomplete","off"); i.setAttribute("autocapitalize","off"); i.spellcheck = false;
+      if (slot.dataset.ph) i.placeholder = slot.dataset.ph;
+      if (slot.dataset.num) i.inputMode = "numeric";
+      i.value = S.v[id] || "";
+      i.addEventListener("input", function(){ setVal(id, i.value); });
+      slot.appendChild(i);
+    } else if (kind === "ta"){
+      var t = document.createElement("textarea");
+      t.className = "ta"; t.rows = +(slot.dataset.rows || 4); t.spellcheck = false;
+      t.value = S.v[id] || "";
+      t.addEventListener("input", function(){ setVal(id, t.value); });
+      slot.appendChild(t);
+    } else if (kind === "ds"){
+      ["Đ","S"].forEach(function(l){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dsb"; b.dataset.v = l;
+        b.innerHTML = bi(l, l === "Đ" ? "T" : "F");
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === l ? "" : l); sync(slot); });
+        slot.appendChild(b);
+      });
+      sync(slot);
+    } else if (kind === "choice"){
+      Array.prototype.forEach.call(slot.querySelectorAll(".ch"), function(b){
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === b.dataset.v ? "" : b.dataset.v); sync(slot); });
+      });
+      sync(slot);
+    }
+    var mk = document.createElement("span"); mk.className = "mk"; slot.appendChild(mk);
+    if (ANSWER_KEY[id]){
+      var da = document.createElement("span"); da.className = "dapan-slot";
+      da.innerHTML = bi("Đáp án: " + fmtAns(ANSWER_KEY[id], "vi"), "Answer: " + fmtAns(ANSWER_KEY[id], "en"));
+      slot.appendChild(da);
+    }
+  });
+
+  function sync(slot){
+    var id = slot.dataset.id, v = S.v[id] || "";
+    Array.prototype.forEach.call(slot.querySelectorAll(".dsb,.ch"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+  }
+
+  function initNoi(wrap){
+    var svg = wrap.querySelector(".noi-svg");
+    var lefts = Array.prototype.slice.call(wrap.querySelectorAll(".noi-l"));
+    var rights = Array.prototype.slice.call(wrap.querySelectorAll(".noi-r"));
+    var sel = null;
+    function pt(el, side){
+      var a = el.getBoundingClientRect(), b = wrap.getBoundingClientRect();
+      return {x:(side === "r" ? a.right : a.left) - b.left, y:(a.top + a.bottom)/2 - b.top};
+    }
+    function draw(){
+      var b = wrap.getBoundingClientRect(), h = "";
+      svg.setAttribute("width", b.width); svg.setAttribute("height", b.height);
+      svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+      lefts.forEach(function(l){
+        var key = l.dataset.mau || (l.dataset.id ? S.v[l.dataset.id] : "");
+        if (!key) return;
+        var r = rights.filter(function(x){ return x.dataset.key === key; })[0]; if (!r) return;
+        var p = pt(l, "r"), q = pt(r, "l");
+        var cls = l.dataset.mau ? "mau" : (l.classList.contains("ok") ? "ok" : (l.classList.contains("sai") ? "sai" : ""));
+        h += '<line class="' + cls + '" x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y + '"/>';
+      });
+      svg.innerHTML = h;
+    }
+    lefts.forEach(function(l){
+      if (l.dataset.mau) return;
+      l.addEventListener("click", function(){
+        sel = (sel === l) ? null : l;
+        lefts.forEach(function(x){ x.classList.toggle("sel", x === sel); });
+      });
+    });
+    rights.forEach(function(r){
+      r.addEventListener("click", function(){
+        if (!sel) return;
+        var id = sel.dataset.id;
+        setVal(id, S.v[id] === r.dataset.key ? "" : r.dataset.key);
+        sel.classList.remove("sel"); sel = null; draw();
+      });
+    });
+    var xoa = wrap.parentNode.querySelector(".noi-xoa");
+    if (xoa) xoa.addEventListener("click", function(){
+      lefts.forEach(function(l){ if (l.dataset.id) setVal(l.dataset.id, ""); l.classList.remove("sel"); });
+      sel = null; draw();
+    });
+    NOIS.push(draw); draw();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".noi"), initNoi);
+  window.addEventListener("resize", redrawNoi);
+  window.addEventListener("load", redrawNoi);
+
+  function updateProgress(){
+    var all = slots.filter(function(s){ return !s.dataset.nocount; });
+    var done = all.filter(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; }).length;
+    document.getElementById("bar").style.width = (all.length ? done*100/all.length : 0) + "%";
+    document.getElementById("tiendo").innerHTML = bi("Đã làm " + done + " / " + all.length + " ô", "Done " + done + " / " + all.length + " boxes");
+  }
+
+  function keyedSlots(card){ return Array.prototype.slice.call(card.querySelectorAll(".slot")).filter(function(s){ return ANSWER_KEY[s.dataset.id]; }); }
+  function checkCard(card){
+    var r = {sc:0, n:0, wrong:0, empty:0, near:0};
+    keyedSlots(card).forEach(function(s){
+      var g = gradeCell(s.dataset.id); showMark(s, g);
+      r.n++; r.sc += g.sc;
+      if (g.st === "sai") r.wrong++; else if (g.st === "trong") r.empty++; else if (g.st === "gan") r.near++;
+    });
+    return r;
+  }
+
+  cards.forEach(function(card){
+    var bai = card.dataset.bai, n = keyedSlots(card).length;
+    var note = ANSWER_NOTES[bai];
+    if (note){ var dn = document.createElement("div"); dn.className = "dapan-note"; dn.innerHTML = bi("Đáp án: " + note[0], "Answer: " + note[1]); card.appendChild(dn); }
+    if (!HAS_KEY || !n) return;
+    var f = document.createElement("div"); f.className = "chan";
+    f.innerHTML = '<button type="button" class="btn kt">' + bi("Kiểm tra", "Check") + '</button>' +
+                  '<button type="button" class="btn phu xem" hidden>' + bi("Xem đáp án", "Show answer") + '</button><span class="tb"></span>';
+    card.appendChild(f);
+    var tb = f.querySelector(".tb"), xem = f.querySelector(".xem");
+    f.querySelector(".kt").addEventListener("click", function(){
+      var r = checkCard(card);
+      var giai = card.querySelector(".giai") ? bi(" Ba mẹ xem lại phần bài giải nhé.", " Parents, please check the solution.") : "";
+      if (!r.wrong && !r.empty && !r.near){ tb.style.color = "#1e9e5a"; tb.innerHTML = bi("Giỏi quá! Đúng hết rồi 🎉", "Great job! All correct 🎉") + giai; return; }
+      S.att[bai] = (S.att[bai] || 0) + 1; save();
+      tb.style.color = "#c0392b";
+      if (r.empty) tb.innerHTML = bi("Em còn ô chưa điền nhé!", "Some boxes are still empty!");
+      else if (!r.wrong) tb.innerHTML = bi("Gần đúng rồi, xem dấu ⚠ nhé!", "Almost there, look at the ⚠ marks!");
+      else tb.innerHTML = S.att[bai] >= 2 ? bi("Vẫn còn chỗ chưa đúng. Bấm “Xem đáp án” nhé.", "Still some mistakes. Tap “Show answer”.")
+                                           : bi("Thử lại nhé! Có chỗ chưa đúng.", "Try again! Something isn't right yet.");
+      if (S.att[bai] >= 2){ xem.hidden = false; }
+    });
+    xem.addEventListener("click", function(){ card.classList.add("lo"); redrawNoi(); });
+    if ((S.att[bai] || 0) >= 2) xem.hidden = false;
+  });
+
+  function dstr(iso){ var d = new Date(iso); return bi(d.toLocaleString("vi-VN"), d.toLocaleString("en-GB")); }
+  document.getElementById("btnNop").addEventListener("click", function(){
+    var box = document.getElementById("ketqua"), html = "", tong = 0, diem = 0, chuaLam = 0, reviewList = [], rows = [];
+    cards.forEach(function(card){
+      var ten = bi(card.dataset.tenVi, card.dataset.tenEn), ks = keyedSlots(card);
+      if (HAS_KEY && ks.length){
+        var r = checkCard(card); tong += r.n; diem += r.sc; chuaLam += r.empty;
+        var icon = (r.sc === r.n) ? "✔" : (r.sc === 0 ? "✘" : "⚠");
+        rows.push("<li>" + ten + ": " + bi(fmtVi(r.sc) + "/" + r.n, fmtEn(r.sc) + "/" + r.n) + " " + icon +
+                  (r.empty ? " " + bi("(còn " + r.empty + " ô chưa điền)", "(" + r.empty + " empty)") : "") + "</li>");
+      } else {
+        var any = Array.prototype.slice.call(card.querySelectorAll(".slot")).some(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; });
+        if (HAS_KEY) reviewList.push(ten + (any ? "" : bi(" (chưa làm)", " (not done)")));
+        else rows.push("<li>" + ten + ": " + (any ? bi("đã làm", "done") : bi("chưa làm", "not done")) + "</li>");
+      }
+    });
+    var truoc = []; try { truoc = JSON.parse(localStorage.getItem(KEY_STORE + "_ketqua") || "[]"); } catch (e) {}
+    if (HAS_KEY){
+      var tl = tong ? diem/tong : 0;
+      var khen = tl >= 0.9 ? bi("Tuyệt vời! 🎉", "Excellent! 🎉")
+               : (tl >= 0.6 ? bi("Giỏi lắm! Cố gắng thêm nhé 👍", "Well done! Keep going 👍")
+                            : bi("Cố gắng lên, em xem lại các bài chưa đúng nhé 💪", "Keep trying, look at the exercises that are not right yet 💪"));
+      html += "<h2>" + bi("Kết quả", "Results") + "</h2><p class='diem'>" +
+              bi("Điểm: " + fmtVi(diem) + " / " + tong + " ô", "Score: " + fmtEn(diem) + " / " + tong + " boxes") + " &nbsp; " + khen + "</p>";
+      if (chuaLam) html += "<p>" + bi("Còn " + chuaLam + " ô chưa điền.", chuaLam + " boxes are still empty.") + "</p>";
+      html += "<ul>" + rows.join("") + "</ul>";
+      if (reviewList.length) html += "<p class='small'>" + bi("Ba mẹ xem lại cùng bé (không chấm tự động): ", "Parents, please review with your child (not auto-graded): ") + reviewList.join("; ") + ".</p>";
+      if (truoc.length){
+        html += "<p class='small'>" + bi("Các lần nộp trước: ", "Previous submissions: ") + truoc.slice(-3).map(function(x){
+          var d = x.iso ? dstr(x.iso) : (x.t || "");
+          return d + " – " + bi(fmtVi(x.diem) + "/" + x.tong, fmtEn(x.diem) + "/" + x.tong);
+        }).join(" | ") + "</p>";
+      }
+      truoc.push({iso:new Date().toISOString(), diem:diem, tong:tong});
+      try { localStorage.setItem(KEY_STORE + "_ketqua", JSON.stringify(truoc.slice(-20))); } catch (e) {}
+    } else {
+      html += "<h2>" + bi("Bài đã làm", "Work done") + "</h2><ul>" + rows.join("") + "</ul>";
+    }
+    box.innerHTML = html; box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("btnLam").addEventListener("click", function(){
+    if (confirm(tx("Em có chắc muốn xóa hết bài làm để làm lại không?", "Are you sure you want to erase all your work and start over?"))){
+      S = {v:{}, att:{}}; save(); location.reload();
+    }
+  });
+
+  if (HAS_KEY){ phu.hidden = false; }
+  phu.addEventListener("click", function(){
+    if (document.body.classList.contains("phuhuynh")){ document.body.classList.remove("phuhuynh"); refreshPhuBtn(); redrawNoi(); return; }
+    var m = prompt(tx("Nhập mã của ba mẹ:", "Enter the parents' code:"));
+    if (m === MA_BA_ME){ document.body.classList.add("phuhuynh"); refreshPhuBtn(); redrawNoi(); }
+    else if (m !== null) alert(tx("Mã chưa đúng.", "Wrong code."));
+  });
+
+  applyLang(getLang(), false);
+  setTimeout(redrawNoi, 50);
+})();
+</script>
+</body>
+</html>

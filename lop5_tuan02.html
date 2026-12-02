@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập toán lớp 5 - Tuần 2 / Grade 5 Math - Week 2</title>
+<script>/* nhớ ngôn ngữ đã chọn, chạy sớm để không bị nháy */try{var l=localStorage.getItem("baitap_lang");if(l==="en"||l==="vi"){document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);}}catch(e){}</script>
+<style>
+/* ===== Giao diện chung ===== */
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2b3a;--main:#4f8cff;--main2:#2f6fe0;--ok:#1e9e5a;--warn:#d99a00;--bad:#d9434e;--line:#cfd8ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:21px;line-height:1.75;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--main);padding:6px 14px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+header h1{margin:0;font-size:28px;text-align:center;color:var(--main2)}
+.tien{height:14px;background:#e7edf9;border-radius:99px;overflow:hidden;margin-top:4px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#37c38a);transition:width .3s}
+#tiendo{display:block;text-align:center;font-size:16px;color:#556}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+.luuy{font-size:16px;color:#667;text-align:center;margin:6px 0 0}
+h2.phan{margin:26px 0 6px;font-size:26px;color:#1b3a8c}
+p.hd{margin:12px 2px 8px;font-weight:700;font-style:italic}
+.bai{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(79,140,255,.12)}
+.bai h3{margin:0 0 4px;font-size:22px;color:#1b3a8c}
+.bai p{margin:4px 0}
+.dong{margin:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.dong .so{font-weight:700;min-width:28px}
+.dong > .so + span{flex:1 1 240px;min-width:0}
+.blk{display:block}
+/* ===== Phân số, Hỗn số & Mẫu ===== */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.92em}
+.frac .nu{border-bottom:2px solid currentColor;padding:0 5px 2px}
+.frac .de{padding:2px 5px 0}
+.mix{display:inline-flex;align-items:center;vertical-align:middle;margin:0 2px}
+.mix .wh{font-weight:600;margin-right:1px}
+.mau{background:#f7faff;border-left:4px solid var(--main);border-radius:8px;padding:6px 12px;margin:6px 0 10px}
+/* ===== Ô nhập ===== */
+.slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;vertical-align:middle}
+.slot.blk{display:flex;width:100%}
+.in,.ta{font:inherit;font-size:22px;border:none;border-bottom:3px dashed #8aa4d6;background:#f4f8ff;border-radius:8px 8px 0 0;padding:2px 8px;color:#143;outline:none}
+.in:focus,.ta:focus{background:#e6f0ff;border-bottom-color:var(--main2)}
+.w-xs{width:64px;text-align:center}.w-s{width:115px}.w-m{width:185px}.w-l{width:320px;max-width:100%}.w-xl{width:540px;max-width:100%}
+.ta{width:100%;border:2px dashed #8aa4d6;border-radius:12px;padding:8px 10px;line-height:1.5;resize:vertical}
+.giai label,.dapso{font-weight:700}
+.giai{margin-top:8px}
+.dapso{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.dsb,.ch,.daub{font:inherit;cursor:pointer;border:3px solid #9db4e3;background:#fff;color:#234;border-radius:12px;min-width:52px;min-height:52px;padding:2px 12px}
+.dsb.on{background:#fff0b8;border-color:#e0a100;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choices.row{flex-direction:row;flex-wrap:wrap;gap:10px}
+.ch{text-align:left;border-radius:14px;padding:4px 16px;border-color:#cdd8f0}
+.ch.on{border:4px solid #e0334c;border-radius:999px;background:#fff1f3;font-weight:700}
+.cmpwrap{display:inline-flex;vertical-align:middle;margin:0 6px}
+.cmpwrap .choices{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:4px;width:auto!important}
+.cmpwrap .ch{display:inline-block!important;width:auto!important;min-width:42px;min-height:44px;padding:2px 10px!important;font-size:1.1em;font-weight:700;text-align:center}
+/* ===== Dấu chấm điểm ===== */
+.mk{font-weight:700;font-size:22px}
+.mk small{font-size:15px;font-weight:400;margin-left:4px}
+.slot.ok .in,.slot.ok .ta{border-color:var(--ok);background:#e8f8ef}.slot.ok .mk{color:var(--ok)}
+.slot.gan .in,.slot.gan .ta{border-color:var(--warn);background:#fff8e1}.slot.gan .mk{color:var(--warn)}
+.slot.sai .in,.slot.sai .ta{border-color:var(--bad);background:#fdeceb}.slot.sai .mk{color:var(--bad)}
+.slot.ok .dsb.on,.slot.ok .ch.on{outline:3px solid var(--ok)}
+.slot.sai .dsb.on,.slot.sai .ch.on{outline:3px solid var(--bad)}
+.dapan-slot,.dapan-note{display:none;color:#0b6b3a;background:#e6f7ee;border-radius:8px;padding:0 8px;font-size:18px;font-weight:600}
+.dapan-note{padding:6px 10px;margin-top:8px}
+body.phuhuynh .dapan-slot,.bai.lo .dapan-slot{display:inline-block}
+body.phuhuynh .dapan-note,.bai.lo .dapan-note{display:block}
+/* ===== Nút bấm ===== */
+.btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:14px;padding:8px 20px;min-height:52px;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--main2)}
+.btn.phu{background:#8a93a8;box-shadow:0 4px 0 #6b748a}
+.btn.nop{background:#25b36b;box-shadow:0 4px 0 #168a50;font-size:24px;padding:10px 30px}
+.btn.lam{background:#f08a24;box-shadow:0 4px 0 #c46c10}
+.btn[hidden]{display:none}
+.chan{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{font-size:18px;font-weight:600}
+.hanh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+#ketqua{display:none;background:#fff;border:3px solid #25b36b;border-radius:18px;padding:12px 20px;margin:14px 0}
+#ketqua h2{margin:4px 0;color:#168a50}
+#ketqua .diem{font-size:28px;font-weight:700}
+#ketqua ul{margin:6px 0 6px 22px;padding:0;font-size:19px}
+.small{font-size:17px;color:#556}
+/* ===== Hình vẽ ===== */
+.hinh2{width:min(100%,380px);height:auto;margin:8px 0 10px;display:block}
+.hinh2 .ln{stroke:#222;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ab{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:6px 0}
+/* ===== Song ngữ Việt - Anh ===== */
+html[data-lang="vi"] .en{display:none!important}
+html[data-lang="en"] .vi{display:none!important}
+header .hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+header .hd-top h1{text-align:left}
+.lang{display:inline-flex;border:3px solid var(--main);border-radius:14px;overflow:hidden}
+.lg{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:2px 14px;border:none;background:#fff;color:var(--main2);cursor:pointer}
+.lg.on{background:var(--main);color:#fff}
+.tuvung{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.tuvung summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tuvung ul{columns:2 260px;margin:4px 0 8px 18px;padding:0;font-size:19px;line-height:1.6}
+@media(max-width:560px){body{font-size:19px}.bai{padding:10px 12px}.w-xl{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <h1><span class="vi">TOÁN LỚP 5 – TUẦN 2</span><span class="en">GRADE 5 MATH – WEEK 2</span></h1>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lg on" data-l="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lg" data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="tien"><div id="bar"></div></div>
+  <span id="tiendo"></span>
+</header>
+<main>
+<details class="tuvung"><summary><span class="vi">📘 Từ vựng</span><span class="en">📘 Vocabulary</span></summary>
+<ul>
+  <li>phần nguyên – whole-number part</li>
+  <li>hỗn số – mixed number</li>
+  <li>trung bình cộng – average / arithmetic mean</li>
+  <li>góc vuông – right angle</li>
+  <li>góc nhọn – acute angle</li>
+  <li>góc tù – obtuse angle</li>
+  <li>vòi nước / bể nước – water tap / water tank</li>
+  <li>dãy số – number sequence</li>
+  <li>biểu thức – expression</li>
+  <li>so sánh – compare</li>
+  <li>quý I – first quarter (Q1)</li>
+  <li>tháng Giêng – January</li>
+  <li>ngoại khóa – extracurricular</li>
+  <li>đăng kí – register / sign up</li>
+</ul></details>
+<p class="luuy"><span class="vi">Khi gõ phân số dùng dấu “/” (vd: 7/10). Hỗn số gõ cách giữa phần nguyên và phân số (vd: 5 1/24 hoặc 3 1/5).</span><span class="en">Type fractions with “/” (e.g. 7/10). Type mixed numbers with a space between the whole number and fraction (e.g. 5 1/24 or 3 1/5).</span></p>
+
+<h2 class="phan"><span class="vi">Phần I. Trắc nghiệm khách quan</span><span class="en">Part I. Objective questions</span></h2>
+
+<!-- ===== P1 BÀI 1 ===== -->
+<section class="bai" data-bai="p1_b1" data-ten-vi="Phần I - Bài 1" data-ten-en="Part I - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Điền dấu &gt;, &lt; hoặc = vào chỗ trống :</span><span class="en">Choose &gt;, &lt;, or = for each blank:</span></p>
+  <div class="ab">
+    <span><b>a)</b> <span class="frac"><span class="nu">3</span><span class="de">4</span></span>
+      <span class="cmpwrap"><span class="slot" data-id="p1_b1_a" data-kind="choice"><span class="choices"><button type="button" class="ch" data-v=">">&gt;</button><button type="button" class="ch" data-v="<">&lt;</button><button type="button" class="ch" data-v="=">=</button></span></span></span>
+      <span class="frac"><span class="nu">75</span><span class="de">100</span></span>
+    </span>
+    <span><b>b)</b> <span class="frac"><span class="nu">3</span><span class="de">8</span></span>
+      <span class="cmpwrap"><span class="slot" data-id="p1_b1_b" data-kind="choice"><span class="choices"><button type="button" class="ch" data-v=">">&gt;</button><button type="button" class="ch" data-v="<">&lt;</button><button type="button" class="ch" data-v="=">=</button></span></span></span>
+      <span class="frac"><span class="nu">447</span><span class="de">1000</span></span>
+    </span>
+    <span><b>c)</b> <span class="frac"><span class="nu">6</span><span class="de">25</span></span>
+      <span class="cmpwrap"><span class="slot" data-id="p1_b1_c" data-kind="choice"><span class="choices"><button type="button" class="ch" data-v=">">&gt;</button><button type="button" class="ch" data-v="<">&lt;</button><button type="button" class="ch" data-v="=">=</button></span></span></span>
+      <span class="frac"><span class="nu">23</span><span class="de">100</span></span>
+    </span>
+  </div>
+</section>
+
+<!-- ===== P1 BÀI 2 ===== -->
+<section class="bai" data-bai="p1_b2" data-ten-vi="Phần I - Bài 2" data-ten-en="Part I - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Đúng ghi Đ, sai ghi S vào ô trống :</span><span class="en">Choose T (True) or F (False):</span></p>
+  <div class="dong"><span><span class="vi">Trong hai phân số, phân số nào có phần nguyên lớn hơn sẽ lớn hơn.</span><span class="en">Between two fractions, the one with the larger whole-number part is greater.</span> &nbsp; <span class="slot" data-id="p1_b2_a" data-kind="ds"></span></span></div>
+</section>
+
+<p class="hd"><span class="vi">Điền số hoặc chữ thích hợp vào chỗ trống (Từ Bài 3 đến Bài 9) :</span><span class="en">Fill in each blank with suitable numbers or words (Exercises 3 to 9):</span></p>
+
+<!-- ===== P1 BÀI 3 ===== -->
+<section class="bai" data-bai="p1_b3" data-ten-vi="Phần I - Bài 3" data-ten-en="Part I - Exercise 3">
+  <h3><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></h3>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Giá trị thích hợp của <i>y</i> để</span><span class="en">The value of <i>y</i> such that</span> (<i>y</i> – <span class="frac"><span class="nu">1</span><span class="de">5</span></span>) : <span class="frac"><span class="nu">2</span><span class="de">3</span></span> = <span class="frac"><span class="nu">3</span><span class="de">4</span></span> <span class="vi">là :</span><span class="en">is:</span> <span class="slot" data-id="p1_b3_a" data-kind="text" data-w="s"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Giá trị thích hợp của <i>y</i> để</span><span class="en">The value of <i>y</i> such that</span> <span class="frac"><span class="nu">7</span><span class="de">4</span></span> – <i>y</i> × <span class="frac"><span class="nu">5</span><span class="de">6</span></span> = <span class="frac"><span class="nu">1</span><span class="de">2</span></span> + <span class="frac"><span class="nu">1</span><span class="de">3</span></span> <span class="vi">là :</span><span class="en">is:</span> <span class="slot" data-id="p1_b3_b" data-kind="text" data-w="s"></span></span></div>
+</section>
+
+<!-- ===== P1 BÀI 4 ===== -->
+<section class="bai" data-bai="p1_b4" data-ten-vi="Phần I - Bài 4" data-ten-en="Part I - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Trung bình cộng của tử số và mẫu số của một phân số bằng 12. Nếu tăng tử số gấp 2 lần thì phân số đó bằng 1. Vậy phân số đó là :</span><span class="en">The average of the numerator and denominator of a fraction is 12. If the numerator is doubled, the fraction becomes equal to 1. That fraction is:</span> <span class="slot" data-id="p1_b4_a" data-kind="text" data-w="s"></span></p>
+</section>
+
+<!-- ===== P1 BÀI 5 ===== -->
+<section class="bai" data-bai="p1_b5" data-ten-vi="Phần I - Bài 5" data-ten-en="Part I - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Các phân số sau :</span><span class="en">Arrange the following fractions:</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="frac"><span class="nu">15</span><span class="de">4</span></span> ; <span class="frac"><span class="nu">11</span><span class="de">6</span></span> ; <span class="frac"><span class="nu">9</span><span class="de">2</span></span> ; <span class="frac"><span class="nu">14</span><span class="de">5</span></span> <span class="vi">viết theo thứ tự từ bé đến lớn là :</span><span class="en">in ascending order (smallest to largest):</span><br><span class="slot" data-id="p1_b5_a" data-kind="text" data-w="xl"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="frac"><span class="nu">89</span><span class="de">15</span></span> ; <span class="frac"><span class="nu">67</span><span class="de">17</span></span> ; <span class="frac"><span class="nu">59</span><span class="de">12</span></span> ; <span class="frac"><span class="nu">58</span><span class="de">15</span></span> <span class="vi">viết theo thứ tự từ lớn đến bé là :</span><span class="en">in descending order (largest to smallest):</span><br><span class="slot" data-id="p1_b5_b" data-kind="text" data-w="xl"></span></span></div>
+</section>
+
+<!-- ===== P1 BÀI 6 ===== -->
+<section class="bai" data-bai="p1_b6" data-ten-vi="Phần I - Bài 6" data-ten-en="Part I - Exercise 6">
+  <h3><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></h3>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Tổng của hai phân số bằng</span><span class="en">The sum of two fractions is</span> <span class="frac"><span class="nu">7</span><span class="de">6</span></span><span class="vi">, hiệu của chúng bằng</span><span class="en">, and their difference is</span> <span class="frac"><span class="nu">1</span><span class="de">3</span></span>. <span class="vi">Vậy hai phân số đó là :</span><span class="en">Those two fractions are:</span> <span class="slot" data-id="p1_b6_a" data-kind="text" data-w="m" data-ph="3/4 ; 5/12"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Trung bình cộng của hai phân số bằng</span><span class="en">The average of two fractions is</span> <span class="mix"><span class="wh">2</span><span class="frac"><span class="nu">3</span><span class="de">7</span></span></span><span class="vi">, hiệu giữa chúng bằng</span><span class="en">, and their difference is</span> <span class="frac"><span class="nu">3</span><span class="de">14</span></span>. <span class="vi">Vậy hai phân số đó là :</span><span class="en">Those two fractions are:</span> <span class="slot" data-id="p1_b6_b" data-kind="text" data-w="m" data-ph="71/28 ; 65/28"></span></span></div>
+</section>
+
+<!-- ===== P1 BÀI 7 ===== -->
+<section class="bai" data-bai="p1_b7" data-ten-vi="Phần I - Bài 7" data-ten-en="Part I - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Trong hình vẽ dưới đây :</span><span class="en">In the figure below:</span></p>
+  <svg class="hinh2" viewBox="0 0 360 220" role="img" aria-label="Hình chữ nhật có đường thẳng đứng và đường chéo">
+    <rect class="ln" x="22" y="38" width="316" height="122"/>
+    <line class="ln" x1="186" y1="8" x2="186" y2="208"/>
+    <line class="ln" x1="56" y1="214" x2="334" y2="96"/>
+  </svg>
+  <p><span class="vi">Có :</span><span class="en">There are:</span></p>
+  <div class="ab">
+    <span><b>a)</b> <span class="slot" data-id="p1_b7_a" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc vuông ;</span><span class="en">right angles;</span></span>
+    <span><b>b)</b> <span class="slot" data-id="p1_b7_b" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc nhọn ;</span><span class="en">acute angles;</span></span>
+    <span><b>c)</b> <span class="slot" data-id="p1_b7_c" data-kind="text" data-w="xs" data-num="1"></span> <span class="vi">góc tù.</span><span class="en">obtuse angles.</span></span>
+  </div>
+</section>
+
+<!-- ===== P1 BÀI 8 ===== -->
+<section class="bai" data-bai="p1_b8" data-ten-vi="Phần I - Bài 8" data-ten-en="Part I - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Ba vòi cùng chảy trong 1 giờ được đầy một bể nước, vòi thứ nhất chảy được</span><span class="en">Three taps running together fill a water tank in 1 hour. The first tap fills</span> <span class="frac"><span class="nu">2</span><span class="de">5</span></span> <span class="vi">bể và gấp ba lần vòi thứ hai. Vậy vòi thứ ba chảy được</span><span class="en">of the tank, which is 3 times as much as the second tap. The third tap fills</span> <span class="slot" data-id="p1_b8_a" data-kind="text" data-w="s"></span> <span class="vi">bể nước.</span><span class="en">of the tank.</span></p>
+</section>
+
+<!-- ===== P1 BÀI 9 ===== -->
+<section class="bai" data-bai="p1_b9" data-ten-vi="Phần I - Bài 9" data-ten-en="Part I - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Cho dãy số :</span><span class="en">Given the number sequence:</span> 2, 4, 12, 48, ... <span class="vi">Số thích hợp điền vào ô trống là :</span><span class="en">The next number in the sequence is:</span> <span class="slot" data-id="p1_b9_a" data-kind="text" data-w="s" data-num="1"></span></p>
+</section>
+
+<h2 class="phan"><span class="vi">Phần II. Tự luận</span><span class="en">Part II. Written problems</span></h2>
+
+<!-- ===== P2 BÀI 1 ===== -->
+<section class="bai" data-bai="p2_b1" data-ten-vi="Phần II - Bài 1" data-ten-en="Part II - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Viết vào chỗ trống theo mẫu :</span><span class="en">Fill in the blanks (following the example):</span></p>
+  <div class="mau"><b><span class="vi">Mẫu:</span><span class="en">Example:</span></b> 12m 5cm = <span class="mix"><span class="wh">12</span><span class="frac"><span class="nu">5</span><span class="de">100</span></span></span> m</div>
+  <div class="dong"><span class="so">a)</span><span>2m² 5dm² = <span class="slot" data-id="p2_b1_a" data-kind="text" data-w="m"></span> m²</span></div>
+  <div class="dong"><span class="so">b)</span><span>5kg 30g = <span class="slot" data-id="p2_b1_b" data-kind="text" data-w="m"></span> kg</span></div>
+</section>
+
+<!-- ===== P2 BÀI 2 ===== -->
+<section class="bai" data-bai="p2_b2" data-ten-vi="Phần II - Bài 2" data-ten-en="Part II - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Tính giá trị của biểu thức :</span><span class="en">Calculate the value of each expression:</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="mix"><span class="wh">2</span><span class="frac"><span class="nu">2</span><span class="de">3</span></span></span> + <span class="mix"><span class="wh">3</span><span class="frac"><span class="nu">3</span><span class="de">4</span></span></span> – <span class="mix"><span class="wh">1</span><span class="frac"><span class="nu">3</span><span class="de">8</span></span></span> = <span class="slot" data-id="p2_b2_a" data-kind="text" data-w="m"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span>(<span class="mix"><span class="wh">3</span><span class="frac"><span class="nu">2</span><span class="de">5</span></span></span> – <span class="mix"><span class="wh">2</span><span class="frac"><span class="nu">1</span><span class="de">3</span></span></span>) × <span class="mix"><span class="wh">4</span><span class="frac"><span class="nu">3</span><span class="de">8</span></span></span> = <span class="slot" data-id="p2_b2_b" data-kind="text" data-w="m"></span></span></div>
+  <div class="giai"><label><span class="vi">Nháp / Bài giải</span><span class="en">Working / Solution</span></label><span class="slot blk" data-id="p2_b2_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 3 ===== -->
+<section class="bai" data-bai="p2_b3" data-ten-vi="Phần II - Bài 3" data-ten-en="Part II - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Tính giá trị của biểu thức :</span><span class="en">Calculate the value of each expression:</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="mix"><span class="wh">5</span><span class="frac"><span class="nu">2</span><span class="de">3</span></span></span> – <span class="mix"><span class="wh">1</span><span class="frac"><span class="nu">3</span><span class="de">4</span></span></span> × <span class="mix"><span class="wh">2</span><span class="frac"><span class="nu">2</span><span class="de">5</span></span></span> = <span class="slot" data-id="p2_b3_a" data-kind="text" data-w="m"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="mix"><span class="wh">2</span><span class="frac"><span class="nu">2</span><span class="de">3</span></span></span> : (<span class="mix"><span class="wh">5</span><span class="frac"><span class="nu">2</span><span class="de">9</span></span></span> – <span class="mix"><span class="wh">4</span><span class="frac"><span class="nu">1</span><span class="de">3</span></span></span>) = <span class="slot" data-id="p2_b3_b" data-kind="text" data-w="m"></span></span></div>
+  <div class="giai"><label><span class="vi">Nháp / Bài giải</span><span class="en">Working / Solution</span></label><span class="slot blk" data-id="p2_b3_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 4 ===== -->
+<section class="bai" data-bai="p2_b4" data-ten-vi="Phần II - Bài 4" data-ten-en="Part II - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Một cửa hàng trong quý I bán được 350 tấn gạo. Số gạo bán được trong tháng Giêng bằng</span><span class="en">In the first quarter (Q1), a store sold 350 tons of rice. The amount sold in January equaled</span> <span class="frac"><span class="nu">2</span><span class="de">5</span></span> <span class="vi">số gạo cả quý và gấp 2 lần số gạo bán được trong tháng Hai. Hỏi tháng Ba cửa hàng đó bán được bao nhiêu tấn gạo ?</span><span class="en">of the total for the quarter and was twice the amount sold in February. How many tons of rice did the store sell in March?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b4_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b4_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 5 ===== -->
+<section class="bai" data-bai="p2_b5" data-ten-vi="Phần II - Bài 5" data-ten-en="Part II - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Trung bình cộng của hai phân số bằng</span><span class="en">The average of two fractions is</span> <span class="frac"><span class="nu">7</span><span class="de">8</span></span><span class="vi">. Nếu tăng phân số thứ hai lên gấp 3 lần thì trung bình cộng của chúng bằng</span><span class="en">. If the second fraction is tripled, their average becomes</span> <span class="frac"><span class="nu">17</span><span class="de">8</span></span><span class="vi">. Tìm hai phân số đó.</span><span class="en">. Find the two fractions.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b5_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso">
+    <span><span class="vi">Phân số thứ nhất:</span><span class="en">First fraction:</span> <span class="slot" data-id="p2_b5_1" data-kind="text" data-w="s"></span></span>
+    <span><span class="vi">Phân số thứ hai:</span><span class="en">Second fraction:</span> <span class="slot" data-id="p2_b5_2" data-kind="text" data-w="s"></span></span>
+  </div>
+</section>
+
+<!-- ===== P2 BÀI 6 ===== -->
+<section class="bai" data-bai="p2_b6" data-ten-vi="Phần II - Bài 6" data-ten-en="Part II - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">So sánh giá trị của biểu thức</span><span class="en">Compare the value of the expression</span>
+    <i>A</i> = <span class="frac"><span class="nu">11</span><span class="de">10</span></span> + <span class="frac"><span class="nu">12</span><span class="de">11</span></span> + <span class="frac"><span class="nu">13</span><span class="de">12</span></span> + ... + <span class="frac"><span class="nu">30</span><span class="de">29</span></span> :
+  </p>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Với</span><span class="en">With</span> <span class="mix"><span class="wh">20</span><span class="frac"><span class="nu">2</span><span class="de">3</span></span></span> : &nbsp; <i>A</i> <span class="cmpwrap"><span class="slot" data-id="p2_b6_a" data-kind="choice"><span class="choices"><button type="button" class="ch" data-v=">">&gt;</button><button type="button" class="ch" data-v="<">&lt;</button><button type="button" class="ch" data-v="=">=</button></span></span></span> <span class="mix"><span class="wh">20</span><span class="frac"><span class="nu">2</span><span class="de">3</span></span></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Với</span><span class="en">With</span> 22 : &nbsp; <i>A</i> <span class="cmpwrap"><span class="slot" data-id="p2_b6_b" data-kind="choice"><span class="choices"><button type="button" class="ch" data-v=">">&gt;</button><button type="button" class="ch" data-v="<">&lt;</button><button type="button" class="ch" data-v="=">=</button></span></span></span> 22</span></div>
+  <div class="giai"><label><span class="vi">Bài giải / Giải thích</span><span class="en">Solution / Explanation</span></label><span class="slot blk" data-id="p2_b6_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+</section>
+
+<!-- ===== P2 BÀI 7 ===== -->
+<section class="bai" data-bai="p2_b7" data-ten-vi="Phần II - Bài 7" data-ten-en="Part II - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">So sánh giá trị của các biểu thức sau :</span><span class="en">Compare the values of the following expressions:</span></p>
+  <p><i>A</i> = <span class="frac"><span class="nu">11</span><span class="de">12 + 13</span></span> + <span class="frac"><span class="nu">12</span><span class="de">13 + 14</span></span> + <span class="frac"><span class="nu">13</span><span class="de">14 + 12</span></span> &nbsp;;&nbsp; <i>B</i> = <span class="frac"><span class="nu">11 + 12 + 13</span><span class="de">12 + 13 + 14</span></span></p>
+  <div class="giai"><label><span class="vi">Bài giải / Giải thích</span><span class="en">Solution / Explanation</span></label><span class="slot blk" data-id="p2_b7_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span><span class="vi">Kết quả:</span><span class="en">Result:</span> &nbsp; <i>A</i> <span class="cmpwrap"><span class="slot" data-id="p2_b7_ds" data-kind="choice"><span class="choices"><button type="button" class="ch" data-v=">">&gt;</button><button type="button" class="ch" data-v="<">&lt;</button><button type="button" class="ch" data-v="=">=</button></span></span></span> <i>B</i></span></div>
+</section>
+
+<!-- ===== P2 BÀI 8 ===== -->
+<section class="bai" data-bai="p2_b8" data-ten-vi="Phần II - Bài 8" data-ten-en="Part II - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Tìm <i>y</i> :</span><span class="en">Find <i>y</i>:</span> &nbsp; (<span class="mix"><span class="wh">4</span><span class="frac"><span class="nu">1</span><span class="de">5</span></span></span> – <i>y</i>) × <span class="mix"><span class="wh">1</span><span class="frac"><span class="nu">1</span><span class="de">14</span></span></span> = <span class="frac"><span class="nu">9</span><span class="de">14</span></span> + <span class="frac"><span class="nu">3</span><span class="de">7</span></span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b8_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span><i>y</i> = <span class="slot" data-id="p2_b8_ds" data-kind="text" data-w="m"></span></span></div>
+</section>
+
+<!-- ===== P2 BÀI 9 ===== -->
+<section class="bai" data-bai="p2_b9" data-ten-vi="Phần II - Bài 9" data-ten-en="Part II - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Học sinh khối lớp 5 một trường tiểu học có 50 em tham gia ngoại khoá hai môn : Tiếng Anh và Tiếng Việt, trong đó có 35 em đăng kí Tiếng Anh và 12 em đăng kí cả hai môn. Hỏi có bao nhiêu em đăng kí Tiếng Việt ?</span><span class="en">In a primary school, 50 Grade 5 students take part in two extracurricular subjects: English and Vietnamese. Among them, 35 registered for English and 12 registered for both subjects. How many students registered for Vietnamese?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b9_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b9_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<div class="hanh">
+  <button class="btn nop" id="btnNop" type="button"><span class="vi">Nộp bài</span><span class="en">Submit</span></button>
+  <button class="btn lam" id="btnLam" type="button"><span class="vi">Làm lại</span><span class="en">Start over</span></button>
+  <button class="btn phu" id="btnPhu" type="button" hidden><span class="vi">Chế độ ba mẹ</span><span class="en">Parent mode</span></button>
+</div>
+<div id="ketqua"></div>
+</main>
+
+<!-- ================= SCRIPT 1: DỮ LIỆU + HÀM CHẤM ================= -->
+<script id="logic">
+var KEY_STORE = "baitap_l5_tuan02";
+var LANG_KEY = "baitap_lang";
+var MA_BA_ME = "1234";
+
+var ANSWER_KEY = {
+  p1_b1_a:{kieu:"chon",dapan:"="},
+  p1_b1_b:{kieu:"chon",dapan:"<"},
+  p1_b1_c:{kieu:"chon",dapan:">"},
+  p1_b2_a:{kieu:"dungsai",dapan:"Đ"},
+  p1_b3_a:{kieu:"val",n:7,d:10,hien:"7/10"},
+  p1_b3_b:{kieu:"val",n:11,d:10,hien:"11/10"},
+  p1_b4_a:{kieu:"frac_exact",n:8,d:16},
+  p1_b5_a:{kieu:"seqfrac",seq:["11/6","14/5","15/4","9/2"]},
+  p1_b5_b:{kieu:"seqfrac",seq:["89/15","59/12","67/17","58/15"]},
+  p1_b6_a:{kieu:"valset",vals:[[3,4],[5,12]],show:"3/4 và 5/12",showEn:"3/4 and 5/12"},
+  p1_b6_b:{kieu:"valset",vals:[[71,28],[65,28]],show:"71/28 và 65/28",showEn:"71/28 and 65/28"},
+  p1_b7_a:{kieu:"so",dapan:"10"},
+  p1_b7_b:{kieu:"so",dapan:"4"},
+  p1_b7_c:{kieu:"so",dapan:"4"},
+  p1_b8_a:{kieu:"val",n:7,d:15,hien:"7/15"},
+  p1_b9_a:{kieu:"so",dapan:"240"},
+  p2_b1_a:{kieu:"val",n:205,d:100,hien:"2 5/100"},
+  p2_b1_b:{kieu:"val",n:503,d:100,hien:"5 3/100"},
+  p2_b2_a:{kieu:"val",n:121,d:24,hien:"5 1/24 (hoặc 121/24)",hienEn:"5 1/24 (or 121/24)"},
+  p2_b2_b:{kieu:"val",n:14,d:3,hien:"14/3 (hoặc 4 2/3)",hienEn:"14/3 (or 4 2/3)"},
+  p2_b3_a:{kieu:"val",n:22,d:15,hien:"22/15 (hoặc 1 7/15)",hienEn:"22/15 (or 1 7/15)"},
+  p2_b3_b:{kieu:"val",n:3,d:1,hien:"3"},
+  p2_b4_ds:{kieu:"dapso",tu:[],so:"140",donvi:["tấn","tan","ton","tons","tonne","tonnes"],hien:["140 tấn","140 tons"]},
+  p2_b5_1:{kieu:"val",n:1,d:2,hien:"1/2"},
+  p2_b5_2:{kieu:"val",n:5,d:4,hien:"5/4"},
+  p2_b6_a:{kieu:"chon",dapan:">"},
+  p2_b6_b:{kieu:"chon",dapan:"<"},
+  p2_b7_ds:{kieu:"chon",dapan:">"},
+  p2_b8_ds:{kieu:"val",n:16,d:5,hien:"3 1/5 (hoặc 16/5)",hienEn:"3 1/5 (or 16/5)"},
+  p2_b9_ds:{kieu:"dapso",tu:[],so:"27",donvi:["em","học sinh","hoc sinh","bạn","ban","student","students","pupil","pupils"],hien:["27 em","27 students"]}
+};
+
+var ANSWER_NOTES = {
+  p1_b9:[
+    "Quy luật: 2 × 2 = 4 ; 4 × 3 = 12 ; 12 × 4 = 48 ; 48 × 5 = 240.",
+    "Rule: 2 × 2 = 4 ; 4 × 3 = 12 ; 12 × 4 = 48 ; 48 × 5 = 240."
+  ],
+  p2_b4:[
+    "Tháng Giêng: 350 : 5 × 2 = 140 (tấn); Tháng Hai: 140 : 2 = 70 (tấn); Tháng Ba: 350 – (140 + 70) = 140 (tấn).",
+    "January: 350 × 2/5 = 140 (tons); February: 140 : 2 = 70 (tons); March: 350 − (140 + 70) = 140 (tons)."
+  ],
+  p2_b5:[
+    "Tổng ban đầu: 7/8 × 2 = 7/4. Tổng mới: 17/8 × 2 = 17/4. Hai lần phân số thứ hai: 17/4 – 7/4 = 10/4 = 5/2 → Phân số thứ hai: 5/4; phân số thứ nhất: 7/4 – 5/4 = 1/2.",
+    "Original sum: 7/4. New sum: 17/4. Twice the second fraction: 17/4 − 7/4 = 5/2 → Second fraction: 5/4; first fraction: 1/2."
+  ],
+  p2_b6:[
+    "A có 20 số hạng: A = (1 + 1/10) + (1 + 1/11) + ... + (1 + 1/29) = 20 + (1/10 + 1/11 + ... + 1/29). a) Cả 20 phân số đều > 1/30 nên tổng > 20/30 = 2/3 → A > 20 2/3. b) Các phân số đều ≤ 1/10 (và có phân số < 1/10) nên tổng < 20/10 = 2 → A < 22.",
+    "A = 20 + (1/10 + 1/11 + ... + 1/29) with 20 terms. a) Each fraction > 1/30, so sum > 20/30 = 2/3 → A > 20 2/3. b) Each fraction ≤ 1/10 (strictly less for 19 terms), so sum < 20/10 = 2 → A < 22."
+  ],
+  p2_b7:[
+    "Vì 11/(12+13) > 11/(12+13+14) ; 12/(13+14) > 12/(12+13+14) ; 13/(14+12) > 13/(12+13+14) nên A > B.",
+    "Each fraction in A has a smaller denominator than the corresponding term in B, so A > B."
+  ],
+  p2_b8:[
+    "9/14 + 3/7 = 15/14 ; 1 1/14 = 15/14. Suy ra 4 1/5 – y = 1 → y = 3 1/5.",
+    "9/14 + 3/7 = 15/14 and 1 1/14 = 15/14, so 4 1/5 − y = 1 → y = 3 1/5."
+  ],
+  p2_b9:[
+    "Số em chỉ đăng kí Tiếng Việt: 50 – 35 = 15 (em). Số em đăng kí Tiếng Việt: 15 + 12 = 27 (em).",
+    "Students taking only Vietnamese: 50 − 35 = 15. Total taking Vietnamese: 15 + 12 = 27."
+  ]
+};
+
+var HAS_KEY = Object.keys(ANSWER_KEY).length > 0;
+
+function getLang(){ return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi"; }
+function bi(vi, en){ return '<span class="vi">' + vi + '</span><span class="en">' + en + '</span>'; }
+function tx(vi, en){ return getLang() === "en" ? en : vi; }
+function numOf(v){ var n = Number(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEn(x){ return (Math.round(numOf(x) * 2) / 2).toString(); }
+function fmtVi(x){ return fmtEn(x).replace(".", ","); }
+
+var S = {v:{}, att:{}};
+try {
+  var raw = localStorage.getItem(KEY_STORE);
+  if (raw) { S = JSON.parse(raw); if (!S.v) S.v = {}; if (!S.att) S.att = {}; }
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY_STORE, JSON.stringify(S)); } catch (e) {} }
+
+function nfc(s){ return (s||"").toString().normalize("NFC"); }
+function cleanText(s){ return nfc(s).toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim(); }
+function noAccent(s){ return cleanText(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d"); }
+function joinThousands(s){
+  var r = nfc(s);
+  while (/\d[\s.]\d{3}(?!\d)/.test(r)) r = r.replace(/(\d)[\s.](\d{3})(?!\d)/g, "$1$2");
+  return r;
+}
+function parseFrac(s){
+  var t = joinThousands(s).replace(/\s+/g,"").replace(/[.,;]+$/,"");
+  var m = t.match(/^(\d+)\/(\d+)$/);
+  if (!m) return null;
+  var d = Number(m[2]);
+  if (d === 0) return null;
+  return {n:Number(m[1]), d:d};
+}
+function extractFracs(s){
+  var t = joinThousands(s);
+  var ms = t.match(/\d+\s*\/\s*\d+/g) || [];
+  var out = [];
+  for (var i = 0; i < ms.length; i++){
+    var f = parseFrac(ms[i]);
+    if (f) out.push(f);
+  }
+  return out;
+}
+/* Đọc số nguyên, phân số a/b, hỗn số w a/b, hoặc số thập phân */
+function parseNumVal(s){
+  var t = nfc(s).trim().replace(/^[xy]\s*=\s*/i,"").replace(/[.,;]+$/,"").trim();
+  var m = t.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m){ var d = Number(m[3]); return d ? Number(m[1]) + Number(m[2]) / d : null; }
+  m = t.match(/^(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)$/);
+  if (m){ var d2 = Number(m[3]); return d2 ? Number(m[1]) + Number(m[2]) / d2 : null; }
+  m = t.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (m){ var d3 = Number(m[2]); return d3 ? Number(m[1]) / d3 : null; }
+  var dec = t.replace(/\s/g,"").replace(",",".");
+  if (/^\d+(\.\d+)?$/.test(dec)) return Number(dec);
+  return null;
+}
+function extractNumVals(s){
+  var parts = nfc(s).split(/(?:;|,|và|va|and)/i);
+  var out = [];
+  for (var i = 0; i < parts.length; i++){
+    var p = parts[i].trim();
+    if (!p) continue;
+    var v = parseNumVal(p);
+    if (v !== null) out.push(v);
+  }
+  if (out.length < 2){
+    var fs = extractFracs(s);
+    if (fs.length >= 2) return fs.map(function(f){ return f.n / f.d; });
+  }
+  return out;
+}
+
+function fmtAns(k, lang){
+  var en = lang === "en";
+  switch (k.kieu){
+    case "so": return k.hien || k.dapan;
+    case "val": return en ? (k.hienEn || k.hien) : k.hien;
+    case "frac_exact": return k.n + "/" + k.d;
+    case "seqfrac": return k.seq.join(" ; ");
+    case "valset": return en ? (k.showEn || k.show) : k.show;
+    case "dungsai": return en ? (k.dapan === "Đ" ? "T" : "F") : k.dapan;
+    case "dapso":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      var u = (k.donvi && k.donvi.length) ? (en ? k.donvi[k.donvi.length - 1] : k.donvi[0]) : "";
+      return k.so + (u ? " " + u : "");
+    default: return k.dapan;
+  }
+}
+
+function gradeCell(id){
+  var k = ANSWER_KEY[id]; if (!k) return null;
+  var val = (S.v[id] || "").toString();
+  if (!val.trim()) return {st:"trong", sc:0};
+  var ok = false, t, low, na, nums, f, fs, v;
+  switch (k.kieu){
+    case "so":
+      t = joinThousands(val).replace(/\s/g,"").replace(/^[xy]=/i,"").replace(/[.,;]+$/,"");
+      ok = (/^\d+$/.test(t) && /^\d+$/.test(k.dapan)) ? Number(t) === Number(k.dapan) : cleanText(t) === cleanText(k.dapan);
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "val":
+      v = parseNumVal(val);
+      return (v !== null && Math.abs(v - k.n / k.d) < 1e-9) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "frac_exact":
+      f = parseFrac(val);
+      return (f && f.n === k.n && f.d === k.d) ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "seqfrac":
+      fs = extractFracs(val).map(function(x){ return x.n + "/" + x.d; });
+      if (fs.length !== k.seq.length) return {st:"sai",sc:0};
+      for (var i = 0; i < k.seq.length; i++){ if (fs[i] !== k.seq[i]) return {st:"sai",sc:0}; }
+      return {st:"dung",sc:1};
+    case "valset":
+      var got = extractNumVals(val);
+      if (got.length !== k.vals.length) return {st:"sai",sc:0};
+      var exp = k.vals.map(function(p){ return p[0] / p[1]; }).sort(function(a,b){ return a - b; });
+      got.sort(function(a,b){ return a - b; });
+      for (var j = 0; j < exp.length; j++){ if (Math.abs(got[j] - exp[j]) > 1e-9) return {st:"sai",sc:0}; }
+      return {st:"dung",sc:1};
+    case "dungsai": case "chon":
+      return val === k.dapan ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dapso":
+      low = cleanText(val); na = noAccent(val);
+      nums = (joinThousands(val).match(/\d+/g) || []).map(Number);
+      var okNum = nums.indexOf(Number(k.so)) >= 0;
+      var okTu = (k.tu || []).every(function(gr){ return gr.some(function(w){ return low.indexOf(cleanText(w)) >= 0 || na.indexOf(noAccent(w)) >= 0; }); });
+      var okDv = !k.donvi || !k.donvi.length || k.donvi.some(function(u){ return low.indexOf(cleanText(u)) >= 0 || na.indexOf(noAccent(u)) >= 0; });
+      if (okNum && okTu && okDv) return {st:"dung",sc:1};
+      if (okNum && okTu) return {st:"gan",sc:0.5,msg:["Đúng số rồi, nhớ ghi đơn vị nhé!","The number is right, remember the unit!"]};
+      return {st:"sai",sc:0};
+  }
+  return {st:"sai",sc:0};
+}
+</script>
+
+<!-- ================= SCRIPT 2: GIAO DIỆN ================= -->
+<script>
+(function(){
+  var SL = {};
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bai"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lg"));
+  var phu = document.getElementById("btnPhu");
+
+  function refreshPhuBtn(){
+    var on = document.body.classList.contains("phuhuynh");
+    phu.innerHTML = on ? bi("Tắt chế độ ba mẹ", "Exit parent mode") : bi("Chế độ ba mẹ", "Parent mode");
+  }
+  function applyLang(l, persist){
+    var h = document.documentElement;
+    h.setAttribute("data-lang", l); h.setAttribute("lang", l);
+    langBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+    updateProgress(); refreshPhuBtn();
+  }
+  langBtns.forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.l, true); }); });
+
+  function setVal(id, v){
+    S.v[id] = v; save();
+    var s = SL[id]; if (s) clearMark(s);
+    updateProgress();
+  }
+  function clearMark(s){
+    s.classList.remove("ok","gan","sai");
+    var m = s.querySelector(".mk"); if (m) m.innerHTML = "";
+  }
+  function showMark(s, r){
+    clearMark(s);
+    var m = s.querySelector(".mk"); if (!m || !r) return;
+    var msg = r.msg ? "<small>" + bi(r.msg[0], r.msg[1]) + "</small>" : "";
+    if (r.st === "dung"){ s.classList.add("ok"); m.textContent = "✔"; }
+    else if (r.st === "gan"){ s.classList.add("gan"); m.innerHTML = "⚠" + msg; }
+    else if (r.st === "sai"){ s.classList.add("sai"); m.innerHTML = "✘" + msg; }
+  }
+
+  slots.forEach(function(slot){
+    var id = slot.dataset.id, kind = slot.dataset.kind;
+    SL[id] = slot;
+    if (kind === "text"){
+      var i = document.createElement("input");
+      i.type = "text"; i.className = "in w-" + (slot.dataset.w || "m");
+      i.setAttribute("autocomplete","off"); i.setAttribute("autocapitalize","off"); i.spellcheck = false;
+      if (slot.dataset.ph) i.placeholder = slot.dataset.ph;
+      if (slot.dataset.num) i.inputMode = "numeric";
+      i.value = S.v[id] || "";
+      i.addEventListener("input", function(){ setVal(id, i.value); });
+      slot.appendChild(i);
+    } else if (kind === "ta"){
+      var t = document.createElement("textarea");
+      t.className = "ta"; t.rows = +(slot.dataset.rows || 4); t.spellcheck = false;
+      t.value = S.v[id] || "";
+      t.addEventListener("input", function(){ setVal(id, t.value); });
+      slot.appendChild(t);
+    } else if (kind === "ds"){
+      ["Đ","S"].forEach(function(l){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dsb"; b.dataset.v = l;
+        b.innerHTML = bi(l, l === "Đ" ? "T" : "F");
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === l ? "" : l); sync(slot); });
+        slot.appendChild(b);
+      });
+      sync(slot);
+    } else if (kind === "choice"){
+      Array.prototype.forEach.call(slot.querySelectorAll(".ch"), function(b){
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === b.dataset.v ? "" : b.dataset.v); sync(slot); });
+      });
+      sync(slot);
+    }
+    var mk = document.createElement("span"); mk.className = "mk"; slot.appendChild(mk);
+    if (ANSWER_KEY[id]){
+      var da = document.createElement("span"); da.className = "dapan-slot";
+      da.innerHTML = bi("Đáp án: " + fmtAns(ANSWER_KEY[id], "vi"), "Answer: " + fmtAns(ANSWER_KEY[id], "en"));
+      slot.appendChild(da);
+    }
+  });
+
+  function sync(slot){
+    var id = slot.dataset.id, v = S.v[id] || "";
+    Array.prototype.forEach.call(slot.querySelectorAll(".dsb,.ch"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+  }
+
+  function updateProgress(){
+    var all = slots.filter(function(s){ return !s.dataset.nocount; });
+    var done = all.filter(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; }).length;
+    document.getElementById("bar").style.width = (all.length ? done*100/all.length : 0) + "%";
+    document.getElementById("tiendo").innerHTML = bi("Đã làm " + done + " / " + all.length + " ô", "Done " + done + " / " + all.length + " boxes");
+  }
+
+  function keyedSlots(card){ return Array.prototype.slice.call(card.querySelectorAll(".slot")).filter(function(s){ return ANSWER_KEY[s.dataset.id]; }); }
+  function checkCard(card){
+    var r = {sc:0, n:0, wrong:0, empty:0, near:0};
+    keyedSlots(card).forEach(function(s){
+      var g = gradeCell(s.dataset.id); showMark(s, g);
+      r.n++; r.sc += g.sc;
+      if (g.st === "sai") r.wrong++; else if (g.st === "trong") r.empty++; else if (g.st === "gan") r.near++;
+    });
+    return r;
+  }
+
+  cards.forEach(function(card){
+    var bai = card.dataset.bai, n = keyedSlots(card).length;
+    var note = ANSWER_NOTES[bai];
+    if (note){ var dn = document.createElement("div"); dn.className = "dapan-note"; dn.innerHTML = bi("Đáp án: " + note[0], "Answer: " + note[1]); card.appendChild(dn); }
+    if (!HAS_KEY || !n) return;
+    var f = document.createElement("div"); f.className = "chan";
+    f.innerHTML = '<button type="button" class="btn kt">' + bi("Kiểm tra", "Check") + '</button>' +
+                  '<button type="button" class="btn phu xem" hidden>' + bi("Xem đáp án", "Show answer") + '</button><span class="tb"></span>';
+    card.appendChild(f);
+    var tb = f.querySelector(".tb"), xem = f.querySelector(".xem");
+    f.querySelector(".kt").addEventListener("click", function(){
+      var r = checkCard(card);
+      var giai = card.querySelector(".giai") ? bi(" Ba mẹ xem lại phần bài giải nhé.", " Parents, please check the solution.") : "";
+      if (!r.wrong && !r.empty && !r.near){ tb.style.color = "#1e9e5a"; tb.innerHTML = bi("Giỏi quá! Đúng hết rồi 🎉", "Great job! All correct 🎉") + giai; return; }
+      S.att[bai] = (S.att[bai] || 0) + 1; save();
+      tb.style.color = "#c0392b";
+      if (r.empty) tb.innerHTML = bi("Em còn ô chưa điền nhé!", "Some boxes are still empty!");
+      else if (!r.wrong) tb.innerHTML = bi("Gần đúng rồi, xem dấu ⚠ nhé!", "Almost there, look at the ⚠ marks!");
+      else tb.innerHTML = S.att[bai] >= 2 ? bi("Vẫn còn chỗ chưa đúng. Bấm “Xem đáp án” nhé.", "Still some mistakes. Tap “Show answer”.")
+                                           : bi("Thử lại nhé! Có chỗ chưa đúng.", "Try again! Something isn't right yet.");
+      if (S.att[bai] >= 2){ xem.hidden = false; }
+    });
+    xem.addEventListener("click", function(){ card.classList.add("lo"); });
+    if ((S.att[bai] || 0) >= 2) xem.hidden = false;
+  });
+
+  function dstr(iso){ var d = new Date(iso); return bi(d.toLocaleString("vi-VN"), d.toLocaleString("en-GB")); }
+  document.getElementById("btnNop").addEventListener("click", function(){
+    var box = document.getElementById("ketqua"), html = "", tong = 0, diem = 0, chuaLam = 0, reviewList = [], rows = [];
+    cards.forEach(function(card){
+      var ten = bi(card.dataset.tenVi, card.dataset.tenEn), ks = keyedSlots(card);
+      if (HAS_KEY && ks.length){
+        var r = checkCard(card); tong += r.n; diem += r.sc; chuaLam += r.empty;
+        var icon = (r.sc === r.n) ? "✔" : (r.sc === 0 ? "✘" : "⚠");
+        rows.push("<li>" + ten + ": " + bi(fmtVi(r.sc) + "/" + r.n, fmtEn(r.sc) + "/" + r.n) + " " + icon +
+                  (r.empty ? " " + bi("(còn " + r.empty + " ô chưa điền)", "(" + r.empty + " empty)") : "") + "</li>");
+      } else {
+        var any = Array.prototype.slice.call(card.querySelectorAll(".slot")).some(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; });
+        if (HAS_KEY) reviewList.push(ten + (any ? "" : bi(" (chưa làm)", " (not done)")));
+        else rows.push("<li>" + ten + ": " + (any ? bi("đã làm", "done") : bi("chưa làm", "not done")) + "</li>");
+      }
+    });
+    var truoc = []; try { truoc = JSON.parse(localStorage.getItem(KEY_STORE + "_ketqua") || "[]"); } catch (e) {}
+    if (HAS_KEY){
+      var tl = tong ? diem/tong : 0;
+      var khen = tl >= 0.9 ? bi("Tuyệt vời! 🎉", "Excellent! 🎉")
+               : (tl >= 0.6 ? bi("Giỏi lắm! Cố gắng thêm nhé 👍", "Well done! Keep going 👍")
+                            : bi("Cố gắng lên, em xem lại các bài chưa đúng nhé 💪", "Keep trying, look at the exercises that are not right yet 💪"));
+      html += "<h2>" + bi("Kết quả", "Results") + "</h2><p class='diem'>" +
+              bi("Điểm: " + fmtVi(diem) + " / " + tong + " ô", "Score: " + fmtEn(diem) + " / " + tong + " boxes") + " &nbsp; " + khen + "</p>";
+      if (chuaLam) html += "<p>" + bi("Còn " + chuaLam + " ô chưa điền.", chuaLam + " boxes are still empty.") + "</p>";
+      html += "<ul>" + rows.join("") + "</ul>";
+      if (reviewList.length) html += "<p class='small'>" + bi("Ba mẹ xem lại cùng bé (không chấm tự động): ", "Parents, please review with your child (not auto-graded): ") + reviewList.join("; ") + ".</p>";
+      if (truoc.length){
+        html += "<p class='small'>" + bi("Các lần nộp trước: ", "Previous submissions: ") + truoc.slice(-3).map(function(x){
+          var d = x.iso ? dstr(x.iso) : (x.t || "");
+          return d + " – " + bi(fmtVi(x.diem) + "/" + x.tong, fmtEn(x.diem) + "/" + x.tong);
+        }).join(" | ") + "</p>";
+      }
+      truoc.push({iso:new Date().toISOString(), diem:diem, tong:tong});
+      try { localStorage.setItem(KEY_STORE + "_ketqua", JSON.stringify(truoc.slice(-20))); } catch (e) {}
+    } else {
+      html += "<h2>" + bi("Bài đã làm", "Work done") + "</h2><ul>" + rows.join("") + "</ul>";
+    }
+    box.innerHTML = html; box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("btnLam").addEventListener("click", function(){
+    if (confirm(tx("Em có chắc muốn xóa hết bài làm để làm lại không?", "Are you sure you want to erase all your work and start over?"))){
+      S = {v:{}, att:{}}; save(); location.reload();
+    }
+  });
+
+  if (HAS_KEY){ phu.hidden = false; }
+  phu.addEventListener("click", function(){
+    if (document.body.classList.contains("phuhuynh")){ document.body.classList.remove("phuhuynh"); refreshPhuBtn(); return; }
+    var m = prompt(tx("Nhập mã của ba mẹ:", "Enter the parents' code:"));
+    if (m === MA_BA_ME){ document.body.classList.add("phuhuynh"); refreshPhuBtn(); }
+    else if (m !== null) alert(tx("Mã chưa đúng.", "Wrong code."));
+  });
+
+  applyLang(getLang(), false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập toán lớp 4 - Tuần 19 / Grade 4 Math - Week 19</title>
+<script>/* nhớ ngôn ngữ đã chọn, chạy sớm để không bị nháy */try{var l=localStorage.getItem("baitap_lang");if(l==="en"||l==="vi"){document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l);}}catch(e){}</script>
+<style>
+/* ===== Giao diện chung ===== */
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2b3a;--main:#4f8cff;--main2:#2f6fe0;--ok:#1e9e5a;--warn:#d99a00;--bad:#d9434e;--line:#cfd8ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:21px;line-height:1.75;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--main);padding:6px 14px 8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+header h1{margin:0;font-size:28px;text-align:center;color:var(--main2)}
+.tien{height:14px;background:#e7edf9;border-radius:99px;overflow:hidden;margin-top:4px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#4f8cff,#37c38a);transition:width .3s}
+#tiendo{display:block;text-align:center;font-size:16px;color:#556}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+.luuy{font-size:16px;color:#667;text-align:center;margin:6px 0 0}
+h2.phan{margin:26px 0 6px;font-size:26px;color:#1b3a8c}
+p.hd{margin:12px 2px 8px;font-weight:700;font-style:italic}
+.bai{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px 14px;margin:14px 0;box-shadow:0 3px 0 rgba(79,140,255,.12)}
+.bai h3{margin:0 0 4px;font-size:22px;color:#1b3a8c}
+.bai p{margin:4px 0}
+.dong{margin:6px 0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px}
+.dong .so{font-weight:700;min-width:28px}
+.dong > .so + span{flex:1 1 240px;min-width:0}
+.blk{display:block}
+/* ===== Ô nhập ===== */
+.slot{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;vertical-align:middle}
+.slot.blk{display:flex;width:100%}
+.in,.ta{font:inherit;font-size:22px;border:none;border-bottom:3px dashed #8aa4d6;background:#f4f8ff;border-radius:8px 8px 0 0;padding:2px 8px;color:#143;outline:none}
+.in:focus,.ta:focus{background:#e6f0ff;border-bottom-color:var(--main2)}
+.w-xs{width:76px;text-align:center}.w-s{width:115px}.w-m{width:190px}.w-l{width:320px;max-width:100%}.w-xl{width:540px;max-width:100%}
+.ta{width:100%;border:2px dashed #8aa4d6;border-radius:12px;padding:8px 10px;line-height:1.5;resize:vertical}
+.giai label,.dapso{font-weight:700}
+.giai{margin-top:8px}
+.dapso{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dsb,.ch{font:inherit;cursor:pointer;border:3px solid #9db4e3;background:#fff;color:#234;border-radius:12px;min-width:52px;min-height:52px;padding:2px 12px}
+.dsb.on{background:#fff0b8;border-color:#e0a100;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.choices.row{flex-direction:row;flex-wrap:wrap;gap:10px}
+.ch{text-align:left;border-radius:14px;padding:4px 16px;border-color:#cdd8f0}
+.ch.on{border:4px solid #e0334c;border-radius:999px;background:#fff1f3;font-weight:700}
+/* ===== Dấu chấm điểm ===== */
+.mk{font-weight:700;font-size:22px}
+.mk small{font-size:15px;font-weight:400;margin-left:4px}
+.slot.ok .in,.slot.ok .ta{border-color:var(--ok);background:#e8f8ef}.slot.ok .mk{color:var(--ok)}
+.slot.gan .in,.slot.gan .ta{border-color:var(--warn);background:#fff8e1}.slot.gan .mk{color:var(--warn)}
+.slot.sai .in,.slot.sai .ta{border-color:var(--bad);background:#fdeceb}.slot.sai .mk{color:var(--bad)}
+.slot.ok .dsb.on,.slot.ok .ch.on{outline:3px solid var(--ok)}
+.slot.sai .dsb.on,.slot.sai .ch.on{outline:3px solid var(--bad)}
+.dapan-slot,.dapan-note{display:none;color:#0b6b3a;background:#e6f7ee;border-radius:8px;padding:0 8px;font-size:18px;font-weight:600}
+.dapan-note{padding:6px 10px;margin-top:8px}
+body.phuhuynh .dapan-slot,.bai.lo .dapan-slot{display:inline-block}
+body.phuhuynh .dapan-note,.bai.lo .dapan-note{display:block}
+/* ===== Nút bấm ===== */
+.btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:14px;padding:8px 20px;min-height:52px;background:var(--main);color:#fff;box-shadow:0 4px 0 var(--main2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--main2)}
+.btn.phu{background:#8a93a8;box-shadow:0 4px 0 #6b748a}
+.btn.nop{background:#25b36b;box-shadow:0 4px 0 #168a50;font-size:24px;padding:10px 30px}
+.btn.lam{background:#f08a24;box-shadow:0 4px 0 #c46c10}
+.btn[hidden]{display:none}
+.chan{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tb{font-size:18px;font-weight:600}
+.hanh{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:26px 0 10px}
+#ketqua{display:none;background:#fff;border:3px solid #25b36b;border-radius:18px;padding:12px 20px;margin:14px 0}
+#ketqua h2{margin:4px 0;color:#168a50}
+#ketqua .diem{font-size:28px;font-weight:700}
+#ketqua ul{margin:6px 0 6px 22px;padding:0;font-size:19px}
+.small{font-size:17px;color:#556}
+/* ===== Hình vẽ ===== */
+.ngang{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin:8px 0}
+.hinh{max-width:100%;height:auto;display:block;margin:8px 0;border:1.5px solid #e2e8f5;border-radius:10px;background:#fff;padding:6px}
+.hinh2{width:min(100%,250px);height:auto;margin:6px 0;display:block}
+.hinh2 text{font-family:inherit;font-size:16px;fill:#222}
+.hinh2 .lb{font-weight:700;font-size:17px}
+.hinh2 .ln{stroke:#222;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Song ngữ Việt - Anh ===== */
+html[data-lang="vi"] .en{display:none!important}
+html[data-lang="en"] .vi{display:none!important}
+header .hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+header .hd-top h1{text-align:left}
+.lang{display:inline-flex;border:3px solid var(--main);border-radius:14px;overflow:hidden}
+.lg{font:inherit;font-size:17px;font-weight:700;min-height:48px;padding:2px 14px;border:none;background:#fff;color:var(--main2);cursor:pointer}
+.lg.on{background:var(--main);color:#fff}
+.tuvung{margin:10px 0;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px}
+.tuvung summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tuvung ul{columns:2 260px;margin:4px 0 8px 18px;padding:0;font-size:19px;line-height:1.6}
+@media(max-width:560px){body{font-size:19px}.bai{padding:10px 12px}.w-xl{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-top">
+    <h1><span class="vi">TOÁN LỚP 4 – TUẦN 19</span><span class="en">GRADE 4 MATH – WEEK 19</span></h1>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" class="lg on" data-l="vi" aria-pressed="true">🇻🇳 Tiếng Việt</button>
+      <button type="button" class="lg" data-l="en" aria-pressed="false">🇬🇧 English</button>
+    </div>
+  </div>
+  <div class="tien"><div id="bar"></div></div>
+  <span id="tiendo"></span>
+</header>
+<main>
+<details class="tuvung"><summary><span class="vi">📘 Từ vựng</span><span class="en">📘 Vocabulary</span></summary>
+<ul>
+  <li>ki-lô-mét vuông (km²) – square kilometre (km²)</li>
+  <li>hình bình hành – parallelogram</li>
+  <li>cạnh đáy / chiều cao – base / height</li>
+  <li>hình tam giác vuông – right triangle</li>
+  <li>cánh đồng lúa – rice field</li>
+  <li>tạ thóc / tấn – quintal / tonne of paddy</li>
+  <li>khung hình bình hành – parallelogram frame</li>
+  <li>sợi dây thép – steel wire</li>
+  <li>chiếc cọc / rào xung quanh – stake / fence around</li>
+  <li>nhóm hình – group of shapes</li>
+</ul></details>
+<p class="luuy"><span class="vi">Số lớn có thể gõ liền hoặc có dấu cách hàng nghìn (vd: 2000235 hoặc 2 000 235).</span><span class="en">Large numbers can be typed with or without spaces (e.g. 2000235 or 2 000 235).</span></p>
+
+<h2 class="phan"><span class="vi">Phần I. Trắc nghiệm khách quan</span><span class="en">Part I. Objective questions</span></h2>
+
+<section class="bai" data-bai="p1_b1" data-ten-vi="Phần I - Bài 1" data-ten-en="Part I - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Đúng ghi Đ, sai ghi S vào ô trống :</span><span class="en">Choose T (True) or F (False) for each statement:</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Diện tích nước Việt Nam lớn hơn 400 000 m².</span><span class="en">The area of Vietnam is greater than 400 000 m².</span> &nbsp;<span class="slot" data-id="p1_b1_a" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Diện tích nước Việt Nam lớn hơn 300 000 km².</span><span class="en">The area of Vietnam is greater than 300 000 km².</span> &nbsp;<span class="slot" data-id="p1_b1_b" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">c)</span><span><span class="vi">Diện tích nhà em ở khoảng 100 km².</span><span class="en">The area of your house is about 100 km².</span> &nbsp;<span class="slot" data-id="p1_b1_c" data-kind="ds"></span></span></div>
+  <div class="dong"><span class="so">d)</span><span><span class="vi">Diện tích nhà em ở lớn hơn 1 km².</span><span class="en">The area of your house is greater than 1 km².</span> &nbsp;<span class="slot" data-id="p1_b1_d" data-kind="ds"></span></span></div>
+</section>
+
+<section class="bai" data-bai="p1_b2" data-ten-vi="Phần I - Bài 2" data-ten-en="Part I - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Điền chữ hoặc số thích hợp vào chỗ trống :</span><span class="en">Convert the area units:</span></p>
+  <div class="dong"><span class="so">a)</span><span>2km² 235m² = <span class="slot" data-id="p1_b2_a" data-kind="text" data-w="m" data-num="1"></span> m²</span></div>
+  <div class="dong"><span class="so">b)</span><span>5km² 40m² = <span class="slot" data-id="p1_b2_b" data-kind="text" data-w="m" data-num="1"></span> m²</span></div>
+  <div class="dong"><span class="so">c)</span><span>3m² 25dm² = <span class="slot" data-id="p1_b2_c" data-kind="text" data-w="m" data-num="1"></span> cm²</span></div>
+  <div class="dong"><span class="so">d)</span><span>8m² 5dm² 12cm² = <span class="slot" data-id="p1_b2_d" data-kind="text" data-w="m" data-num="1"></span> cm²</span></div>
+</section>
+
+<p class="hd"><span class="vi">Khoanh vào chữ cái đặt trước câu trả lời đúng (Bài 3 và Bài 4) :</span><span class="en">Choose the letter before the correct answer (Exercises 3 and 4):</span></p>
+
+<section class="bai" data-bai="p1_b3" data-ten-vi="Phần I - Bài 3" data-ten-en="Part I - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Trong hình bên có :</span><span class="en">In the figure below, there are:</span></p>
+  <div class="ngang">
+    <div class="slot" data-id="p1_b3_c" data-kind="choice">
+      <div class="choices">
+        <button type="button" class="ch" data-v="A"><span class="vi">A. 1 hình bình hành</span><span class="en">A. 1 parallelogram</span></button>
+        <button type="button" class="ch" data-v="B"><span class="vi">B. 4 hình bình hành</span><span class="en">B. 4 parallelograms</span></button>
+        <button type="button" class="ch" data-v="C"><span class="vi">C. 5 hình bình hành</span><span class="en">C. 5 parallelograms</span></button>
+        <button type="button" class="ch" data-v="D"><span class="vi">D. 9 hình bình hành</span><span class="en">D. 9 parallelograms</span></button>
+      </div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình bình hành bài 3" style="max-width:260px">
+  </div>
+</section>
+
+<section class="bai" data-bai="p1_b4" data-ten-vi="Phần I - Bài 4" data-ten-en="Part I - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Trong hình bên có :</span><span class="en">In the figure below, there are:</span></p>
+  <div class="ngang">
+    <div class="slot" data-id="p1_b4_c" data-kind="choice">
+      <div class="choices">
+        <button type="button" class="ch" data-v="A"><span class="vi">A. 1 hình bình hành</span><span class="en">A. 1 parallelogram</span></button>
+        <button type="button" class="ch" data-v="B"><span class="vi">B. 3 hình bình hành</span><span class="en">B. 3 parallelograms</span></button>
+        <button type="button" class="ch" data-v="C"><span class="vi">C. 6 hình bình hành</span><span class="en">C. 6 parallelograms</span></button>
+        <button type="button" class="ch" data-v="D"><span class="vi">D. 4 hình bình hành</span><span class="en">D. 4 parallelograms</span></button>
+      </div>
+    </div>
+    <img class="hinh" src="data:image/png;base64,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" alt="Hình bình hành bài 4" style="max-width:260px">
+  </div>
+</section>
+
+<p class="hd"><span class="vi">Điền chữ hoặc số thích hợp vào chỗ trống (Bài 5 đến Bài 10) :</span><span class="en">Fill in each blank with a suitable number or choice (Exercises 5 to 10):</span></p>
+
+<section class="bai" data-bai="p1_b5" data-ten-vi="Phần I - Bài 5" data-ten-en="Part I - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Một khu đất hình bình hành có chu vi 240m, chiều cao 55m và cạnh lớn hơn cạnh nhỏ 16m. Vậy diện tích khu đất đó là :</span><span class="en">A parallelogram-shaped plot of land has a perimeter of 240 m, a height of 55 m, and its longer side is 16 m longer than its shorter side. The area of the plot is:</span> <span class="slot" data-id="p1_b5_c" data-kind="text" data-w="m"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b6" data-ten-vi="Phần I - Bài 6" data-ten-en="Part I - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Có 8 miếng gỗ hình bình hành, 8 miếng gỗ hình tam giác vuông có kích thước như hình vẽ sau :</span><span class="en">Given 8 parallelogram wooden pieces and 8 right-triangular wooden pieces with dimensions as shown:</span></p>
+  <div class="ngang">
+    <svg class="hinh2" viewBox="0 0 240 120" style="max-width:230px" role="img" aria-label="Parallelogram base 3cm + 7cm, height 4cm">
+      <polygon class="ln" points="58,15 225,15 178,88 11,88"/>
+      <line class="ln" x1="58" y1="15" x2="58" y2="88"/>
+      <text x="64" y="56" class="lb">4cm</text>
+      <text x="34" y="110" text-anchor="middle" class="lb">3cm</text>
+      <text x="118" y="110" text-anchor="middle" class="lb">7cm</text>
+    </svg>
+    <svg class="hinh2" viewBox="0 0 130 120" style="max-width:130px" role="img" aria-label="Right triangle 4cm by 3cm">
+      <polygon class="ln" points="50,15 50,88 105,88"/>
+      <text x="6" y="56" class="lb">4cm</text>
+      <text x="78" y="110" text-anchor="middle" class="lb">3cm</text>
+    </svg>
+  </div>
+  <p><span class="vi">a) Hãy xếp 16 miếng gỗ đó để được một hình chữ nhật.</span><span class="en">a) Arrange all 16 pieces to form a rectangle.</span></p>
+  <p><span class="vi">b) Diện tích hình chữ nhật đó là :</span><span class="en">b) The area of that rectangle is:</span> <span class="slot" data-id="p1_b6_c" data-kind="text" data-w="m"></span></p>
+  <div class="dapan-note"><b><span class="vi">Cách xếp đáp án :</span><span class="en">Answer arrangement:</span></b><br><img class="hinh" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAhwAAADcCAAAAAAe4ic9AAA5GElEQVR42u19d3xURff+MzP37qYnNAEFpIggRb5YQF7biwKCqDQRsSKIIB2lWLCgIoKVLiiKCKJYUTqKCIgiUpQmiAjShFBC2u7eOzPn98dukk1DyCYm835+96Ps5u7m5t6ZZ06bc87DCEU9qh+94oczf8OWRb966RxX9ehbeQxnyz3/0Tx0illRlC4SpI9iMlicDp4knxIx0uakGBcZTlxx3wcnbdMd+OCuo+tvw9bG+OAuAMDh9Z3+zdFgRZ++hEcG/eiBKuzCOnpvn8tHa5bnNMChQWDBl3M6bCncEf+9VQtNySPf+nSZUICXAj0/T2HFg0Lhd+PoVAbKq0D2FQVLR7zOABjFqEDWN+OFTM/+tZjMEpmbxp6NdZJTr9I/NdFbL66goWlnxuV5B7TQibXixVvViZUSOBKn3XXGz0+1+XlrI5h2SOfOLYsa5zr1PJ4KjAncW+m1cf7nSQNg+vzBwBOdl5+O9nvhu7rDSFbMd0E2SJ+UFVOioo97vD59ni+NSJA3/pRzln9KeRYc3dooW/792+CIntrDsQp7OEj+0jOPP8VFcQ+b0ME7FopnXTqyEciDDevOjx54R1ow/2iz8peGpQYOz4wehQ8iMR1d+S/jBlThl1bNPxdWLki7sElCMGmTzBbagCtCKpULt6w9Bym65VvsrRUZOEpoiZCbMcgZq7VpK1B5Zpx6JErmFnc2wGwAdvAl5zQP+0bZOtzo/t/ftGxLrQjN4kgQcAbp7PlhTsubSJhmcHjGTn+ztTJeqShsmj9wKZ5DZHZ6BGrFnt29MLWi+e5WtZZ7iZk1ppqfaiY3xQtmOjg0r7XPf7zaxstKTa1YfxbmVmlKvu7oLK9rmzWkpI+3/vPPctp4bEhrwr7HvArRkUZbiv6r3nWqELlD4r2jr1ynbOPGdOSvPasXp+9TSkrFemlI9V6giE2hCEYi/QG74EUmxaLhQx+FaQaH4l8ueWiGa7zcIO6+Xv2biyDwZ+mBg6cUcnOU8Ur53tK4QRaiR8p0WKaDg6SvzbFn6/oBDInQII1EhhYiGpTdf1WnS5hpgsPFkFMvKGm+MWr/sOrO26UHhApgxQgOJXXk0pnWLWo71eXGjekjEy7txsw3OLCxA15L4IA4982rM3kr5xiXUAUbo6Lj8Yc9pq1ArffNabq8Iv0PCI531dwK0tLQOFWMNofL3rtlFamzvo1yBVqj/meTJ9xmXBxJWm8nP1YxYL4Xa4+f0ugu2wIDx8B8akWpc7oaZR9KZ1yJcg6d7RF/l6vynXRpHeoedBSZdUj6ACNdl0w/lHO0ScO9jiLSdBA3kMz7mOd08DAPyLltg9WAU1gsi4i0BqBJE5GG1kTZokVV5flUGrFjj2LlBcIw1S35mnsqDLWMNzjA7Ft/uacWeHBvIzWvrBetbjwXo9LK8YACN6+xZUNkq91gbJwFlQ8DwIIhzyzDxGnOZX6pNvaHntWUaZ4K1DTdp5JpEd0CHoMt/qnnY9nRxzxKRYmF30SfS4yP5xgya9dcM5pyJIeyjl1V7+KLBv3qYvDN7ti6jeuPtQ+Pq1f/pnVO6E+n5b85sWBW85nGeSqu9di81o8w8/fb2N6O0YN0CBgMvXLBQ7GPbo2KD0kCqaA0QFKSlFISVPClQJvDlT8m4H3iiymkeDW9WA9gHLUU3Y8WAAMeLg8LwCHSRET2u5RXSSuqxr4g4wwOZ0stbD5XhVwmj35YGnoORQfQNNczaapieys7RMHpc0KvWTN3BpuDxMzUul22kC/b3tg9btdNS47vufLP16E567rhxB3eadWn/P2O1x5WWOKoywYdfL6DY5rgEHbnP8c3kMJwuUFu5oNTL78pTKcn5p6cB/9+oX4mBzTzf7Ho7QumHWP68JcLU5Z8snhhGv/+88+XLkiDzi85tKRnUG+fug0LZYCCuHoeA4g0fVD+deqBn4lom4hfR4rew61BiZFPckgagab7jPNUXP80PGacuCvI49qCq45LlSUK/sIVYU/l0gD8Z3/5RJe0Sm0JcKDuIZoMNAKADp8AHGiZ2/9E6EpDcPnfRIvYN6HzDk1ibymf1q7rp95Y6mbqn9DJ9btyJ24rGBzK3Xth02PhssoMbNAuVNrpGq9UlPt7HezNViSKDqJFjlpx6Y+q2E9JiS45NBzWO/RVLBrv2HJRTFQ//7x2gP3d8YfjEpz8aoX4wWmea9T2fTvEoOtXhkSLpAwmGLMsBoBZnAGWxZnIKGw/Rllz9w+q5BgWRyLhPIIl9bnpSgXSmvXHk1XdnOcgODlOrHXw5iMjKvnASFm/vR836QF1y0d86z73dOYnU/idw9idm6+rMFXkCUFYQQd0RAATJgDwbMe9h1jok7jgG0/Ik9XBVw5dCDbmPPVED+UxDBvauXlV+ybmp5srz+wXG76QJ66R82bvTXteGgkwZgMZf3fpG/C47T8/0G52Mmq7ip+iGg19UYG80XEr+M+4v322gj50oGHCi6FIh4vfXfLbH4xpPz7oMTO4RAxU8G6stH6+r3IfbdqYavb9qrpfmL/fRur0JHqxsIxu4vP33Nxubc1oztbF/B9njhLM1rdBx7DK3CIhENCC2QUGwRiqrwQADHt1ZvOs2Ie2xvWrARzdVYlU6FQUAyAK9lWY8yrdXcO4OBLjT3mHWcr8PRXPNxvbXpdn5zT7qYT/1aiVTRCXeNp7dbUDRNFCAszPvET967kcQGh5UEFBMFJKKb/y2d/KYNTT1g9XRfPRSz96Me4JC7YGQPbRYxwYZEcV5MWKFz5s97Q2LjNQv7C+/0OO8QaHtrcPtBcl8dwgzwlgs1S/H2jaKDYDLgj7/1ZOJhvbPNlGehgeKE9KcegnJgBokea+Oizr85jnhv79LIDr2sHnugD87jcr7nZEwD1akHTeOBejEqVh4llbyU/V6m1+KYLWh1omj2d5ty1y4hzWxy64uh2Vot+LJ4b1Sx6AZ89HuzYnIJplB1S1Rx66IDxpwcolRdrbQ6xQ8J1Tj+6j0oV7Qyd/1E3e2hCo0ZM3Acf80U3y+yuc99r7cjPTzDotT9+COfWV+RaHNTt50oB8wz85W7GI2wCA/DK6K1TTD+9+nBjG/n5V6w/Z5lMJGvGwATCPb/MFWuQPnxfkOP+DYx0W53D9E7xDyLgdb0XN0fO0o00Pcbj0IaqS1Lmf7QB25Myh67quS65t+aQmahbUDSvpHeAHctQbvAe5JGt6X8s1ibnBpnSYp8vhAv7UC4gpbTGAJIIv+XaotHVkcKWexqVfKr5iffmZMP4gSptW5WtX5Ot2ofNoCM1vgQcMzvqP5i5Fj55X6cuSatRUQq/W15MFnR7Ik3VadLxmSw7tHmuLH4zbuNIBuqXifGn+fpukLngor9zOIzlCW29SkiYiRWrbNiKp6a9TpDXpHURE9Nuu3Nf4RyvhLLIqpf3h0tuauKaZddozaGH3rv8DSRy09rsukwsa/rxRJwYR9G+5Eg2hmICuDmIAu0RaAOoht0n7jzP6z9jQYu2o8xfAuMJYcfS9RuPMD40Sc1uV/4QKmqj8AamsrwkKxjK5ZgxASEjoPPHNyMeGtDXK9xpMy/4inX5D6nPVjS9wIy3GBp6FFgUs68TClzpj4XGu0E95vbbIvTglnv7uvl7GxZGk9cWO4e2l8UqFxPDnancpOMS7KMJrRwwOsk4/X2ekcUXTyv7g/nvHC/OVCg68krimQkGbQ4Q5pVgOGYzNJbfGlLrGGRxs1j1J/TWMPyQfw+8+v8CsYYZ3i7UcsigXuOPnvi1c8yrqP6XZzbXxeypKfPpxmykF59AQZIRXj1SucuyOn8KNExzYvve6a13zewYKDDk5ACXViiiy8SHXHnT4NW2cxUH2dScDHvMLY11n6MGJ7UvMHY9MrSh7yKT/62Jcip0UUzNe8pifxKHs395q1rnkyoQiu7A4/O7l39QwLY9KWRP73zTyfyCJA/vuxWclWHsaiURSWl5nDSzv82oADMRQomHS4hoDEvRY4tPmJ3EQudcdeKwkizgjGCLy8vl/7KkTcc+6s1awxTSmOu3+2EWX+4UqjqsxpgUvYKP63xAcYvaBJ18oyf52ETxUwjh/H88fH35iSQjLeaXyPQOav7CredVm1VhQfmjONGMgToxBhDb0iUu7COEFsmXCBcX1zKeXHKiGqOJzGMDsUhEcpyfGDspnOFFodDVFDv4ImtRWOwR4AyVy6YIO+6Fi2QeJ0oGTnzyYEFP4zVHw5t2zaOrP6JKaSx6o4xtzwcP/vuDgMwf+dCZWitNJ20qvMX7U2K6SW8GhBCNiBA7NCcQIkOy16S/emTG3N56tfWJL36kxPgDgFDdl3HZ+zrJDKDtwnOliGNHfPRfaSce3Fuc0xQYkEnKtVEYsPt2O82XGxugA95RI21tivlMjrhzMGYVtzXN9xcDgFijRqW6lCA571t1nvHle7UAZNOOORJUD8Os2XuiDMwCafEPqDzuL5FKpvD7J4lRmnkukfvHAmtk33zZvjW6VshElQ1glLF8wPs7CEBO+gEqRb8Uz/X5lhZ6bAcQo22Uhkqr7ls8bc0YcGqAwWZFFmFIqByMLkuGfc5yw/Kbf6kW2sJEeB6QjjjJKyuoAzy9MGQMYMWUlt/lte4PSo9RgXLOwDIFQWRzAwLT31oVDLgtuuYg8fmjpxhc0LABKszNIDlL6y+531/QX+U4ZYEkRB2nFASyuNJ4zrfWBiJVZybhgmm1YdsvYMpksEUSpEGf2jXz3xD/kjSx/yQIxCwSGf19SanXylsCa5rosgkNT8o3u41ESZh4kM4er96+LeMuChf3/Lz+BZ/HGN5pGXA5QIiEULSanvfMfY2OQ0l751lXXuOaG15W1/KEegyMnUSuJCdTW6bcvuMfYZAlt7x8auzLa3D1bUmJSwhCKXJuVgOQgfaylWmvs0Go6ev3+R6MN3rNVngEL2zQphoh+CYBDWn0331fT2JYXJN7fP360NLd+VlsH51z6RnHsHBX/GEi+6duOrzjmYoNGxw3X5vK8af37tfHfVaEyCQ5LTE4dCFMHl6SvQ+LXrsFJYmT129crqVgkX3GDg1R6v3evuoHMtUZ7fdWuOTPYU6HZ6+991ikWR6O4waGwbtrlH7tk6tDil8WtJhjsxRJLv1/3KyZPsbhdWQuPYXl5Y6Wy8rztPhJjMJeXtJ/Hh1cVU21qMUsOJT/c/HB5YwdXel6b3KSdwRmECls+bXZ1cXkDeTjeItQHku/vnviwsay92jo9ve4Mk7PSmd1xf59ynJUAOEjYEV2WBHsKXzWGoSqb9IkOu3s1Mph1WPI39j/bs9jqWMIHQrOfZhyEjmBwA13mXf8fY+NH0hr13X2PKHML77U1bmjle86UTenqIoJD6b9u7PNjBODQbPNnbRfBVGxosfzz62Zxc+UG0YmXsLzOGdIRtM2LCA5hTc2wcy0b13VdBUBKaNd1NaBdt/CNeM1H8emxxoKD8R5HBzKDw19STEnr3PAMgpv483vOZfHnXMn1jRyHcJGkYdu2LTRgWZrbts0lcdu2CveiJq7tUdnYQjKXTTrS4HZtrqeixbeT6nxyBoNPsyNPtz8Xc9vKkTh/jW9WYUkY7LgelW4719/uj5qe/uh3n8emdLsO6+azCx4pWDYo663BFQd4Te15oXFgZqOlBoe/oOxhx8ezwlOLtNrbLuZEeHwsK/+XQrnEoaS1sHzlLCqXv67E8WewKKtloaK5lQEAH9C3wFM2gKivbgWA85ML4nhTTublNX41l/DIoRb402S+JodG80coEN5qcluu53GpCVAlh25HO2HNiDURkVK52WezwOGnseghHw4Dh68Obly8+Brwz/6+PgqdvlxwSRTErV/2iuEFEgAquhlPk8/cJsAfxzzgOOZiw6UxuGh3Dg1XPnA4NCfpkSpJ4e1K006npaVkEPlPZVBKesppotOpaadT8tB4kaKFdi2iB/BlaMIdetVqeYIopTkep764h4jWMswnogt4RgHgULQBt/qNbfgqaR48PxpMEKmcY/Xr7w8DQ15wSJqNK6lcBTe7Ya1v5vkArFpbqbtdvycD865eFwt4Yz8NSZAQOKT7qcBHUr3CVqksAsDXMYsyA5S6er9+ED9Smrse159wfXoeHg0OYjg4lNyfFLeBTOX71k5qo/Jfm0wequgyjCM/FQYORy/jWKzjk7I54HQn4KIVX1XFELkxBrh6ZbPYpHJ4Z1UztCEnl+TQUbHfENFK8VC2EJqGidohTaTpISwjP63HnRSQtBOt8hMASnoCXZSxUtmhD62nwofWPMm3GD1zgTs3ODTpDrg6061Y3s3+vDGmEtGrwD5KjF5MRP1gf070KxrsCIkODgASTwUwunGjxu34jEvmQAPaPvg4AgxgBAYr5J84xIAMxBYQN0+dWWessZTOmu96zDtAe4x1VIjwRoXhhacUkz7VbUHtfh5/dpSDcNS58EEt3ftvbxatWGI78hPY2x0DklXesTFUoGgFv7mf9GoAMdL72y4AYCrh2oWJRKQxutktvhAFIAUjI/m8VZKBlkdfr2tsG3En6sl9L5ynzQ1/ad53+X31Cx9/ZS3/uOVKIE5nbZ5J+/1dbwtlo8LHgCO1tAQTdIECNbr/lcTwOIeNKS8zCMd6esa7rSqBA0wl3PjVNubRYs7zyIiHAgFBVp+C2qHaizc9eJux3YBV1FsLOzzpmCs4XHvi9MteOkOmgRV42rNr9gUBsOPVav4QDAJHMT9XCLYlZxAANPzizxrkZBczhy6YkAAAiEJ8qI2QpVtXmhj7BKVOEDd7A8GSdL52cxMl/Pk2hCUtvIO9FGtq+Eta8x5KeNzg0CixPdNrLat4Jsmnd+Pw/QCDOHVe6FQ6uS6RFr9u6y45IxZUDLUVy6nf5GGhMIfSqZdjh843uANjkyrV+hlDhU8TAEf/tZsTHtZ5+i+RpTuLzxNMJcMi7Z9x/ormZO6Gm2vds6NnxTNuhtsDe/Tq9eARX8XYExuCpBrUOPFZv4eJ3bff/bdXW1md8RVgI4/kYADAWdXqj9tZHG96cpdhxzxuu75NcX71ODDEVueVwFChetU8qPQ/ppp3MDYLQnu6rHqomcFKRXpm7X5y1JkNPmticCE4dkyIU0O3v2rZ4yP90bN+j4cQ2VKfwUlB3vB5Qc5/tpt0RqYmVy5Ek8OOqYFnKbcktEp3TfZi38Ml+SNMig7gl7A4hxNw/spQlStmfVGqTYDHivIkraFP4ssrcmigvYT89D3sT0KX4/n2n8IMNQKg/ylZlYnHo1ZVtQwVHBqZLVNHxJKxcoPUqZcxrmB7o2KYXrE9dvUYffR41gnB6229zJF+vuAa1Eurxgg46U5SFiVEu4G8u7L5tvCDXLP/mJ2hxEdbBySZS3gkJp2a1Nrg7C/l+eS3ltcVbDG9/DrlNlz5pLAq1ZhGS+bYbosWrt3otTuYFuh5WRehqdGK9VflMkWLTgAo9SzE7jSWRU/Kp1ElRZpLHqrUlooVXdJUkFrpcOYNAZX1ry7ImihArZyrUBNsRPyS+samFLO/n7todQIzN/zl8udSRlqFZPBMyJfc4YZ7mpxc11UcYMGig2DtAVPZiaYRsiZI58ETk6811tSX9jOYWddgEkDlfXXBncPOPjSd+4vZzXWDr6Hk05wc1EhZE7Z9WKuTY2xolH391Y1NDe6QL8XcYeWHFuoyDI6wHVlki8be1hV9KxtbBSTQ7eTAeHOLmIilTb1gSeNCQ0y1Irx+RJKD1PuHxz0qTTU43IxhJyd1kOYKDs1WrevYuPDix+GlyPGm2KnxTUYYq7GVvfPVOrc55obNQXw4RuvClfrx0pMcZKc9UH2GsfVt2jr6MO6rwU3eUxl17N2EMxTaRCoTI1j2KmndktGXOyIio4dRMCOeZWnRf23VIfWGHQOeNpjKXtkvjGneoySZwCMAh+f4s+1HIUIv1rUBFzZIAoDFiolxB7bSgMVIwiIFgIs8o0h86Y5HXjXYi9XsxMyL5pyR4ZKVIjj2XT7heIF3QFwz0jzXR8RJczov1Q9iDEwTB0C6ij8lJgHyeBW7IEc8gqETAoASNhCMGJNQudqdKzEYo1xElITyT6wCWZ8zYpRbRDqRLioQOS0P7a0mC8sN1MUQ2YsAHInPiy/OdGXu5NGACmj346ngiEX7AAAxT8/ZXW24/GBj30uUUHyTcxUvhmw9pvHwj5u9gftjMmbjgdOfxahA/Zbrm+fRx882KFdqy54Xg6nDtg6pVvj8cQQilhwRUGpUqNLrbW6r/G18SHClfYf1JSCW/SmxwzFJlJmgD0VXUFz/dYEFYqcPVYn9A8DFu4t79C/cD6B8wslUlPf5AKDGX7WhbX+Y4KvgpECBUXxscrmTojynZOXR5YWV4njjzqKLJ0PUjBd+F4XrwajA7Tt2EgHWAx92+6jbLFljjJ7oDNcWc/kvk97OPfKMa6GYIFLMci3NNceZI1jEMpt/fHGhLTGZOj/WKk0ynvfuOsOn66/68tbcZzaVrwkAWxJrAVj+Xw+A5LeewEs2Ve820W9pRkxGaaLIjVISOB5veXSqPypOnLCjtWA6PcYXQBgDD0FGMaWZEku2P/pxd/X+gcR+WtC7f6N5q0VbYP5Rt+uLpQgOz/T7C7PntHXkGs/OXKHHEC1PVvZ61r9ZXIGl6RGerJwZg5TU2AoAUlKpivfub96rfxZbklxzXTiSs9P1wRiIacYV41oL0gw8n6VA7MjIiUn90m/oOWv7+AGp1Pcd+Q+sZWQxSRyFaGGNw3tQmuCY0aMQcGh9oF36pnJ52HB1MKgSfFGcASBpwwWY5ZYiOGy4tgs7yE1qA3hgVs+Z5kuOzztHTONVIq4cWffvev68vOExHv4S9CuZHfJPSjPaQLDJBhGzAUjw/R9dNl6Wwi6+5iBijMCIwCNzo5Rn7e3Nfoo0v60kwOFaKzb3GmVMeIkF/wuiwVJp19VYFV8aeo6f4adzjY+x7zp3mVaRF+sdFc9KtNkk1sfIbHTCQvHJwQfiDeZMCMplu9vp+bI0g2CFiseM/l91uFKZuNmp+Vrfg+X6K2E2Nlw5Lvl5yizNIFhhd8a/mnP9O66RcWnhjm2b+E00mNHYkPbO0bXvZCJi5sFil5/ExZNxy8pbRo6vY/df3ropzBYcWpwagKW1i2Fqix0crph68HGvmdlVyrNhwY2zHbMNDtKZN67pWbM4ggPFTqnheb1/1yfMTMvUbHPrw32iudlKRVsrNj88U5RBMh4p3n+k+qNmVqyT5C/4pnU1mDMBACRbf4d4jorFbCpecJBOewuvXGFmUbX2PP9Zx75+wz0V8DftBUnFMwN5ItyKIhzfe9d0vNHMTq9SvPf0+c8oj9nQkNazsy5vL0qCqSlCvCmsX97+U25k+3Cik9NrLK+nzbZGNe3/uOl8t5joF3kupbDvp/QInGONtFZiMHeNNOi0fe8PXeu5hodGmX3LjvursBJganL5mOarUXS2Wi2mpl/W2szWYJKtWyOe1GYbo1Bq3rZBgwtPjCUpiwgO5Xl7nsj9yyFaL6UAGXwr1Rl8qFNvXTLdzNAzcf6m+iiODA+N8r13JfU5Q4yJWVbRwEEcT2aqXFpGCptJDRJCS8uGhpKWkLowT+XIrfv61TezYaNyHnm/WRdutqdCFnsKixoUToqr0+7poYsCDiLqfCzXZRm3fn4v3eIuW7uUW8tnMU7CWrilsB4+0nri+wd7m9kGxbWWvd5otmt8aLTz/P+2KHxH2c+fmfveOVkNWS07FHXBt92wMLu7lHvguZYcLa5dRxtw3Z8tgStn0YAbUPH6d11J+VkTpPqyWm9SRrZB0XJf43LHTObTCM7AatRLl6owSg1Fa6uKd3VOPxetlFJKESmldPY7pfKyJpDj3gbQE+F8K42AO3oAiWv3NLKBga3huR24DWCnC6LU0BRrm9v6vBuGm9wWPzRjLfBq9lPkA4eU66JgDc6Z+/wNAR03rONPOKXGFuB5p2+25HBpVjRWEf3YEKOoL67dSb55DI22612NWff8jfEpQK+giaEtBaWcEx/1hzQcHG7gNbtf4WQ8Sp+ISrzKFk4ONo7PaXxZo5G7iH6pN9/focGlVxC9cemVDV/KhgtCbB2bzxfjyH0YX4YIaRx6FXdr6acZ7BXdE99TBm3G5YdIUh0+J/g3c1Fq0F8NGx5RpgrmBPtr05WKppOoslkWSsYTkE+J1hRbRWaziBy4BAAQu4I+5hWuBIAB/QAAr2ehA6ErV8eDRDQMa7Il7UTMooBWaQdOUF8sVn79A+4jv1T3sAH5+Fa0/KMRxphJt6IdeT9mkGM4Npz0NvgmFztSLnAE6GNgk6pUMUft/Adtvvp71yUQh6gqYh48vK4G0HbNsTt5y6zLIKh1pnntEX93vbeht9Vda0kRkUOT8UYWC9jD+Ib89CNuV66kX9Epn1oJ0CMYbigVj6QeuO6Io80Gh6I26JgS9hS5wSFp0uXV5/nciiL0Fak/j0UGEf3VMOmwSkjaTZoetcYR0R7cErI9yAIAJZYHMH48APE1rKuzguExDND8k+rNJTQABnDFcT9m5U2VUp7ZEy4bb2aLHI2dn+Hj8wwPf2m2dnn854V2sNDs+IQ9j9wJpHeygzwJWvyacXWGR1D1LW60442pK7XlyBbSjTqGxQs7BYOsHABsjK3x2tdTB6zpoOuteieUCsDwt6sDbEXXr0iHYuoMDAhgTJ7adALGxL+kzUySkWJ64Lkk12xskGQvJ71OhcZGme6059ZH/jj0l0jbnxxaw4nswUrEuLaioX1+aTGucMrizIKW4buyDPX2AzcCX9Eb16sQOE7zFwcmQU+0YpgHHIAFVxPgxc95NucUuu9+qbWZbVCUZ8aEy54yfC8W2vPsl3f1KnwGmLsWS6sBiFpW01r+Xy0AcLg54c7Q7nwe2R+KtWuuiblWmohTQVZaS/d97eTV1Tq8uRVV0g+HOlwkcMXgFQl591S2fdiyp5kJVAT1atXJymy5AdeeNfqip8+0qyVanvQorrA7tl65C4Pq4iSN7Vheas9d279NRMFpFlZWFJ0DXJCa2iJUqIgKE6av3bEc7IWe3yyAAyBTrdrWQIsTyp977dG+tphSydCUYt5x95gWBvd+CiL82MwaK2qeSfx5VgZfz8PGEFro5ol/ugL4bvHp9PJOiGhDFQiO0PuxB9pndSlg+p4uKe+srvb8+fLaJzJvVBbOb9WoOjG0vPDNXOKHibmHxtU2s3+SsjZ81ba/Mhsb0PYDa4fWPHMbaU2MGGlbOoIzAFxd2fqjZv1apPRIrRG7gwtigLASATCeYzyeIeRGuYOpBfOtuM4k1DJ1N8JZX/FaPxnuxUpnYXzXfHGa/HsrROQC2aEpx38bA4A6e6gd4hQ5dC86SZd+AOaE5j73gicV1o7IImiC4ICCAECKCQCKwpPQlPXLwPM/kWY2bBTi9uP9vNLsDB8SgVvQ7+xccfGwFtmpHVjw82RhpY+pie7lyzNw3Kh6cqXPq9aobnZzxwgpNU7dgq2Ghp5d3xiMJddsuUFuRv/4z/LvGhYoOagg7gyV5/f2FxelhismLezUyMyidGXterJGV9OzRqX19ZSHOgXOMgApwwrhGLTrui5xKFcCgHI1wKkGFQ+lhrLWTG/wkZmhUcLRQVhWx/R0c/bHiOhhZ02mnafYgGep17AXprPzkyMbGiYePjTUZoaGRievvquu6Z04HPHkrsFVirUtQI6zEhlrAj21s/o9ZhLKarFkUs+5zPD6NhU1c+HosSUV/I9kYiU79kLNbz1GCg4CH572CkzvxCG+eDDqabLKHjjIe+gOfFjHTCpnrYduHxlvfLcF502MVyUWnI7AIJUV9v3Ys76ZLXyI7X2jSR9huFLRnvuWtb6l5HrNRDC1IvAFM7Vfp+MdhVkXGt77S2P7F9d/GVVyqSgRgKPygMPznGKGLdecZUVkS9KO885fNbSea3rxoz3DHR5VgtScEYwPO7zq+mK/HwEXsCGpZLGxoFvia0rnrv0UCuDEBGkzBIqyJky8vL0swZ4RRQeHlp6olTyLAcN2haUsyur2TRJFsaGp+cZmNrCFmpbosNqYUGU28lkcIev033JvSQtIC6QsSAAQ+pxWhLRXD0ma4qCQ0mjNZSmCg1vuVcU+YE03N6vh8s/RQRRU05mQnnWWUVzAPY+Sy9tF0LhkH13Vu/VDApab/dtkocds5rQ6FN8j8+P7NSdSXEAyTlog/6wJ0pwi5C/zCMdjueSxHE+BeVj/OHPPV91c+QxfqBjxbBS1Mb7mv1w5ubu2iBFALPnxKV8u7T3/tKUJAFcXjPmpZddznzZ2OiElwOg864jOf2PEVl8Rk/3nf7yo4ne4/ruS8e81YMc6mYiTfsubSTF5wiHEMkSM34rIDxaq+2XDm/bv53S89tFGQ5RQYn6zmueAdGKZvcq9k8kL+ZBp63Tv0mJNcO2R4z/tXPjnvs4/Jxf7pO2tnfP+YDV8LVpuSi7SA5DSKjqfB2MzSAaHeRxovmtk88fxcmKfLz/rW/WZPG3quX5l40cPLD/AIpIdPjfBzUhk/kCimwEA0c65tUZh5zknWSHgFlz4UJqUGvETHshJhZCW1tlKk/njRj877/Zi9gYY2VrlvIdrowTz+zou2HdhSEghrxhjxKF5ZPxwQOgavMh0bPoMIUxpfXaPf1uD0qHUkNb0zDiW81Q2hMi+Vx3309tXtmFRxe2A67CcIs1sCVuVjFcjae6Sh6r6LYuU4JpE3ig7U4zryBOceNAI5kX/9UJFo3VkpC/i4S8qODS2FLpPrPDzTSlPly/+qC7P/d5CCcVDyErvndDLowSYVfAciBLhmyg+L1clX2899zQrxvE+t99rygKF3ZqY6ZvR21yOeJKneuPDZgaT3JPn0z8eeSpSvVdkcFh4KMZXiEz2vPjmZb0NDj9Ke8WHN7VwzcWGsr4YXO6hfaUW53DtkZmxhSicU+9ePMvgZaft7UPbLmbmVs+SorfOm6tLjzVBoHNUoBCF3W7PQxeTsZvhmva3PDyaGVw9qz29F7dtxUsPHArL/VEFGxwr1vcaZHCdEIl3k6c2leY+gGa/fX7thNKk1GDwUkHBe4ntHcsNM7iEjERg8oUP2wZrRZ15/enhSVSK4LAwwusv6LyYmtnxYtdgT+VkuxNjlMktGayZx8beWix17REoJju/p0Ru+oCpl45m5noqyu7xbff2MNjVUq8NKd+nJCg1zsXm+CIzugBDf/eUZkurm2voS/bT950+SDKXrIks36MVViYWT+J0UcGhsUJH5Tf0/7gXn1VV5qbtcvHmyX5krlIheawbbmhSTOHbol8lEfkMYmm9uWP4eQZHj6Tz2LszWxnsail7xdLOsx0GAJGbpFZeR/QcZAfL51/PndJ4vMH1hdJaOq7ebQYXwWlrff+4T0LzEoVi5bInJiIwF0inPed7kcjYoSV28Ino7yqajG79sjshmANLmIRi5bJnWMp0BOtuwd5r/2vw0AbEE1sfrGywxSQ9uz5t+2BQ+jP0Y8XISE0uBrdfzYrK1KT51lHxy+PMNfRV1OdftZ5ocBEcWalDar6YbRnsIZHfFCiqWmF2nxk4EQ43QrCYVHFGRJyBQFTY7DtRIw+8GGVunZASSzrz4SQM3m/ztdw0p14oO07zJ/PZHMEEtqJIDjezz4zo8LR8AmOMQQKCScYFg2aMFzZ4KmrimpcfNziJQ2FS+SWttcFxc2vlpoc6ZG0KcXyQFxya7bn4UlkUcCh7z4zqucQGw+mM9FRYSk0/ZmVunpMG7qZtfS8to0B1J+YOjh9mMIEeefosadsmYLAbztZ1Yy/G8eylPTMvaTAdvvb333VuHyKY9ksAgm8pVxlGViso9/cGSB6aQ8ajKdChojc6vtMCWo3/zosFYvsfamHb8M4mh8ihkZif009LB/zXVN/gmEtZotwdSdirDG4s6NDd0V/kzIBLzbArV78vSeMgOoQ9onRCTSMVaSVDF6GwvoRZ4PDTaHTVD7PFoQnX8nR7iAtrMFROX8WAC2vVBhqg1oW1Rf2TWucFh6KO6GcyLUWARnqeChjMx+PSE7g2DAwu9cHOcHAochOB1WnJWZ3iFFHGwYN+UkQ+IjrwF2lJpw6eIMrH1PSBnfAd9cGC0IQ7NAFtZxG9AbzxG0RvIhrEcC8RNcQxygsOqTbE3JRpcF8+SW+jscl8PMrZf1HTw2FUWZLeygUOTb5W5z+BRVk0KSRp1ctNgOtmafr4qpR9I8G6Er1RFRe+7OQGh1TvwLuCZJ/41a4bJH06UjV2ITmSJjb59BdgNfloB9qQK6keT84LDqVT4i+S2lyZ7KpVqPytVCajuwEmhotul5qFg0M7x9rhfuITswgAlVwRgwqX1wc+pC6oF4crgYcHocYVwEO5yHiI/CJmIxHdfkMOLReaa3+wSeVa4VlCflqHbuQoqod84JBqNGaQ0TK5M0abrBUlfYxBuVqqunRTODj8NB1tMjPiszsYK6qPBvtJ3mo3CdzF0GwOjeLAGyfpRbTLBQ6HhkL0W7x4cmxM40WnSBMpOsCaZ033StxwULq0Hp11geBw6AvUSZXmCg5FW3DjaYPBLfU7iPktF4Whol+xPRscin5KxGcyLeH6QHAJaH2gdv2D5KMVSPK/ZVfxk5/uFTcRuSdq3aTdXE1q02ITZ9x86wAd2Np+ezCORvbvSyAVfdHXadJx5c9CASi4bI9Y8piLVsQyc0Oj6uebrlqYYHBoVLBh8cvq5SnxqhgeGf2hzbU/dRJxmcM8dsjx/WDv8AsCUdRqwQavxWK8kusk9Zgb4One7ErFEFPTlKN/nQ6k+u7VnTKuCv4N6ZzcLbSfHZo+PcZ/Ye0cFvJ8AXtlDd4wu5bBeyrC7na0T5Q0NzSqM7qljLvGyc0nDjsnWs7d21LiUz78bF783XMXh85Fs9Oag+nbLsJyZyoBnJBqgx/5bf/eUOF4KGrl8QCweBQNjZEAwFSV4RPntm7g2fd2TNK+pX0aO1ZOwD13hF7RkuVtGzvm5kBIOXnv6B4Gt8cntnF+7U55ZkCLiWFBMK2tefMAcNwDCu68S6rAFQD4oisilQHQEACiuF/miZAGFZO200OteUT0+JobGvee1nlLtXuTvZv+FArMjgIAjx2fZ93ddaJ/nLlbEsraO7x6d6M7GfOhGFglzwww9A5bxcInhz057Ikm0E3H66xg+teuchz+XCc6jsE5sW1H792VW3IEE3eY6/qz/oRikx/99W0gegL8gQ0barm24x5WDMhw+8zOyW0mGRid8uYt5q47omP9saSu0UkcU/eOG5K/G8XhMMnh+RkNAAypVX9ZBWIAGCrQ+0ObAi8/g7QW83MBy5H5d2Uh0KX2ZVlXFGj1y7TM6IwW16D+ON4cNuqMq6xtwmPHq4fLK/vnVy69xTG5MHbGqm4Xm6xUrJNDLx2RrwhL8yfDDdQGcAFU8jStEPACgKV6HBt5+31u6lTcjBpRNsuWEGA5OT1ncPDUGZiaQq6slnsbNT1ucGhRqeWJF5PBeyraOdoeK5TMH7q5OcyVJaWIHOoPBHK+MA4A0FlRG8QocqgvviI/rQfmFsjUpHRYC8AgtyQXIAmLASSZBUASz0Gk452wbWmFEmyFWeKGvjUi4ymQwUrFXrSoQ/OCHiAQvivLAQh9p1POylKglh5RP4MhcBenF+6OYQBioy0AVnST/2QlLhR5D3Ak5pOP5tpX+gyOLDr0KEZQwOTQ6IbyHakAmjqX/pt74y2LmylsVzY3YxP5U10iUqky61Rkuta74r64F6K0wctuzKuX9Ta5FAF7bkx9lgosfszvPzLFwwOZQgIgi0FpZgHwegGAx2eni0UEDnLeUk+2MVepaDo4G1MvMplzWMxKfbfhWRfGFsw4nd2ul0L1LhyRgoOYywZ9fO09JjcrsBfsHtrQ4B5EJDLGV+tRbNWnLI/EKfrA2OQ5sqjFwgRtbviLLxhU/jWDg18kU26t+o1bYgHIopvp/nIt5h7qn2Auu6ISf3ax35PKYHDYd63vehErsRkouuQ4LsZPfOJug5UKc8aohW0N5lxRetmPXV8pwUa9RW812Tp1YtVeUoUWnpKmDa3Lp797xU0mN7YT/o6Z/Uqy3UVRJYfA3SNiPq/leqFCP5eUeGagUMVEsQ4DsbTJNZe5/Nz9cMYAHewLzoGw5tT6301pocynnQ/+W7inwksNHK494tiARvB81LgBAOCXPzqbtvLm7H61fNGenZEdhKpWgJ3disKGW/J3bSsNABZz+ZI3Lm3nFwKkhVsAuU1qxKup6KwJfWagmof+RE1i4HwP6hQoO7xMJCRXzsyorKz01Eo8Peoc71iou/9v+OxpP3Fl4/W4s/0lUpzyPhoDAzQHgQHENV197YT0c9fXTF8E4O+MOnsJdBGAP2tlfXQ0IfpfVCrgdcstLceCz5M/B0vzX5pub1A6rAmar1rjOUlUwZfJCIzHeU4UWKar7W2LRo67oulbQL32r1U9f2PZkRyiiIrw+iug3vS3XgGga3UtXm3diIJPOvHCW4OjKbSICcKOuGMxBg6fXSwqh9Goleu8kPLRGHzSdWsjLD12H05vbzHm8fy20wc9frmk1Cg1zvbYV/NwZbEPVDXqz3Ixh8/xDxIDMWKaA+ysaa4I1o+n8tiaTPPPV72+/RUa0fCpYz2nRmV2aNfHQ+ducRDLzGSqon06ltkyI1Py83zpwRvj5VhKkMXB4vq3rO9HB5uAx2QW02gmngYARMV4j8ATZZ9AOUqXCalRsXl0GvHT2NKktMChznJgbbh2sGOQa3B70nM9Nv0iNADLbbc6wyYRaPNjarGIDvJFM6YsynBFrPRz8loZxC2KTsvXOoNi9R1JkfkyJS85iLhmTAOMaXamTkQ8u3+EJJtKYBedwLL+p5J+dPG/gHBWZro0ab8/JgoAdLDpiMmMwCoL56SFYowxOkfqx7OdMTqjix8px32ZAUfAO2XItAeDmmeOu9bbu6m5Wihb04felFSgKnRdKoNc9sW71rw73pAKgGZrH/8ewJw7Zxia9KuV/dzv72sOEP/jkTT52A0lxCiuuTzASVVKKDF0lJWUph1VgankkKJGqD3mxcdYuc051bfacRxHEZErSTrBJhRuGe0G4hC9hhYkiSSNAgC0OFkipaKanDYA0PCvkqoAR9nIdVvRoBJa2hPI0epIvdq/E9EI9A642SlvOanOKizDrWzmNW+5BPwakuTQHNQZuHtPD7QNg7nruq6riFxXUfCdDL6cMzbk8ba4rMXVcbg8mNYnXdfVRKRc0q4rQ2eMB4dLHwHPU5Xx5Dg0Fm9Rht/ZXgv7s5HgHzx02MDVFKDn3qf5gwbNJCJ6bsA7ZbGwP/DoBSiHG0hqdewqvElEf+P/tKLc+Zo6G9uhj3QRJNTb8OwlWhZVlSirTU+wYiD4NthsIZIFVCZsDob6t14z4vVjFcEIXpapbVs1qLw/O4ttxSvLAby94mp8semPZwGMf23Mr+lAyuCyZpa49oC3MK1VXQkQT/mxQlWprP0NdswMWdpKpK/xkMj4T3n/N9TsvGWWv059tv4Ud2ude6CbwULvCzJEG2IASIjtB7l7MzRP3tgWy2DdCPF9umZt/xdsDlLj8CY5Dr2KSeSQVE1xkBQRSZoC3PnVwteQtJbaMgz86uOKAOvxZUeeUOb0iqKfK75Iv+O/JBXt461IkkMzMC24mDX5rwYANEw+AVzSHEDFnQsBoNwWda5SUNOBT3YR0cnYJCKXZtzOAbT5QqY0QvcbALx06kMAGBuBaVZGvBVSMorBDnPfuZVtk68TXT5gaPb2jt1XuxgxDgjce/mHddCuXHSZ82c4Lj/oVQjuQZL2aQCUCgsMAOnj3b/vWIW7X27v8+m0QTtv7MMW/3VFRpdK1g8bk7k8Z8lRrRqwccsnGXcqsOPTNre6mL5f/t0JvT1mHgbuWv7Yc5neBw4ufrx5yyJHjMoIOJhFCGuwmyvCwaqpwcxPlbr+0AHAYPJ5Yql9nYDQipfB1GDtlRYL5lIQFFcA41DBZo5i67dJTzcFth09DtvtPQPY+h+n/2Sg+ya7CPvr5PL9rVJwzTy49urN1yzjSK7rJys+s+L8lvKuBc6AB5vgtkWs6P3xy9DSk8GnsAAccLl2gz9q8dc3OAormp5aVg6CkpmwXGQQsygq4xuUuZoZDo6Q5GDZcjBremL4DU0yHffTJ3qC4SKd4dbLOG8y+dxbiBdhCpmwTqVwrO31jcBjdj/uD1TqEWAMsm/LDGuuU3VSk0xU1hE9S9mJ5GeF/biOF8RjgrfGdGI1eAAwAYa/ezRyBQAe7CdRthPfQwIEhGyVoa/gHo9ddcz94PBx2/YRNKLtu63tRXgWRbrxjm1bmr7zKScl7iSvR7/xS7TOqDFIRVMmoJVNAfxvgCN0ZBLj8UQ//q6Dy48S67JERUp/Mngzon85IbLWAtmpX6Is544zYWkAiGaxoamXuDAnmsmD/3OmMJM9VYStOmFx7yWXNHmGVwBcJ4WBcVwKpTyVOGMc4AKRJS6WKXAogFG9uGfWWFxMT24QijrTEfwobMa/n7hLx2xO5lnyl+vKz5Zppj6tFJdaBbbSyZDSiOKfMBc6demGcC2isdKdee4wl6uW/kZK+9q1fXUns7hNIO0u5pwVG+VNWVIrvDxgUeeGybd8nTliFoZUlgyAYAM8w6elp//6bZyXW8LOUUDaSiqbikWDAUxW7rh1sZdHHXjzvFtCZeupessfUZl8U7tRCJlUwX+9SDpnaxRpLdu9xwJu9B/btUQ6k0y6vEf70fFBbBRHrVkZAkdAL8zkxOTcWqmty7+MPvcHC5y5bt4K/SrUavZLk9t2HlEuGITtAYMWmWtRJou4kyAAhuh+9u2T//74PnZvPeIAmK5W+88pm2J29GQK0bABMNsKWifnzrmlo1t5ftMx3o0T9/dqhDZuxxTbs3ORx9bCYgDiLQpDquFBMJcmVx/mk0SKDv1fzVq1emd3VNHSv7BeJVQdtYVmgf+uA/Q++pOffBzDy2JjWUm38+uCG2/VgLoAPxLaGXPoSaB86yoot8Z9jo+hAKVG1SXt0AP85nMOoDu0BGh+Y9vKuHiP0juBS1u1qYlylBJT97R2abSoQ+RQT76Jiry/grI3uAWOUsrIE0SKJnxBUtG2EYtIkvvks2W0ZcYTuIIkkVbjRyQB3Za4Mnt3+enBAKpsoLSb8SQF6DQqEzl0J8oVIRrrvnktAFy8l5R0P7oVACpsksk2RlA63YTziRy6AwOLvr3CyhJfXyjgqRnLXSEUpLTTMCa/Y1tM7ZBX8rujG+fOxtnBVdIF0pK/Va5ETO+06oHY4ZOei4sg9Jlvr838VSopAWLYbpFMrK7YpHlfViL+x+3PdNTge7sM7FnkODIzhMyRpMUASCYAaMUFABdlNFcsezYk2VnQDh0us8K/EGHY0AqBBNlZlcW6ocDMZfosy05stpDT+ZqC66AbQMRY9jeJiiYViZB9/aCTwgFNnAGaGAdAOoIi/P8Pjv9/FHr8P28bw/TpTHe5AAAAAElFTkSuQmCC" alt="Hình xếp 16 miếng gỗ bài 6" style="max-width:520px"><span class="vi">Hình chữ nhật dài 23cm, rộng 16cm ⇒ diện tích = 23 × 16 = 368 cm² (sách in nhầm đơn vị là m²).</span><span class="en">Rectangle 23 cm × 16 cm ⇒ area = 368 cm².</span></div>
+</section>
+
+<section class="bai" data-bai="p1_b7" data-ten-vi="Phần I - Bài 7" data-ten-en="Part I - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Một cánh đồng lúa có chiều dài 2km và gấp 8 lần chiều rộng. Biết rằng trung bình 1000m² thu hoạch được 6 tạ thóc. Vậy số thóc thu hoạch được trên cánh đồng đó là</span><span class="en">A rice field is 2 km long, which is 8 times its width. On average, 1000 m² yields 6 quintals of paddy. The total harvest from the field is</span> <span class="slot" data-id="p1_b7_c" data-kind="text" data-w="s" data-num="1"></span> <span class="vi">tấn.</span><span class="en">tonnes.</span></p>
+</section>
+
+<section class="bai" data-bai="p1_b8" data-ten-vi="Phần I - Bài 8" data-ten-en="Part I - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Số các số có 2 chữ số khi chia cho 5 dư 3 và nhỏ hơn 90 là</span><span class="en">The number of two-digit numbers less than 90 that leave remainder 3 when divided by 5 is</span> <span class="slot" data-id="p1_b8_c" data-kind="text" data-w="xs" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b9" data-ten-vi="Phần I - Bài 9" data-ten-en="Part I - Exercise 9">
+  <p><b><span class="vi">Bài 9.</span><span class="en">Exercise 9.</span></b> <span class="vi">Hiệu giữa số lớn nhất có ba chữ số khác nhau chia hết cho 9 và số nhỏ nhất có ba chữ số khác nhau chia hết cho 9 là</span><span class="en">The difference between the largest and smallest three-digit numbers with different digits divisible by 9 is</span> <span class="slot" data-id="p1_b9_c" data-kind="text" data-w="s" data-num="1"></span></p>
+</section>
+
+<section class="bai" data-bai="p1_b10" data-ten-vi="Phần I - Bài 10" data-ten-en="Part I - Exercise 10">
+  <p><b><span class="vi">Bài 10.</span><span class="en">Exercise 10.</span></b> <span class="vi">Trong các nhóm hình sau đây, nhóm không cùng quy luật với các nhóm còn lại là :</span><span class="en">Among the groups of shapes below, which group does NOT follow the same rule as the others?</span></p>
+  <img class="hinh" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAkQAAAEhCAAAAAC7WuDyAABOCUlEQVR42u1dd3xUxRb+ZubeTQIhofciTaQqgvIEpElvonQBqSqiKCIqRUEQUBQUFQWxgQWVXqQXwYJIE2kKKiDSayB1752Z8/7Y9Owmm+wmBrLn93vPze7l3rkz35w+5zBCgALkG/HAFAQoAKIABUAUoBufjMAU+IeI4Fa9ZCAwAK7/EEu4nOXYTlf+flUGguudmOstGKWeisSPSPmexBJ+5ET/FVx1dmFA8wBPzjqqAtaZX/iQvta/eieVBohKfLXzjTNvGcTksHNLg+M6/HKJMd346qFO2y+nXoeo/FqbTEVxzfM7Jen4PSzM6gt11hFO7OdYMzOLrJhBzNNmpeX3858Xosc9e+YSD6r5bjhjqUFE7PwlB2cAcc2On26cbOyaf19l429MgzGauOgA98gSmDa1SVJQbJAhWRwLgrbApIN9XCxTLNw9/RtjujgkccUzvJ9WppcTbY8d3syHlYJmBxvE+vhulY4BAMpzIf8JLkkJUijo7xqHfBiaEi03Z8e2KRJqn8HGlkqkFjKEy80vZvzvV3j1FNNO+BQitRmHaN9BpESPHdnFS9o084knU6FKNdtY3C1CXcqSS5OgeLaTSgIw0wruP79EgYOo2BrAorsrJP1W2UdhMfbXN51eCyblmG88ZIl0BRSBcd0rDEPmBbvRVLiuUc56XDMwCBVkJec2ZMLFYLkgxTyrJlw3O3zeoaDLDdr0U76Y7vZyVvApbptj3w7yi9gIe8o2tGLQfFflooks3wN/ifp4JJPe8BHHlp2d4AvESZw5NHyQj+/WH2gEEIDuSUo6MenjzL0g+mfm8g+aDvbqOsvR5GPmVt3V10q+6utCt47/b4cOAHA3AJhoOMs/RkLQKwmf7IxF1aWPhlT07rZWkculfBuYyaOlbfpyB0MyEJgAIJOp+Yz5OHNjhkqvr1Xiz50tvHoPwRGVYDamAhFn0baPUifedmNCa0BAgQloXlH4RYOXdqKQNJXOyOC67pwy25sJkcaHzmCfVWttkG8WqOHektU+zlyxTAxLoGBJy5v3sBWBJRjLaS83/aD/ugYkEn0cnJXUfuFEBDNJgoiMQCRQ0ESGINJkmH/azOeR+Wna3HmgfCLLe0YEJoveGe3NmEzY/vFjkZRevp/EhFiH311e/vEraS4Iwbh5iSWfKaU8raVSSpNG5GlTK5X+yhKxl+cIuGec3m8NIjAyDEAyAk81UHcUnB07lPlh80tj96U2yCveMhJQws1W08IFBMYL14vhwQAgGfPAYoj4gPk1hvoAItLajF+7y7vRoGD8tzbnzEeW4NMOyzqG9rWK2F1P5Y7RZD9X+kE0TIUiIhLgWO+Q4rNtXLErdPEJzmUbA4AUbhg+aT5gftGPk90mkyDS2hACh8x1yw3LPHYMlcoTK/yKKaubgGLpyEbb3yoDsev/1oSv+ps0fmsZUdUfQ7Mo94chlfixCRb0Tm5rkDIYDotpB3cBQCXDsBF0uC2A/4X3rlesBNIyLtJiwPzCa+s7swYi0oJz+c3WU+uAYMVDUJpf+JcRWwp0LNG2RWFACuaLBpOpCTHmPT3kQ82Zj3yow+VeXxCEj6Ph6rbaEbkeRELfM+2F/kVbJaJIcWZcPzX1SyC04ugg4egBYBD7eO15MfFg1HqUe3xIMaFJpAJB3y+LbaojeZbEmeYCh1d+9jswqEzj+zQnKMYZNN/00/Ev8LEY/kQlIx3W4Ge1g1OjQh/Z88gXXiSNg13O9PyKLD8wEdu6ASK4XD9vPDsp5v549qIE4uZOvog2d1V8WAUBIE3XdjXV7YAe4usDc/8dO7HVsHYpRIwm8dBXxdbVkYadUiQmkaIqZUmTO9IW2R9VM1B/4IkzaX8999eAexBUY54my90/t2gYzpMiH0nSnQWTjXV7YfS34rSnqxWdwDNkeb6dTb+VRF9S2qLR+Mun4Un6GTPTe1aWSVPZKr4MTdLmQilW4nXgK7JcK7quTXGU7rNaExHZtm2ToiMYS7G2TUR0+tSLJYAOaynp+VpSPxTfTTaRRe/jR5JERN6CyCZaWh14dJ9NRMqSOhlJSxNR9K8PAw8Rue6bGkQDcMTPICJJxzviZc8rlxGILNpbBA8pqcmip/CnjyDaw6bfCCAim6bB2EVOsonmAMUnniAiy9Y6fs6OidFkEWmybSI6ubMO0PoU2ToBQ31QaA/ZlBUQSbo2KBj1FxORpd1coLVFpJaNRv3BTjcoUvRT0G/+BhFZtKd0iWdJ6SyByKY9xdFYS02k9N7gP3wE0W7cGCAim15H51Nk0ZmuQMNTRFayCVR0FGMT3kNrm+jstAqost/FGrSkh1B6L9mUBRApmz69C+YkIi09Sg8tieizymj8FdkqzUzE5PvH7yAim/aE4mFPKEofRDb9VgYP/qAkEWmignvzCojIoqnAcppTFfcuIkq5oFpG3fNYsvfQkujyawz9TpBFWlFvlNznwlBmQaSI3gGe+IuUnf6AbUlqNvAxpb6Hpkv5/vY/iMimX4qiH7lHdrogsml/afSNH6i+HBnckew8AiKyaW6NenOKYY1Os/+0jKj7ZIr30JJoTQf030+Wot4otTthnjIHIkn/3o07PiFvXsXWNLcm7j2bSqRpuhx6NhtARBb9XBgPu0dReiCyaW8x9CHpmhAdo/N/f9Nyoi2F0759XBhqXXajvir9T4miZ7RKZVJRH4T9SnZfFNmb+JLJQMS98FD922TnfdsH2l5cC4PJR3Y0/aHpBZHKByzYkeyILZj2/9YV/OxhkclItzT2trrY+zPFXba9Cplr3cQnFkRaZ8uU6yXUdTcREC7L972kUnpNmCnVvMFWw58Gf1FkQ113WRE8YwydaHi848oQaXrnkDFk6Mq2R5ueSYUiEfVxtgSoTPuuTVU+H5g5FGnj13aX+yxIDFUQ/rQn+xyZybV+otQxHTImvNLjp6jKC4Tlxp0XnTaAY3D+0Q8FGy98/oc7pZmFN9fieJtr61eFeO/UN3TY2lV/3Hc2JYpkyMvZM8umrne0zryHRSYSJiT93uZC3y90sgGFwtfES8ZkLsWQTJXrqmjcpIKfVB6p+yx1pEUR4+Qu3mDVn4DwR6pLIwvbR+sT7Y5Oai0zE7bgpDqu+rPNGZEivZY7smmOuMTsop/3517zIm2Ity72/TyZH9bAcIdvafbCrt1hUrSZK5MB4q5+nDz5xxZrpoZ+GuIcMQNTNzq8Q76G2WvkLayJh8NBPINsC6PLkff62yJTsQUmZMfWB9qcpmQo4jFvZ9ehMUM3XJ0Jvcjme+p/2OdzlSzqprHL9nX9zZAonTs5UVl9Kfnrm18+FvxlFwTJkdP2tJ6fInrhOWLFHvpGrFt6toHtVifJAETizd/aP1zIyGx8ittftT74enJWxPWx7FMc5d0/P/t5f+9QZJt72+zplwJD4Gguivk6Cp1bc0GiC7RL0q21eWbq5a872xyGfH46Bn5pZsyLSLOHvi79Y7Xb++2c6F5op2fiS/kWWkVnxcDUFNncnGPJpD+N3r5bwGlN/CRP1hj0S+X1cGvi2/RrCfRPdaUmCt3jmwfCoq64Tjo3mvi7MC1xFrS8Ug1PUFz8mKfD+DrlDFk0DKdSPk8r6olS+8mimFC8nOgW8NJPJPUuFLnqLhbmzdjPBeOYVAkzcbXw6ezwEyX+YtHo1P4idyCyaV8p9E3tY5O0yXzAJ2djbgbR9pCfE28g6V00uxgfCSOL3gBfkGKK0oJIKerpinVItS6k1KmENfXWT8SmYUgBO0u5NsIqOgh7kwm0yJ+yMwdVCDWsyGf9MrLRpLH7vrM1P1eprFjCMTu32lZ+sM5CyyHRlxHxZv61RRNUXNMe9YZ+6DPTTlcfwkPfFFtbVxoQrE2zs3PdHNvh6bkXdq+5eyTPohfOEGNq9VlmqMSsrZ+zNZGZo9y6u77ol/75GmnsaXm59utpUuQEHuGxNy2IQi7Og0zQcfscHxksWZJ/ZNTuu/p/kY5epAn9viq2sY5tAIC9uOKk1UJmAkRMTIuZWlxlUV/ksuwU58iYhPsTK49s1TwF1d857otH0tOupbG7/bWH97entLzVCXbTgohQINHPgj/qPZ78YD+X9Tbc3e8bjzYagfdeUHLb7S4fI+P5JuR/JTaNJ8kziBTfs6Rxc5nlcIAhO44/NY/iYSvU5mw+UsG0nDz6k3S8jtL4tcuFPvO1u21xc9eV0Qk2lNX72PRSKVQYQxZce1evbzxINE28+8KSGxJ9jMLu3+iXtCmc6c3eazTZlxRmxtvL6RQvQgn5snuquLBfHfv5QE9eR2XsbXt64BeKCeRV4npJ8dKp9pChCm+o3+tL03ILPtZ7cel1tZM4Cdft8BZJb0Gkxc7FLRpIH2ZcqOpDT55I9HFqf3CidIfDTDll7DwPcTTJdre6MOATxVmexZDEXAy9NbUtJXTBrQ36fuqw3Xh/0OvrYmtvTyaNhB4xZOYlQ3sJIomvMSHYpxlnYePVpDidpOb7Q3/OwO04Zdy8Ae4kmm1caXWl/6d5GUNgsXvtIWntca7zb2w66DPTojQ+xl4Ly22pk0Kj0brAtePMy1UhI2ZTp4bKJ12BSUeDz2IMf0YDLmfwRCEnj5k/IK1Ek+beRyL6zcvTGNJG7Gf35HfjWOeywIwC/ec7UvMh0XNR6XW1UmrFgj+IcbaXnEjz+QdqGco3TsSKvMhXkT/16Ywq7TBhTx03v5/QOpVOvbf98v6f6RsTQ36aQKIV9GJhd2aooWsfrTdgzFWpUurUi8uuqZHKshK6cffvthvKO06E5cYd5KMOytFBf+3XqpClMwSuKSeP+6K/IJVClu1sdX7wPMVuSAz5K/+B2CLezr13mZsltzR67RsjyZFIoF6LS6bQh+L3I7VT+VOD0NMDIyJlR+ar5UsxFVVUCPlv7byowCXkZJoqPkm2f6X5S+vrAz66UWWZzfyEoeuxOjLM/ZZmKmxt+2HUo6iGAAOIqOeSEhtqpc1jFKxo8MH6XokzLfb9PDza1zIHTOYfvfGw8KNSFO7FQ4WcMvbTpqsSeZE0dra5fgPr1EX9E5HR4sDWoSGeFBShCqxs8ETrUxwaBE2s95LaW2u7yWMU1Kn8hFSKlWcTH3cU80N2w0X/ZhEVgXcoGvf9Y9xMwNDu+68NvGF1aoUJcf6aPFbX1J4dMoXW3fvrRFMbjBHnPRfV3X+bdiun6FIo94oTMYwLq0o+u+U47sk/xp8RhQZeMUBhT37pbD9bEwBl7O5wrvIn+sa1y3xWKhIk+zqKSk8N0AW/vfujj7hFmqH7ojIfa8ndi8WOl46kLP3qcYBnSt3rezBAoEWh89qPmvVS76bdkJNGf3HblfzgCNrR8sIjm29c215gsh+WAQDwXuGB6RXw4Cps812PrC5Q0ojpubj4uroertV4/MKPKUHk8aZB0i+pejqmJPdjc4n88BZFrzomTZiEGDrb/tqguTd0JbQzBXxfBQkoXSCmUPrJsDJ4XduORYaW7Le4+IZasab7dZN0kTlsSTYSu5l4AlG0jOb+mHle8u+dd/kpc5R4HLjmUGS4tGbmuaA2OSfGvb6bl2WTrg780JmBRCCWm7OJfK9UKHkIYIIhwyqohXd+8szmO7dMeywcIR4uMVGMwk0TJsLBPICICIA0vj0xCtr3UKU0Xut87G7ln5gnU0FTe3ANAZ2Q5ZQeOKZVetW467kv3xjlxXEgIxfzqsgivt4h/MjCIEn8jPNVhQRHUXyVfxAj4okV/gUrWPPnriXNj5zEue1hK59kiw4orsX+hBNtqUHETEaAobuUau+neWV+PCvEQuP+roxt//a9soYRozKFDhrKfYMoKlYi6rG2t3S7fveow7+mZViMEThxBa45iDFFZi6FELEmv/noZ8K4yy5Oa4717l+cG5n+7+YXifqRWxA5ok+WIwYEhYz52S/8g/k17GHE3FFe/4FXL7pakBjpiCGhyoSb13H4ln+8urMjl4JI8yGP+Thn6N/jzQvoWmJg2JqNfw4ZTQAYJn/592tTrwBMjSj/TJPzZ14hBkCHbn689qDRA5+NMDw1oNJi+2PT2iuhxLLxhnsQhfyxZYA0AAg/HfGx/JrwpUSZa6jBIkJqSUZMQHvKHnLYcmrESOpx4vi0kP3fUOqIoR55aMOdfSImNez2aquoA8NJd82lh8YAXPdRo2SoUO9LAHjtTK1awIb4r+8GFsR/3Jh08fYRstGT62c17ZbODS9TpVoA8EuC2ZcaRFHlB7hOTOvy/pmCcL/a1s5Cf3h/8SeFrt819o6fZ3Z+0dMVvYC2SfZLrjXyfd7I6mwpIm5BprcYTAPdVjx9ZNYLn7Xv/mEv08OJVSWiEa2kIQ2VIM5SswmWoE1Z9fzha+bYQP5MgTe410dlMGxwBfNMzXFvd5PKTe02TVoq0pKUJlvGaRs3LwlRRhhCkDREOgTOe6woM7UuWKH1DR8ZHOThYi4KMFMIwZOitTyNCE6Qa8uI+wNEnxQt78cA7BibeUVQxlOzH99YM86YPGHJw9xA6gsEZ9wQjBtMcGYYgnJvlrXvflIJGyA4Y/5OhzFo6K7LSq3JdxmgsI0NFzY5Y2v30nEXOZOr1e5s5PifVCG/LL0OvrWx9l9Wc3/vormkjKffve/9s/tCEPfyhK/qLcq43VNuNfEZuM9pfczl0JlwfaHnrsIauvvyW7bUIRNgMt/6Rj/cb3o4eP9aufYplzQ1iEjwBLkW7ZdtpM76U2Wt6ZWaTtp46p2wcaQZgcuXJ/z6LPiNejiR0u9UkKnJ457TsTRj3ZaX33BbLHMZHqHrmuweIN22htKhoSVSxkNTjy80It6rUvj4l777cRV+iBjiT0GhY7Zn3KJbafH0uwVWNmeCOJiwX57yb29mqBsTRAyhl/Yyv2zEK3plnIe2cxr0wIpb1laVRnxvMR268p75nwt3jJ+nae6ZeoWNq5sgAcJ4f7jfFH6J7e7PKQ2J+TZDECkhRr4TvqKp5erqxkx77ISvu20V8gblRLCu+0PYMl2m4tJY7gFDqtuKMmtrJD8bFL6x0ZBJp9MEPjUOXUmdl5H6pjKoDgTAVYt7X3b63C2R26dxzp9Tqsy6GQk0JX6o8VajFc1tI0G9M+2XX17SYplxgxpg10o0Iz9olVxXqcHdJzZqqJ7Lymy4TRpILM7Hdf6NTSa0vpi6+KZiP19+MRWoU69IXIU2JABGwQVOBvncjdBwzvxfLeVHeRYZ3j2DdiSabe3w+yM/Nk3ezdyUEyZSr2XmjcmLuPSPVslouP7UnYWhme62rOy2VDn5XIesbnm41fmUKCJDv39np1RLmnqBg05vdT2H8okVPnuKKJbdVsiPFj6EisngicSfiiz6gU4Z8xVy/ESrx6oblBf5SbFm7K780y6mzc0gRg+uLLelcuqcfK5DFzX9rfHplChi136tEUrpp8ea0fuhAXA2Sf2gfQSRZDPZBL96YEIj5iDdQihaPH6wwKJU7ZXAhD1+gnxwmXkzuxQz1i3Chvx1PQ2INKmuq27ZWFUZaS3rgitfONEuRSFgqd/CWMogPdaOT19hunC5j6/6lmNP7Po+Lfwa9iCS6dv24sk5+VY1S3Penpn2yxNktyU3IorCzi71j4PCMMYZU1JLFw314PIya6u5OzAvqMBrUw60T1YIWBtXZ91amDJQrBPaVDNV4rmId7hvIDJi13QvLv3rC04Pk1qJYe/l/7ap7eaRpnz5Ff3QjYgirq7761bh8neZMqtCQ3ZdVWnLbe6rvzCyBrf8rVmSdk3sz6stS8gMQJSIR4MeLTPnrE8OCnK+jvFBOZfcTNwYPjv/6ma2W+eEkC9OtLotuRG1az9V+2eKjd7xaIoDH5qh66oKG271VEGIG0UWv3e08ZkE/4h2voSH0ownNYgiEp8ozTEX5vhi5Cu+7c0etVSOVXJRel+3WeHrmkr3Di4m1PjP6/W6ES19f4VkhPnq7Qt/T8YYNNP3f1tpXWXPVag4hQ9bc/S+My5frTL3b+rQKI25nfrvLonywuSDS80+6oOBxtgrjtE5F5IiEq8vuX9lY48TwoTd90v54OI8rF1LPS767STVWjP7wW/Lrb0tvUpmjKx2q/9ofVooQLPTjxZ4MaOajYS7E6J1AAXXvXhIZDlaIGnD9i51KacYEWlj2Ffh7zax05kQ01lpInouMWVeBRFjlfJ/fiJB09XM6rGy3MZb06+Gxxy6/SOHmp8TCpp/sG/6/9y0lUmltT6fjPWobyq/GZNVgUZMTDDHqJziRKTEE7PzrSxrpxusCRLjJ+neC428iiJB9ZYZzZVLt9ZMdl1Rflu1DCsqcnvut6ebnhXSiHqncg83ZlxqTjQ86RuG0FE/tsnqqTElvtnR/o6cYkSkjKfeD13fRGUQ8OPypSn28CuGzqMo4larwSdmCQlAM+qyusKWiipjtd2M69D/aLNThux47bmCbkqrpNaJmiYri8dUj7o/Lc7atrWMJb1qv5dTWrXSxqPvhq9vnHGZUmGPnXSh8jKeV/Ui057Q7Jm3TAnN1ANrKm6s7FVBxSB7UtOjLS98u61OD+lF2VQ7mSOGo/Bi6rkwK0kU5IidhmdLUc7Y9yTEEx+Gr2roRalbZtovTYp4cEVe1a4ZCx9rjJxmSGZ1W1luXVXvqgMzo+jG5Ufq9LpjfSHOMwbR0ZSulfITdc8DmZdoWn96x66Z/WXOtDMkdfjx9wusvNf26nGmfmn37V3yrI1mqFbz+bSrKqb7ilu23OrtCjES9y89H/JFScud6zi1Yv1WCpve4OMnioks0y5HLSYeHfe0nVMYMgbNeeKnJtLLBCiu6m2s0yPP2mjCfujzq02CBqyqtKmK97tc8S/frRjT+ZTbBmlpwx5G8sgCk+P/t6QrzxwvIjK+u3rrozJnFCLSxmO/lJ1VW3k9IUIW21i220ojj/Ii037o04OjNlddXdl7DJFx6cnvlmw51vJkMhWZewLRvUm1HlzC0F4/dWmXuMy4ixSLfaNF+JrynOcMhsQjcwt/Kd1Blnnw9Rqy+KQ69y92WwA8L6BIDnh6xtVPbovzFkNkscXVIqbUarThSMvTSSpyTAJ6Upv4jyc5G+OfmH/MKyuqLRKWtx4fKWK6P192W2WZUxh67KOCK5t46GMjPCkGA76r3X2xI0+iSNsxH39xa75nNwQrL4/OMEef7ldeGSvsVqv/bn02Po7GUSfYcs+JfkizeUm+OPVkn4UO76rAkjQOd11T6YeKOaNUKyWGzi2wqpHtHrEeq+MIu/DWO7ovdORFvYib3w65vPGznW1eF95UD5JMRHZZUGbqi5KbdvtvDzc+k8CLdEJCQOrJv5RSnAFghhzzit1zqcW8iKNpZnxec924TbeoHMEQCWPoB2HrGnvwU5PnAZuq8Ma6PZflPb2IcP6Jp4o+XbbrN3ih+x6W0bEHrYzrH/5vxT17x0gDMO12a4/de1AoABr7nCGJWnCKNn1HMDdNC0Jt0RSOu8/IjJowSkknR8GYTqlbBWq6jq7+aN+5F68nu41UP/RAwR0eeiZqGXH7MM8PlXSxLhaRRUSaLN4ql3ZetGk9PvNhbJJ24q1ks6DoJ2AF2RataA08qUilaFeZovOilpLo7duABZSw9BatF3iJbCKlD4Ruct95cbUbdsNMNfaPgTtr1T8upPRYgVFLEmJ63en1jz6rdM4cSlZ8zcLC3zbwIDmZDr89nXQuoYpuuqP7orzmL+K64caxbZUwVef1szCr/B4umFTJEqFFAhfXkgmx/+mn/2h3vjclxK9Mu/Wa4DlnDBsctcJjPfmJ3IFE6KqfzLuy7+5xhsGZnTaqStqW3GCb/vfclflbKiqRQwfbTTzbeUkjT+4o4tf2FUzP0leFv6vTY6npzGsoajnFIRiERJ99z15rePsnUYbg3LbJpeIogEjZ4NyI3jr0znfyL15ePFkvAtNuvfRaszOmArQs5F6cfexGnBERKYt+6gI0evavWCLSlm3ZicLOxSv/GdoY6LGD3PH0bBJnCZ2o3ZPSpwv1t+x073f5LiwkW+UhcUZE0k5swk0Ha4WjWocpR465HmbFWJPYcSIiOrK/Vy2g9tI9qVfUojUo+wpJTeVbuWY/NYh2Y46HxZZEP8wuATQc9k5k6t8i/3xiBFB5zg5K2RA620Gkbc+NmrW81pKdSLeTs6TztfEUUd4CUbJm5ZLonzlNAIQ/+cTJyBgioqiQaHV9ybAuAIzxX5KbFbVoLTCWZFzxkS6dKE2RK3jKhReKNW485P3DH2zHU90aaxQa4Pr+3BfmtmUAHq8zxIBGzvY1ZOkagYZ8okK6CUZCFd/c+p3wAZX8fCjlBiHGoFn5xx5b+/1nZ2bhPYSOIMa2OCd9eQpAkcHi6RIgNytq2m033r92iph3cWD8PLsJg3hQnQUUGU9hnJhybv1iAKNc/yAmGoV7WgPrlwJkrmqNSeL01kLRwelmEghVbGOnV5zTFPJoU08OUka7ds9GBm3/2rB+0gY/bfx0591Bk4LNEoAiw928mLrlUdM2o+iKexClH3QCJCuH93DupDHjn2gCODgNr1WuBAAJYeSu+ZHlHlpw8Zb0i2gLVXTJ7JeRd/vCghlQumhRdIsv07i11UbX0UMbhqdp4aoMiHpNMrIAIgAGNDRKlsSXKbyaYMzIddNDweVEhugQVPoVgDOVd2EEIYhcBcxhm0vk+TKac7B09QDNGJUIe6shywqIAA4OTZnQTBJdpX7yuGaC4lTG2GCkGSeOPE2JJjwZUTCNjP18HADZR7PGidwHS7wZpsM/3YYyVW/aWTM845YQTBAQ5wcUae19JqdmDAARI0YMBAaA3IUnpc+dKwlMe11VgfS9X1iJVyd3RhMxBg0knYpmiC+YnxZERFkoX07utnJCWQUJ4kTkH16k4PXwiILOO+GF95yI1fBDQD8/z4ZtaCDMZ93Z4EHe79FBw03PSTw8xdDNb151K84UjKz0UWAe9PB4xzIQUj7KHxgiOKTJvJ4QHutVcSQG/sx7vg2PwWEe8Zqt88uTm3dS4Lu+6bGwxb7+v2zntzc7g28eXKFt7SCmAUhmxuaDdsrmf/hYKZBw8ZC3ORVcO76QJ67Frxw7/smkBIYgfvm6/DN68tVSoyZGE5cQqp9xaWx8i5AUc6fE/noz+tuZLLTHNPvrcoPUJzuU2L77KcW1jpuunGWe6FDxa9vXAn5K/HrnKy9GeDuntjk05LNzbh9KBrMhGKA4A2lB7cPW+5S8Ypsd1vhFOwmOS1zPfDFAEAzb+qJP1semxE+Nsy0+WPWo5m440Vz59NP+e8h4AK7Mr4kUcdoPhz+keJ0+O+21mqBCu2xwezGLQT7EAAiJBZA/Grj1z8q+hI05+twRJL0WtFwoAsCEYiQkZ0RgDByqYe05piLi+t4q3zz3w9Zb+in++9pe5Au+OXN4qxExIfsVOlxwW7dDjTQHeLJa1QyMAE7QXCimAZCwy7hEUMopJjbyfOaNXQK4m1x+EsIyZf2Wr5ktqy6r/GO1Z0J8bSmuxM8N/QTve8stQKuiDAvuqcD+ONCN/bF/1x03qYlmXcyEUKEyAC4Xydx+YjdST0Ji0b8zkamj2e6TwxnVxz5ZH8DBGhxxJ25D5IXKPvJJ5ZdTtTyhnhVnytCaCYB0TrrgtDaIKeGdAIz37aQGkfQ3qDhT4Ewzncu8kdIASUYmbLj+Rzdt9Ewzbw1jBuKIdzvcrJwo3YTXrGDb5a8h4u59FAG6KUEUoNxIgf0XoACIAhQAUYACIApQgAIgClAARAEKgChAARAFKEABEAUoAKIABUAUoACIAhSgAIgCFABRgAIgClAARAEKUJ4GkU72/8nJ62OR6edXag1A56HD/YHMxixRejnICb9Rnil5lNc4kcT6cnf+DQ2NieXWAA2bJCaxa32habEP4ba0tcIv5apFgwCNY0Urrk92rorQsGnyRHhNv4+qWLz4I7u1DoDoZqVrp359TSswrD4VC5z4Gwm1B4jP+b5COxIAIf7LZGUJnKeCmQYRU6UeOjH+OojiyxYQzv2ZrICBZlcbzzhRqdRHjU4zHQDRTUoOHv7ZGVMrTOMGEBKiwJiLaeivis0uazOAQTHGNIElNVgy+FMOYoyRCHln9J4/BZgEY4wBMPNJnnQl+/dq+x07fhthvZ5nVIW8ByKptdUhkoDjWgEkBXfGcU4gwT/fXjPaoUFREE4rhjM47ZjESiraMKTTiuUg/fKaeiRjDDitmDgAEobljI3vDKHxDtVtEEtvhW0PWGc3LRl4s83+r4TGTmhAhf3cJrTgU39Aqp96tWxQquoWjoiqbSeGFir7jfPeAoVKT4xHkWabZpUNLlpuBbHYkivA3ijz1l3B4WU6QsOIfiO0QLHav0EDEJgy8hkVTOCOvDOnlLfIpuXYZhXie4k2YglRtXy8UYdG6GepUwJNWrWAY6U+Gwy0b4WgW6p2aBcedpw0kaSNQHDrtu0wkOg67icaC9zWqWM+c6WmeijXevwAlInQOrEyMo1hwzLqYnHTUN4D0RK0pJFoe5XmYQlRTTGD6GThoIt6KMYQ0bNoS2fyF1lHNAqlo4nq402yiLSMbMZPEMUaZf6m66wrqZ/yVbeJ3sS3RLcHbyGSLYyrrjrW2tKKRsE8rlUemdS8J84If6pnaq37EE4AiKo80o4r254EO5Rvqrb19NKH/ywYfX+bSFWdjcsXK/uyYJfP59yJkDLSvpzv9DUQafAtMROMaHkbFhCulW1ux4nSCTWEmGHJUdODVlbQPKAT3azuVRhU9h3zbVUWAJitDcFirJATZx1x3FDqpZMXQhCnDRFL95AwmpFymf/HTwTHGFRmNAtxNXS0cA+ZRgy2EWCTISg60VlkB/04I2RFW51n6hrnxbCHNmSjRqfnl0w+A3bRMFd5wHwQGiYHOKKYq8MAACCIEYeI2cUSnZHXGcAxjbtqr7KkmXQsGhi8pI0FCoDopn5rx2uFpi5P3jBOhoZpU0kmXgstYMfHxgjJKh67nIkiPCmYEQ6AY4tOVatEqed6lNjQDg4RCHvcxDoRwFWD9X9PSR5HZSgXO0eYxqzfe9e8ngwlhVL6mILqJzT+4pgNgkAvDjJcRVUNANBi//TWy6seO/nP2zGUjbxIBUD0H5IpTEDYd3UCGGBwgIGDYZz9+KPPDBqOF4jzOCeDxudgmJPEizhgXvkUFsgl+DaB4MQXhNDz3zGFaFx0xdamYUOZUpUr3DJiZXaW6c9NCpeR50B0TsUSA6ex264TYCkXSjgqfTn7Q6Dp4+UZ4fDlYjCwAQw8YZsxcA4wCSNByPUEA8MWYg4JcHRes7M8AUB0vaZSgDi7Ixu3qHNfg9yTJZDnUkH05XEte2gO4GxsiRC+WnfSjJ2PvoUTs88KVdogpo8XDdc86kKBYsRwrFgB16qdNssyYva/FQSdCCmJiCuVQCzmXFAZnGJlAODELS5nwKmiwdn9ErY5ddwft+Ya/0zezSdK48VxFeJ2/X/iLk+13ZP/meyz5gCxxDvGV800so1VEDv+b738uYYV5T0QkYrvyqbBGLSr1QnxeAOMMcQ33iBK+uy6PPHKhEKPABF4/C+JqCTktQZ8gczGG5SPkgiAKEABP1GAAhQAUYACIApQAEQBCoAoQAEKgChAARAFKACiAAVAFKAABUAUoACIAhQAUYACIApQgAIgCpDfyQhMwc1PntJ9pGCQABNQWcsI8tDSPEABCnCiAKUhpy2QmLKrGXcdytSEyYPLxr0Zg0IjjA/+zRcnhceG8ZzyxyZ8FpoYUYhTQsjSzxELcCL/kM6+SfQ9CVYagxcZKtp1BI7BYUS7vs9vqCiEWpYLF1m7d8VjmucUJyIwP+WvUyYqbWjimpFQjCtOYAqMacEkjz9SyFOeT+Ui2VhvLuskIrK2o6xkBIDYxeuViYER33Vu+HPP9/5366TIN2wKMuNadDwYdY9y+ypatKvUbrPhmjdD1mv1YfXLQ4LY7edLwL1OJLNhV5mwGZk3rdrK/r7OwVmGNYe1mHlbW9tc2SL/5I511YzzBV7+5ZsSL/ywZIy589fz4LpByymmnaS0xhRrsK7BNJ/r00ij9zdhbb5J+FNFh7k+PLj8tee9vkm1Kd1Sf3VicJlzx//UPMfEWVQogIvFfBYb/PjBexRn3l37854B79c+Puzj4p0m9t8r7nxXhDVa/Vil5+u3mWJwJWJbHjvJNBgYtxRn+s4RSgDEcLVQplep5eZsmbVQGVd3rxI+g+jBZXOfuWt6vVjTpQRLAFCi7eZJ45wOEI8vScCYRyasRPXHh9uJQosxrYJ+a3Xx730jTroDkZafnxTgKtVWg2YMnvWuFHSNhUXGFbsc7jCjrjGz4GXmNHYdGmCH/XF2p68TosRLk7ML5823SAPQ1DJ2hzQyuUqd1um6g69JThnyLBDAiMWffKR4KU9gDMQISfovGfZDlaaPbrbJLyCiyS91fLqlbSaJayVabXrlRdv0ct7vPH0+5T0Ptryws36F0ENudCKNk2Mu+jjorkcONizyXottCoUbw7m+aSGty1U9Jr470swPS/21o7/0rjw041zYnJg2bW7EcWgH18JWMEkbXArZdnuUBsAZk/V6aFU5PF696Xs+80pRVOic4Rjlb/VSz56gLP/c6uqLka9vWN7ONpFFxTSlpJbGkabypfqJkjblm3NZpfmq3amfxCU71vW5Pt7Blldb12lW3UM1L15E6YLAkWrx3/99pz8m5O6ouf5aowdT/BUXG68iD86CRRQc2ZP1nLmtuOW/A4VEsufqKe/G+MmRo6fRG12WtbezqpiKyBQYOnxv3JYGliMBWqm3D0U7a7jbFVaJ6l4+z74gz9aqqYoVA2ywakoDgG0uvu77TmV4YYvtp1VKZpxxxuxEUa0o8+O0KaZHUJemPxZT/kKRZtR79YyRr/rpQLbg9ut6Rrcl7ZJJ6kwpw9FPIfHdpHGgeezWu50OSOkeRMzWsUGpzQwlYuHU3sFYOhgM03JogJmAFq5nm6Yfqs9ZwX+p7DDyiCWphlmBAcGh7l/eo+WGEn5CkWb6gVXTR3ppQ2RMMfmEnM6md1vSNmkR82XmVe1qicsnjYP3WdvvkEGU6B9LY0AyJrgbAuNeUvxtOecs+f19hxDhOu3NrS4Z4bx/5P5WZ4TyD4Zkx1XvPCv9xNeC8TqUsN94IabruiQfQhQy0Xok7MUEdiONQ82it92RwvhIsyhBmInc2aqLoTjrd2G2+zZA/zmZ+tlHDrS84A8UaebssW5GMpvaZ4oDmClfeyGm0+pEFNXPDIgSJ10ah5vJkXVTGrA8ra5wLteWPZW4FNYZubOyL+NF5678vflF31Gkmd1jebWRyo/WngMAhHztOdn12wQUPZ0pDdKRgKH9LdTGV1I5QXhaoVEi19bXYSBWLNeOjpydVh5ufN5XFGlG3Ve9tFoyP76nDQBMyNdHOXusNl1c5a/MTKQdE4+hfS3Oj7grLhW+04AozhiO3FvFOzTiHdi5FeJBdqdVR5ufE7ZvGJIdV749qbLhf+2PCfnGmNgH1xs2AEzPfMhPGgdbWm89p1OXE0xzo2D1FnJv+1INRy6uQ2baHVf90emcqX3BkPXA2nefsrKl3x4TcupYq7NLotnQmcbQoaZy04jgtCpQ6i+cvH8ujkozOHNzoXpTdlyxu+VW0j5gqMfqR560HNmzBMyQU16wHlxl2sALmZpIBkhjfyO56W5n2k2cZrCKyuZiEBFyd8MMw+607FDzMzyLQNdcdl45ZbzMvgQdIV973u6+xpQok5llZhLS2NdKfFffDkLGIArW83KpEe3aELm8U7hpd1lttDriVFnEUKcNM8aWNbJvFzMhpz3n7L4uSMtMcaKi2th334WxdzrdOXvdWGcF8lz1U/+iqP3iIzV2iyxECjWL67y+80hntvYfZsJ+fWzMg6u4MzPLHDOS72uJV4dpt+0k04DIQtdsEWd5BpimvH8Nf+KsQ2UeQ84ua9/71A7KJj6kibTWmoQ95YfYzltLZWZJqNyppta60aYmKaXWSiutk1q2G2kXOzYkO17BzjO8yJDtFnepN2RSJjUbzaxu698Zlj34sW0gMQ+Eo/FPA9rekQmtRTveLmn+UB1GSq7DPIEoezKGBZoXcOYZFNn3f9vxFT05U4kXmsuuq98aLrOlwVW4aQInw8RVciXFqYY/1f6FC2/lpjZLbMq/sOjfwWsudXjNETe62PLOPxetqqWnVJDs8u/w/dEheYYXmXaHlQ9OMV62TJYJPtR5/awnrOxoYa2x4HIBrmZWDd3lYiCmfXfx89BObiXvHEEqIZchFZClue8PRHcAAIwF8A3wJACERpXMRhARaZ0ybs/0Q6Ov5yXtutOSXhPVK15LNM2cnTfOHmpnSxt0iVa/bwOM39HgYDQAZoVW39O1zJa3/tc+MWVRE0TSYCVL5kqRxsGmxghbMK655oxpxVm+e1dzY9xjBzyCyOZp8ol05ox+k6WdjHw5fMKN/lON3pSdv+7xdpNWXh5A0izugY2zhtrZcyJG4wMc41BMl7sQBzCCo4Lm+LtKh7k9wzQHiJQJRH0fbBMAplsZyY5OSWN/U2yqm/qmbQA8PtAjiELTTgmKZmItOLscdcxBKY91MW3l4GFbrbhI0uiN/wBHht15YdfWY6Z6xYs0kw+sf/cJmW2nqq4WrOT6UC5hUkytKvww7NGvVodoTozxfaPk6b8SLq8d1q357fGJ1dL4tSnbdkdcSicvYxpkTgjxACKOTkUMkikNNorLhGcqmgYWOOfme0dO8SAtOMd5BxED6aAwAP9BUyfT7rz0wVcx1Qvuorndaf07T9rZdzLPhGJAsrM9JnFOjde0+67t+iBpYN03G0+HiwFF6yoObRx43/kTRj1XjCkBafzawvFdbTs4ralE7HAJT5yIV5rtxhw3vNXkOd1dqNWtJngK2Gn+y2pHTkFIyL3rI96Pc/1daYAYXoD5LdE0c3pR11f5ZDsjRqhZXKdNs4fa2Xm6k8W/P0sm5Jlddm2r79uvCb7Wey2KvPl4Yryu9+ToN2dNn9n90yBFxq9t+KbaHnhkfpGoBCcnm1qbdP3CpZR08dKlc1HkNV12+22R+iTJN5K0F6+Tlf4lFPF2BQCi/4D+Ax8e1ARAwRaXKN1na7J4K7KzOCqbWnCbtLsfVjrwYkb3VTq6Fea4f6uwu3yeM7LpAUS6Gx6RpFPVsX5JCHoduEpEWtm2bdu2IqILPxZF6TVEvxUstMfDG9j0QRVSRERpQNQGkT6OWpG20hKVvDMHQCTp3IwqQOMfDh6Kx8e+He1uQel7j5GtchpEZNEyE+PSv7HSMe3wnoeXymYQkaSLDQuZ9xwiIjv5Fdom+ncMsPmoI3yvp/HbtKaSRxDFuXzaqcn7Ybu9VBeum+0gUhZNrQxMX09EZFuWZVtERJdmlkGJl9NhRtkFIrJpd2+8mHKBUu84qx3e8fTs7AaRooimwByy0oxQS6LVNcPLVd7vcV4UtarqGUSkKRuoULaDSBO9BLRcTiSlUgmToWyi6DeL4f4dHqcj20BEkqgjXiJLe1yIuJaYTU76T0Ck6EJNvHEHGkVTWjatY2kx0FF5ZB+aitS46UAkrX2PI98KIinT7qqYV0PCPDLm7AMROdX2zhjtiRcpim6BuZ63RfaCSMsrd+JrOnkrml1LiyKbdhcu9wyaXvLERzWVuNW6yUCkFVVEj3/dSi1tEx0qFuoJRdkIItJED2O8exQpHdUSs9ORz9kLIpveRRNy0qnb0DwNimzaG1rwIFXBQE8To6hH0V1a3VQgsmkCBmiPz4ihaWFFd5LKDhA1F55BRFLqfhjrDkVKO1vi/fSem60gkvQDLxGhtKTz1XFvVMqpsWl3/vDfyD5dp+AhqTzceGVl1z+6aUoQS2PGxKYfa+0pfTbEfv7nS22OUXZkfIWkF9IRXM/vN/VFI02BVs1lu03vPS7/o7KZxK5NMV4IBxOq+KbaP7SN4Tr5bO5uke/HOhKlJ0ZM95iRHBUTk215H/8FaXbx/YIv8XQ2hSlrDLk6U2RHei1P15/IGH02eMo4I1UNOs3j2m6ZO8z+r0qvKj5zXctnJAeEKr2+xo/tI5PKUkljTzvH5lrSMFSnOl/94ulcSOGzK7m8iUBE4stjz9+X7ooI9eGtnx4zs4EVRasMgonqo8FTx5gq+aMli+64pd8jzv+sCqE6NQtjNXPNTKmNdba1i0zYYZaxrwVtrC0NgMSEuB7cI6dlNxMnkmzrM60eT//kMQPGRzU9AH+jiGNCiMog6KA+GvDaOCPZIRAy4rpsfnea7fivZkybJ662aRBfxUSo0htq/NQ+0pWmph27G4vNrpoNQra749KfHkCUkDByk4BI8KnBUwpmEGflutP8U19y/59lMTIKTzOuPukztdWORABL9dHdm2Y9Wcr8r1LPSdlT1SRDJHLpElua/Pi/VdwGSTWsedD3t7t0NcZCpsR87OGMjYbzJgKRYus3tqmfkYrKENYK3102/JzYpDE8OiPFhnH6YsimkUy5VsM24p45OOcJW/9nM0bm72u71U+qOCyoxLZZh6dGmVobQ2Y7fqiVMJmMbg/2vEduJk6k8TPGZlwBgUlRa2ck9zOIGB5zZHhLxvSHg34ebQoCoM3ozlEfPmab/+XsF2INk9tjTMk+NXe0usbEnq8rfVcjcUNyWXLAm2fda5IJpwBvChCRefX9iiV0xiBC8Rf4DL8rRSjiBXNjTH388LRnDioNzb7r/t27Q+z/srI34Se6kkojKLix94621r7G4SvqJGfqwrDzuc9JjCjbQxs3j05kXmxSQWb8LgK99d5IPyfqEt51eqHaMK7m9Z/ZJBaSO/uunf2k/I+rw8/ilVNCg1OpBbN3NLivwMZaKRWDa/jLvUArcHErVzcPiC6yfF74TYnF/nPb9gPC76zIK/WYcZo36Oqr3FCdzswemoP+oVC3u4aHDEiVksi0c+jU32Ln3Z4ik1ngMUx1r1kL5xnQzQIiick0kQkv1lrc8jhz+B1Bnb2bRcb0x0NeHXnt7k0fDbVykA9ddqstakoNLeJBr3zUHQ++57BTvF59T5nNFP9DHuu8yLgif586IexRzEsUqQ8Pf1MtaOFgmXP+IYZm3pWPh4ztOb7wwnecT75tWilfMJ13v4lAxLw+SCCy4QzRUW+ByTjFlDl/+705OzWPBClvhHCsOXFh2Q/0kE8wYqZDJsPJ/ozOwN8szsZMcQ7/EsdrwV4qODZzNjyxaUH13UZOVu/Z775TkT6f8ixFyI4PSm28k+TAj/DM20YibhQ+QOX0d95NAiLtNTT8798jbJNnvHq+bca2scbfNzmiZQ6iSOPNOHcYLxX3HpLzG/58a7b5NikMa/BcjHg7WdOsEDyfPk5uGk4U+h/xIQAw8bs397XN5a2//+BJ+5E3QprvzUFeFOpmcAwTWcHkWja6vRG8tbo0AIf1yEfJUaQVU3lCnNn43kt4BDF/60QM/cyWXkykMje/+OPcR20zeNSGkBa/GjlWbCfOjYFO0LQrhicx8u5LSm2K9zE67MEfJ6JIm/9+Diu3gIhnZ6PUZ9kc8iZTiNnHyPL/KkW9nXEZQCXmtjz0wSO2CThrb+KNdps5hSIDBdKuhqzS5mslKN62p56Li69L9FObctBHGPGmq+A1HYruW0LmEnFGQdlogNxCxb1hMGTEzmhSXfn7pYP0qQz5oFOsegyzH7VNAEGyzragNrvMHJJoEUgbhmeU70586fqaKLrnktJbk8U6DHvwR3h2pmEDmk03xmdQzDbnQBQso7OvenBsge1XvHBEEwxeqJDfT+bbyLD2kgqKfgWfJJyVNmTt7RGtdho5EcVneBK70s68Qc+GvhEBAkjxz5eU2VQ9eazDtAZ/jGfeMW3F/v2bVcnALcJzjhGd+ie7JBqzCz99eH7GITGi2C76Pv87isIzFGZSLG23a+7AxJiroatPNZvtzSi3ifkJRmFuvpSFRh77ytDQxLsNL7O2esp4mcMeNA9Pv23aYu7JzhmWZs+x0x5F78q+0x42LUODjG8v1ULcGq20f097SPoa49KvEGDRu8DHKa6xaV9JcxLFpHtr8y7th9MeLfCom+FpigirdNVSyn4QxX9L+/YWza+H6XS2YCmpPRzvXYsvyc7R0x7azj7N2qAu9X//LUN+oPmXGJNP+Z0TZRTDsM33hmPOoBRxe8O6fWvIm7tDdHrC9w4/FDPheCn4BTfeWKbCRxzra1qq19Iy39VJm9Bnyoe3tx314YcRb4uM5H8OKtYsG1NBlX4l8lVBGWFo5+7yfcjf4XOG+hlhaPaT+PCxVHF7h6y2w2jxHNfkWUiU+30v9/14Sg17vTsfK9OP1l+zMnjwktKba7hLCjWkuaj7o+M3dLc4cguIstmKbV33m5+M9CecxKOnxxv+Z0Qw01VebHP2MHySNgfNkNW3hUx/yDNKOO24fswPyU8x3G33MY4yy259cMKyUhuruU8sNqzQ9sCGvzIsyX3TRPHZp+Xb7UjPtUpSjD5YuY//S50SVqcHItucNQzJdOrkKKqxoczXOw1PjivJZ8IvGSOsrNsBcrvsFmNSse9ruK+EqJ1BHw+8p/X09sdF3vBYg6s6gyJbX0unwLc2Ts4wZgb7XzEj/JIOiGxz1nC4fIxuUHT7miLNdzm0Jzl5pEg5P/gjHNYst+qiNqO3OnH1Dzg0pYkHac2D5g7B+PUl/mx5QsjMgkjfkCgy7BeHRr4iPEk00mJXY7aio/L/ruGY6DkuYJuzh+ODRz3kUxuyztag5iPJvV4kaDrXfkF5Mfdfy6V9Bq0t3KnfEc7slBnqWnP+a/fHGm1rq5ZUPdb0WAaRvjTl9kA3bFWQoeiy1f1DpKQXgHUe/q1vJr6iPzDGw50tehf4JB3736Y/SqArKbelX1RjzE/fd+DV8E5joDsTX+muKHOUTt4BvBdHdDHSVWhP2TYR0c6HgSbXSEpa1woV/3YzO0kmfhoQdcBq3ytR/Cf1ibRNwxD+I2mpU9fhkUTPIXijR/z5CKKjnkDkpHdx14J0cWDT/r7oqpVyd+NBt/ytlM8gOmGuTDv1SukuqHCAnKTncdSd/qtyedJcF/7U10TociKbyCarA6q4QVE6IOqEOVmezv+6UppNw4BuTiIrsVIaaS2JaG8thKxPt1Jay2wAkUUzgbUe66AlTPmVkuim3PIix62nlfYZRMeD9qYpqaOU1RUPXCVJmujYowKs7EcrFh0josOLV7QoBRR8+lS8SLLJboNKx9OsXjogai18FmfaLRXJ/sKfWtOmRqj+wHUiooSCo0TOBU3yY8Dv6dVsdBrt/A8ii95GhV8zfGtLHyiK7m5QpHWz4C0+u6wVnUa/1MPTZHVF+fh6jIroj8fuLgwgrG6dug4AxZt89yclAk/puHaolIYXJYEobasqFRXiTvvkXmukmmdnICh9tx/dd99rU34/dtsdD6N0fAg7etM7e1HtpT5Q6eXQmlcj8/k5MGubs57GuDsyrD9kqlpbOy6ihWlaOChj2AF/dHAnhKf+xrb6LX90dEVXBQyudbU5+HeHY8GP/5Iu/5pQzQsDUiSsI9eOpd2/vW9zJU+vYqT1yIX62GeVK7fZJyJHensoGt1vzqu/fTOmwOMmaWg++xow6rbBgE7vrSj40uX88DOGZg/Hh96ccxWy5rdtF/dYRGm2X8HLB2pJP9iTqWw8Uo4Pllcec0sCKDjXoHLlcH/CBVEKLBkyuA5a2n1Fm7VVPBmZCTGJxC/0ngun0hjKzL7ndu3V22h2oMeZ2NSAYSw4skZOuBwFdJlXRu1YeWnh665v2lcQY0on31fu/pUMGr7lFv+WLLMcb4/AJwO9OittyJqrOyzutjAVE+f4pvjt5P/OyZrrWZPKf5v8hTmgdXyLKgnlSPVQro3FHde3XVvVPbM24jGU+Ksg95GgCbd752Ih/s+RBgXSPIwZm+NyyO1IOrxNG0w0CQCjKgAUGUb68ZC4Jb9/30T5cb2k4+0RdZ4a6OV5e0PWWT9iSa8FXKdsbLi9cg0l/I8hu/vKYutvS7VpEvUVw12vDi1WdV7XYWYrt3vRdT2LTuTlNl8VbKSqjaD5iUcKeDlEoTtVe7Kvmx+KWzkDIjBBpMRtidEOGBmuA+O/3+7XhEfbfG9ElR0hXp+3N3SNDZMmsAUsOYqUMb37z//zN4oIUX1XVthUJXOMl2tjWc+VHfbXdhuqBaD53var7oofrDbau7lHCdt7/U4bo3u5Y3s5V8+JMZ6oBjCv1pGhVDHpvwEqc9ZwjA7JRB9Frmn82oVqsU4xc5ExF/3dJk6T+GxFhU1VVCaFN9dBi7qvvH/drW5QxAFwqv4ET1xjC0qqlGSpmEwEQziZhhvK2Z554PHkLTIsP45P4u3hjo8zd1aaC3tbkyW9WYrytg7m7ygNMdz/RIV1VWSm+Rsnc3G7422OujmlwgGAhbxULyGKZvDtgonUlKl30W7jV0UPrBUSuZRUkR+3G/4qLGsbe0e0+ntQZve6aSx94OtelHy7Kn+ng5MV02Vl6bW3ZcWI4GSsanOi7V9pC17Fo0PqJMU4zI3gUZlqou52U1vWNeRa0lZchP9kWeQL/KWydqb3OhWZ0HRhj5SHef1bMZl00Ihvy39XPWuGKCe+ssPxZqPgJLcgMhJZjdS1fM0P8VTewMitEGIqqHvNRn5SrKX4s9V38+/NQg0rQbdvfWVpb0bZJfk1Y098dcuWW7PqzOBkLulyesaUIOkWRMnF8Fqo7Fmq3MuISNSLiPTP+JzGR7f+8kXfLK0T0/aLkxd3Z9mUjaOZ7vZ+4Q2Vs+4Q4xS0cGbBWTPMlDhPAyLJ7sye5WbkzL0oQoHTR/2Su6OCvn0L8/tksQ4aN+xxry3pqfyNInIpKnaXZRU3VfXFqcrJeHp51KgnUh435mllUYnsAZEsWJlyKzNiah/zSyKqFt8NPTzv4SzX9GSm/cLkRT21n1EkAGgZ+eCqcutv9c0xz5jV9NtC739sONMDkclXZA83ja1yuxa5E0Mk4mb45Yi+4lH3n5nf35e6sKYcN3lpHz+jiAOAuXF1lS1VfQ7uOOzm8zD1aJBCYrPotOJMtcmexOuw3Stzq4nPVNCTEP7gQ8daRH75sG/1GA09rvHCnpz5E0UKmrBpUJV1VfwQIDTs+zqduG+vIM8gyrbzjCZyKR8CQMY9ftg5Np9ZbdcnvX3t18Gt715d+oBfc90JpuzcKnx1ZX8EmZmZb+XW8/WGm9qOnzSeY0aUZrnYPEOU78UmbHPGM/KLgb7XOHfw0a8t70qZKP+WoU6kI+9fXX7jrX5KVGCq6brQWUM5Zx66DDGdTV6KmLJ36tx8QMlXiGtz+ij+aR9/1Dhn9gtTlvVQzE+8m+ECH7G2wuZb/ZbsIuwWK0M/ONmglEu9zjkHYP4/tleUN2/FY8nefo7N7+uXXgvMkGPZ2J6L/OSws4w3N88rv6FKrP/KarGY5svb/G/sGSOHQRRRpZkWNyuEGIWcGonP+1j+qU/NDHsMxj6w0j/1konNWDByVKmMiyhlRrvGfX+9PCI+qp6DnEhK3LRks4vt8HmflDq1Zow0wMCgwXim2s/yuDHihYe6+4UXcbxZbfqur/LFsSyafDEOA3S58PVgxPdFYaYinf+KQpwnEDGfVQYGApgGh2bxkSDGHL9vHuQ7s2cEgChllo3POTdac9+U2PDYhmJe3xTygpEJ24znvQJJn71UO/A8zf3OL2fxtY0jwb64wfJHA2j8Y40/xD2aAyBhak06qJddFcwdiEx8+4BimnNAGpCcA1pxApEytDdA1pyTbTBIA4oM2PHNBeXVal21z3xPUZC0YbJUmPaV6TsgfDHxCWfa3LYKqeXFX4ULq71BcbdcqRZ5BKHVrx1NAXZG3BWqZqCQOALgkNohNQATxLTK98JD9YyjHXwXaPKVFmSbjqzGCxhVvXCNsXr765zjxd2A3Q2ILPYgDJdZYMK1EYRAGAwWDOHdXjJCTMTFFD6FsjhV3HEtkhFglAyOuVTAx7gHowKFLxsG4i5xaMFdiVVMCm7BZIppCK0MxhS3OY93eXnlWGBSXDN8AJHi76N7vzgzhewhvqrE3f/sAMpdrHf9AEIe2HMkk2pHk8MX8cEzvtoiHFVf9BWGBQHIOlQyTb0MV2J2GhA5jHUt2Ipf63dA3IyRse/d19gyFpn3L+DSXtFp1a8ZBykZo6vWuMPnz/R+Sz8W9Nb/mn99AgSef0QUrlTyVeyQo+A0p4Ot22/YZCN+MMFxMJkFwAELLoHiyALzjvJBcdUIXZT2+5BTx0UBLc46fgoK12oBD0u+BCzYbrkzQgMwVfiwmdGM6XqxJ5+ZHssIo8KY801nsbuaB337EfwQcPRVsWIgwFBce1ChU6kT0mizAaFGBBDOrJggJRHMHREIuw4jNCLseib3QCrEfdbPR0eFZscbn034o96dXzSuqBmL+XLYX+vzDZA/1/oKfaxFj0H/XPfzsu012DFVA4fMit644DlTI6tl1Y2lMCe4C8zUy80kZ1qDOBhpBqFTHn/gqsg1V1o3OQpEaADhtjM8QgMoDCBCheQDKDc7aD2BSPPfXmjRRuYXygKw6UCL+s+MKB1EtkNpFWx5qRpKZpAmrshgNheSAIALReVCfZ0TYlfOOTRXRExXCj5WCQDwe3UcDqqMqNDDqIEj1YDIAn8ULOm6HPqG8Ewlbi6X5SEJzABswLwhxs8INxIlR6FtwgbAhW0wSDKVgGLcBkxpwAZgwoYJbx1shg8Al1lKqE+a+8RP8RY0AALYDcqJAJ1MFSVizI8hL3/cKSmlLnFomhOBg1w+BY74TwCBgcAQoAAnClBuJx6YggAFQBSgAIgCFABRgAIUAFGAAiAKUABEAQqAKEABCoAoQAEQBSgAogAFQBSgAAVAFKAAiAIUANGNRkmpTKnr4aWtj5e3EmzyYD4RyfgsRkmCk0zexIIkuKcU4BRJhp7/AABIQxIXARAFKDWGYp0F4z/pyPBkwCF2PZSnAJLmfjpOHQBR7iTNDy9wjAgjpvlHJ9o3PPpZwWdEPAI0v/Ru5P96uO2DQHStaasZ0gAIsZ2Ob0o6Q6JxpHmTBTxF7u/MRfcE1e6ad3gR5TGSNBZ4RjtJUh2Mp8UIiU1oEihpBsp+qCSR0qRVfJPLhNZzx/AcxSlFWkU3QDMltSJSSpHS+4rli1Uysemdco4AKgKdsqcNai6kPKhY9zWLzL/g0EBhMwxtmxlc2rZNAEi+XX/BECWgOVOMK0025yzh5B/jSgdxLsHybW3502+McaU455qr2xvEMC54PFMnjrnllh/9q8j6LVzljRnNgyC6Zl+98nKsApRNyO8o6DAcpskAGMbS2ffCJPC/4kT0UcGZefJoUrM/LfjpP48ZjOngqVvq8ph/hTh+9DRXoAtPB5348w+nq+aGxvqYyvdblV+yruUVXSEPgsjEw0/M2Rx/cJ4ihkaM6vf48MsgdXnMW3fd+fi/DMuq/vrJbdX6HVXDKlRruyapVclvFW6t/PBR8M2NNpH9UK21QytVq/2T0Cz/mWUVb63eNoYTAI42H45CPuxHUB7yfuQ1nWgf5p0Or7DPpiZ4g6i9MFEXGK4psiiCX6yDmidoRcFQtO6Kmnfh+UEIv6Y1kaI/EW52H9sUbYmmoQ7pNwGMeQjhPyvqBDZsbE00vJTYTP3y9Jl4Pc/oRHkSRFOpLypa1BCvE7Vns8/SbiP/31HdzCkRFDUNjYnKFFpH1BP3niJqxSVpIkV/C3xPFJevKdG7rBHRfNbrPNE6TCBqIU4Q/VMbh+IbOMfKNgDeu+hzT/uAYp1rjXxwei7kzGdUGRxwBg0tibIy2jy92H48PDLosRLnoK5UbxOHp9jzZa7rcP2+q6qGUH3vtewgRUA0EaBpRPFoKssKAKAKKrp8Dx4cz9w5n757T/0nHuAsoBPdtCRYnc+dr2IMGEDKqSkOjPKJ/sF2ARHuADiXitE1uqxNzvCrq6I0Q1nAVGBQD4bFAECENpnTVUTPEiZdT6i7yxysVr07V1c5igCIbmIPK6x2Tf9eWhwEMENwxkBM6wuSE5QGACHABBwccOIhV8kvBiu+/CJVDbIBBpMn1mjjAIt3UhPixp1U0i4eZuSV+TTyHoQ4bFC+lUUn/wUNcpUQZMSctC4un2QGSyg0pKHAoFlL107TST0IFMV/AxeoGCcA8b2BpDnxtX++iON+KbcY4ES5VSdi4eB26LB9o5kAExIA48wOLR76pzCNyec0OOcAOMsPQj42xaUTEQsFoArv/l4IQwCMhQEACwYLcQAMwSyeY1U0jzuDHbP28wCIbl7mS3OuG4I9V0eQE9ejDAK0ouiSayNbNZ/Z6iX5Es7GWAAk/UkMUl90sSBN/1gMkNFX2NfnggBJewAoOoarJyTA4n53NQETeLTx9notmw+PHU86AKKblFbinM2YKvN6oWIh+HlfSSIY5UoG0R1flN49YUeJr/vgq0IVwWAU+0yZKFSscLwiVezbswZYmeL5cb5ocSB/satg4MWWXY8pUBZgUheL50Ryyxsndu1ps/6RvDK7eS8VhK5vb1wAgCYNwfD3xXs0h00mAzQx0qbmWjEDIMkFkJQYZMNgyZKQtDIBkGScwxkEYkis0k1MMRJQeSWKH8gnSiJX5UTvqyQmXBmfSZIspUhzIO9gKE+CSCV3AupAhnAARAEKKNYBugno//loBuYqCYryAAAAAElFTkSuQmCC" alt="Ba nhóm hình bài 10" style="max-width:560px">
+  <div class="slot" data-id="p1_b10_c" data-kind="choice">
+    <div class="choices row">
+      <button type="button" class="ch" data-v="1"><span class="vi">Nhóm hình 1</span><span class="en">Group 1</span></button>
+      <button type="button" class="ch" data-v="2"><span class="vi">Nhóm hình 2</span><span class="en">Group 2</span></button>
+      <button type="button" class="ch" data-v="3"><span class="vi">Nhóm hình 3</span><span class="en">Group 3</span></button>
+    </div>
+  </div>
+</section>
+
+<h2 class="phan"><span class="vi">Phần II. Tự luận</span><span class="en">Part II. Written problems</span></h2>
+
+<section class="bai" data-bai="p2_b1" data-ten-vi="Phần II - Bài 1" data-ten-en="Part II - Exercise 1">
+  <p><b><span class="vi">Bài 1.</span><span class="en">Exercise 1.</span></b> <span class="vi">Chú thợ dùng một sợi dây thép dài 2m để uốn thành một cái khung hình chữ nhật có chiều dài hơn chiều rộng 12cm. Sau đó chú thợ lại uốn khung đó thành hình bình hành có hai cạnh là hai cạnh của hình chữ nhật và chiều cao 45cm. Tìm diện tích của khung hình bình hành đó.</span><span class="en">A worker bends a 2 m steel wire into a rectangle whose length is 12 cm longer than its width, then reshapes it into a parallelogram with the same side lengths and a height of 45 cm. Find the area of the parallelogram frame.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b1_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b1_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b2" data-ten-vi="Phần II - Bài 2" data-ten-en="Part II - Exercise 2">
+  <p><b><span class="vi">Bài 2.</span><span class="en">Exercise 2.</span></b> <span class="vi">Hãy viết thêm vào bên trái số 312 một chữ số và bên phải hai chữ số để nhận được số nhỏ nhất có sáu chữ số khác nhau, khi chia cho 5 dư 3 và cho 9 dư 5.</span><span class="en">Write one digit to the left and two digits to the right of 312 to obtain the smallest six-digit number with different digits that leaves remainder 3 when divided by 5 and remainder 5 when divided by 9.</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b2_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b2_ds" data-kind="text" data-w="m" data-num="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b3" data-ten-vi="Phần II - Bài 3" data-ten-en="Part II - Exercise 3">
+  <p><b><span class="vi">Bài 3.</span><span class="en">Exercise 3.</span></b> <span class="vi">Nếu bớt chiều dài một khu đất hình chữ nhật 7m thì ta sẽ được một khu đất hình vuông có diện tích 81m².</span><span class="en">If the length of a rectangular plot of land is shortened by 7 m, it becomes a square of area 81 m².</span></p>
+  <div class="dong"><span class="so">a)</span><span><span class="vi">Tìm diện tích khu đất hình chữ nhật đó.</span><span class="en">Find the area of the rectangular plot.</span> <span class="slot" data-id="p2_b3_a" data-kind="text" data-w="m"></span></span></div>
+  <div class="dong"><span class="so">b)</span><span><span class="vi">Cần bao nhiêu chiếc cọc để rào xung quanh khu đất đó ? Biết rằng khoảng cách giữa hai cọc bằng 1m và ở một góc người ta để lối ra vào rộng 3m.</span><span class="en">How many stakes are needed to fence around the plot if stakes are 1 m apart and a 3 m wide entrance is left at one corner?</span> <span class="slot" data-id="p2_b3_b" data-kind="text" data-w="m"></span></span></div>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b3_giai" data-kind="ta" data-rows="4" data-nocount="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b4" data-ten-vi="Phần II - Bài 4" data-ten-en="Part II - Exercise 4">
+  <p><b><span class="vi">Bài 4.</span><span class="en">Exercise 4.</span></b> <span class="vi">Có bao nhiêu số lẻ có ba chữ số khi chia cho 9 dư 7 ?</span><span class="en">How many three-digit odd numbers leave remainder 7 when divided by 9?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b4_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b4_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b5" data-ten-vi="Phần II - Bài 5" data-ten-en="Part II - Exercise 5">
+  <p><b><span class="vi">Bài 5.</span><span class="en">Exercise 5.</span></b> <span class="vi">Có bao nhiêu số lẻ nằm giữa hai số 35 và 75 ?</span><span class="en">How many odd numbers lie strictly between 35 and 75?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b5_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b5_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b6" data-ten-vi="Phần II - Bài 6" data-ten-en="Part II - Exercise 6">
+  <p><b><span class="vi">Bài 6.</span><span class="en">Exercise 6.</span></b> <span class="vi">Có bao nhiêu số có ba chữ số khi chia cho 3 dư 1 và nhỏ hơn 400 ?</span><span class="en">How many three-digit numbers less than 400 leave remainder 1 when divided by 3?</span></p>
+  <div class="giai"><label><span class="vi">Bài giải</span><span class="en">Solution</span></label><span class="slot blk" data-id="p2_b6_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+  <div class="dapso"><span class="vi">Đáp số:</span><span class="en">Answer:</span> <span class="slot" data-id="p2_b6_ds" data-kind="text" data-w="m"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b7" data-ten-vi="Phần II - Bài 7" data-ten-en="Part II - Exercise 7">
+  <p><b><span class="vi">Bài 7.</span><span class="en">Exercise 7.</span></b> <span class="vi">Tính giá trị biểu thức sau bằng cách nhanh nhất :</span><span class="en">Calculate in the quickest way:</span></p>
+  <div class="dong"><span>245 × 24 + 38 × 374 + 12 × 310 + 213 × 76 = <span class="slot" data-id="p2_b7_ds" data-kind="text" data-w="m" data-num="1"></span></span></div>
+  <div class="giai"><label><span class="vi">Nháp / Bài giải</span><span class="en">Working / Solution</span></label><span class="slot blk" data-id="p2_b7_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+</section>
+
+<section class="bai" data-bai="p2_b8" data-ten-vi="Phần II - Bài 8" data-ten-en="Part II - Exercise 8">
+  <p><b><span class="vi">Bài 8.</span><span class="en">Exercise 8.</span></b> <span class="vi">Tìm <i>y</i> :</span><span class="en">Find <i>y</i>:</span></p>
+  <div class="dong"><span>2418 – <i>y</i> × 181 = 246 &nbsp;⇒&nbsp; <i>y</i> = <span class="slot" data-id="p2_b8_ds" data-kind="text" data-w="s" data-num="1"></span></span></div>
+  <div class="giai"><label><span class="vi">Nháp / Bài giải</span><span class="en">Working / Solution</span></label><span class="slot blk" data-id="p2_b8_giai" data-kind="ta" data-rows="3" data-nocount="1"></span></div>
+</section>
+
+<div class="hanh">
+  <button class="btn nop" id="btnNop" type="button"><span class="vi">Nộp bài</span><span class="en">Submit</span></button>
+  <button class="btn lam" id="btnLam" type="button"><span class="vi">Làm lại</span><span class="en">Start over</span></button>
+  <button class="btn phu" id="btnPhu" type="button" hidden><span class="vi">Chế độ ba mẹ</span><span class="en">Parent mode</span></button>
+</div>
+<div id="ketqua"></div>
+</main>
+
+<!-- ================= SCRIPT 1: DỮ LIỆU + HÀM CHẤM ================= -->
+<script id="logic">
+var KEY_STORE = "baitap_l4_tuan19";
+var LANG_KEY = "baitap_lang";
+var MA_BA_ME = "1234";
+
+var ANSWER_KEY = {
+  p1_b1_a:{kieu:"dungsai",dapan:"S",alt:["Đ"],hien:["S (theo sách) hoặc Đ","F (book key) or T"]},
+  p1_b1_b:{kieu:"dungsai",dapan:"Đ"},
+  p1_b1_c:{kieu:"dungsai",dapan:"S"},
+  p1_b1_d:{kieu:"dungsai",dapan:"S"},
+  p1_b2_a:{kieu:"so",dapan:"2000235",hien:"2 000 235"},
+  p1_b2_b:{kieu:"so",dapan:"5000040",hien:"5 000 040"},
+  p1_b2_c:{kieu:"so",dapan:"32500",hien:"32 500"},
+  p1_b2_d:{kieu:"so",dapan:"80512",hien:"80 512"},
+  p1_b3_c:{kieu:"chon",dapan:"D"},
+  p1_b4_c:{kieu:"chon",dapan:"C"},
+  p1_b5_c:{kieu:"dapso",tu:[],so:"2860",donvi:["m2","m²","mét vuông","met vuong","square meter","square meters","sq m"],hien:["2860 m²","2860 m²"]},
+  p1_b6_c:{kieu:"dapso",tu:[],so:"368",donvi:["cm2","cm²","m2","m²","xăng-ti-mét vuông","square cm","sq cm"],hien:["368 cm²","368 cm²"]},
+  p1_b7_c:{kieu:"so",dapan:"300"},
+  p1_b8_c:{kieu:"so",dapan:"16"},
+  p1_b9_c:{kieu:"so",dapan:"873"},
+  p1_b10_c:{kieu:"chon",dapan:"3",hien:["Nhóm hình 3","Group 3"]},
+  p2_b1_ds:{kieu:"dapso",tu:[],so:"1980",donvi:["cm2","cm²","xăng-ti-mét vuông","square cm","sq cm"],hien:["1980 cm²","1980 cm²"]},
+  p2_b2_ds:{kieu:"so",dapan:"431258",hien:"431 258"},
+  p2_b3_a:{kieu:"dapso",tu:[],so:"144",donvi:["m2","m²","mét vuông","met vuong","square meter","square meters","sq m"],hien:["144 m²","144 m²"]},
+  p2_b3_b:{kieu:"dapso",tu:[],so:"48",donvi:["cọc","coc","chiếc cọc","stake","stakes"],hien:["48 cọc","48 stakes"]},
+  p2_b4_ds:{kieu:"dapso",tu:[],so:"50",donvi:["số","so","number","numbers"],hien:["50 số","50 numbers"]},
+  p2_b5_ds:{kieu:"dapso",tu:[],so:"19",donvi:["số","so","number","numbers"],hien:["19 số","19 numbers"]},
+  p2_b6_ds:{kieu:"dapso",tu:[],so:"100",donvi:["số","so","number","numbers"],hien:["100 số","100 numbers"]},
+  p2_b7_ds:{kieu:"so",dapan:"40000",hien:"40 000"},
+  p2_b8_ds:{kieu:"so",dapan:"12"}
+};
+
+var ANSWER_NOTES = {
+  p1_b1:["Lưu ý câu a: Đáp án sách ghi S (do tác giả định viết 400 000 km²), nhưng sách in nhầm là 400 000 m² nên về mặt toán học chọn Đ cũng đúng. Máy chấm đúng cả S và Đ.","Note on a): Book key gives F (author intended 400 000 km²), but since the print says 400 000 m², T is also accepted."],
+  p2_b1:["Gợi ý: Hai cạnh hình bình hành là 44cm và 56cm. Vì chiều cao 45cm > 44cm nên chiều cao ứng với cạnh đáy 44cm. Diện tích = 44 × 45 = 1980 cm².","Hint: Sides are 44 cm and 56 cm; since height 45 cm > 44 cm, the base is 44 cm ⇒ area = 44 × 45 = 1980 cm²."],
+  p2_b7:["Gợi ý: (490 + 310) × 12 + (374 + 426) × 38 = 800 × 12 + 800 × 38 = 800 × 50 = 40 000.","Hint: (490 + 310) × 12 + (374 + 426) × 38 = 800 × 50 = 40 000."]
+};
+
+var HAS_KEY = Object.keys(ANSWER_KEY).length > 0;
+
+function getLang(){ return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "vi"; }
+function bi(vi, en){ return '<span class="vi">' + vi + '</span><span class="en">' + en + '</span>'; }
+function tx(vi, en){ return getLang() === "en" ? en : vi; }
+function numOf(v){ var n = Number(String(v).replace(",", ".")); return isNaN(n) ? 0 : n; }
+function fmtEn(x){ return (Math.round(numOf(x) * 2) / 2).toString(); }
+function fmtVi(x){ return fmtEn(x).replace(".", ","); }
+
+var S = {v:{}, att:{}};
+try {
+  var raw = localStorage.getItem(KEY_STORE);
+  if (raw) { S = JSON.parse(raw); if (!S.v) S.v = {}; if (!S.att) S.att = {}; }
+} catch (e) {}
+function save(){ try { localStorage.setItem(KEY_STORE, JSON.stringify(S)); } catch (e) {} }
+
+function nfc(s){ return (s||"").toString().normalize("NFC"); }
+function cleanText(s){ return nfc(s).toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim(); }
+function noAccent(s){ return cleanText(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d"); }
+function joinThousands(s){
+  var r = nfc(s);
+  while (/\d[\s.]\d{3}(?!\d)/.test(r)) r = r.replace(/(\d)[\s.](\d{3})(?!\d)/g, "$1$2");
+  return r;
+}
+
+function fmtAns(k, lang){
+  var en = lang === "en";
+  switch (k.kieu){
+    case "so": return k.hien || k.dapan;
+    case "dungsai":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      return en ? (k.dapan === "Đ" ? "T" : "F") : k.dapan;
+    case "chon":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      return k.dapan;
+    case "dapso":
+      if (k.hien) return en ? k.hien[1] : k.hien[0];
+      var u = (k.donvi && k.donvi.length) ? (en ? k.donvi[k.donvi.length - 1] : k.donvi[0]) : "";
+      return k.so + (u ? " " + u : "");
+    default: return k.dapan;
+  }
+}
+
+function gradeCell(id){
+  var k = ANSWER_KEY[id]; if (!k) return null;
+  var val = (S.v[id] || "").toString();
+  if (!val.trim()) return {st:"trong", sc:0};
+  var ok = false, t, low, na, nums, okNum, okTu, okDv;
+  switch (k.kieu){
+    case "so":
+      var jv = joinThousands(val);
+      if (jv.indexOf("=") >= 0) jv = jv.split("=").pop();
+      t = jv.replace(/\s/g,"").replace(/^[xy]=/i,"").replace(/[.,;]+$/,"");
+      ok = (/^\d+$/.test(t) && /^\d+$/.test(k.dapan)) ? Number(t) === Number(k.dapan) : cleanText(t) === cleanText(k.dapan);
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dungsai": case "chon":
+      ok = val === k.dapan || (k.alt && k.alt.indexOf(val) >= 0);
+      return ok ? {st:"dung",sc:1} : {st:"sai",sc:0};
+    case "dapso":
+      low = cleanText(val); na = noAccent(val);
+      nums = (joinThousands(val).match(/\d+/g) || []).map(Number);
+      okNum = nums.indexOf(Number(k.so)) >= 0;
+      okTu = (k.tu || []).every(function(gr){ return gr.some(function(w){ return low.indexOf(cleanText(w)) >= 0 || na.indexOf(noAccent(w)) >= 0; }); });
+      okDv = !k.donvi || !k.donvi.length || k.donvi.some(function(u){ return low.indexOf(cleanText(u)) >= 0 || na.indexOf(noAccent(u)) >= 0; });
+      if (okNum && okTu && okDv) return {st:"dung",sc:1};
+      if (okNum && okTu) return {st:"gan",sc:0.5,msg:["Đúng số rồi, nhớ ghi đơn vị nhé!","The number is right, remember the unit!"]};
+      return {st:"sai",sc:0};
+  }
+  return {st:"sai",sc:0};
+}
+</script>
+
+<!-- ================= SCRIPT 2: GIAO DIỆN ================= -->
+<script>
+(function(){
+  var SL = {};
+  var slots = Array.prototype.slice.call(document.querySelectorAll(".slot"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".bai"));
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lg"));
+  var phu = document.getElementById("btnPhu");
+
+  function refreshPhuBtn(){
+    var on = document.body.classList.contains("phuhuynh");
+    phu.innerHTML = on ? bi("Tắt chế độ ba mẹ", "Exit parent mode") : bi("Chế độ ba mẹ", "Parent mode");
+  }
+  function applyLang(l, persist){
+    var h = document.documentElement;
+    h.setAttribute("data-lang", l); h.setAttribute("lang", l);
+    langBtns.forEach(function(b){
+      var on = b.dataset.l === l;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (persist){ try { localStorage.setItem(LANG_KEY, l); } catch (e) {} }
+    updateProgress(); refreshPhuBtn();
+  }
+  langBtns.forEach(function(b){ b.addEventListener("click", function(){ applyLang(b.dataset.l, true); }); });
+
+  function setVal(id, v){
+    S.v[id] = v; save();
+    var s = SL[id]; if (s) clearMark(s);
+    updateProgress();
+  }
+  function clearMark(s){
+    s.classList.remove("ok","gan","sai");
+    var m = s.querySelector(".mk"); if (m) m.innerHTML = "";
+  }
+  function showMark(s, r){
+    clearMark(s);
+    var m = s.querySelector(".mk"); if (!m || !r) return;
+    var msg = r.msg ? "<small>" + bi(r.msg[0], r.msg[1]) + "</small>" : "";
+    if (r.st === "dung"){ s.classList.add("ok"); m.textContent = "✔"; }
+    else if (r.st === "gan"){ s.classList.add("gan"); m.innerHTML = "⚠" + msg; }
+    else if (r.st === "sai"){ s.classList.add("sai"); m.innerHTML = "✘" + msg; }
+  }
+
+  slots.forEach(function(slot){
+    var id = slot.dataset.id, kind = slot.dataset.kind;
+    SL[id] = slot;
+    if (kind === "text"){
+      var i = document.createElement("input");
+      i.type = "text"; i.className = "in w-" + (slot.dataset.w || "m");
+      i.setAttribute("autocomplete","off"); i.setAttribute("autocapitalize","off"); i.spellcheck = false;
+      if (slot.dataset.ph) i.placeholder = slot.dataset.ph;
+      if (slot.dataset.num) i.inputMode = "numeric";
+      i.value = S.v[id] || "";
+      i.addEventListener("input", function(){ setVal(id, i.value); });
+      slot.appendChild(i);
+    } else if (kind === "ta"){
+      var t = document.createElement("textarea");
+      t.className = "ta"; t.rows = +(slot.dataset.rows || 4); t.spellcheck = false;
+      t.value = S.v[id] || "";
+      t.addEventListener("input", function(){ setVal(id, t.value); });
+      slot.appendChild(t);
+    } else if (kind === "ds"){
+      ["Đ","S"].forEach(function(l){
+        var b = document.createElement("button"); b.type = "button"; b.className = "dsb"; b.dataset.v = l;
+        b.innerHTML = bi(l, l === "Đ" ? "T" : "F");
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === l ? "" : l); sync(slot); });
+        slot.appendChild(b);
+      });
+      sync(slot);
+    } else if (kind === "choice"){
+      Array.prototype.forEach.call(slot.querySelectorAll(".ch"), function(b){
+        b.addEventListener("click", function(){ setVal(id, S.v[id] === b.dataset.v ? "" : b.dataset.v); sync(slot); });
+      });
+      sync(slot);
+    }
+    var mk = document.createElement("span"); mk.className = "mk"; slot.appendChild(mk);
+    if (ANSWER_KEY[id]){
+      var da = document.createElement("span"); da.className = "dapan-slot";
+      da.innerHTML = bi("Đáp án: " + fmtAns(ANSWER_KEY[id], "vi"), "Answer: " + fmtAns(ANSWER_KEY[id], "en"));
+      slot.appendChild(da);
+    }
+  });
+
+  function sync(slot){
+    var id = slot.dataset.id, v = S.v[id] || "";
+    Array.prototype.forEach.call(slot.querySelectorAll(".dsb,.ch"), function(b){ b.classList.toggle("on", b.dataset.v === v); });
+  }
+
+  function updateProgress(){
+    var all = slots.filter(function(s){ return !s.dataset.nocount; });
+    var done = all.filter(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; }).length;
+    document.getElementById("bar").style.width = (all.length ? done*100/all.length : 0) + "%";
+    document.getElementById("tiendo").innerHTML = bi("Đã làm " + done + " / " + all.length + " ô", "Done " + done + " / " + all.length + " boxes");
+  }
+
+  function keyedSlots(card){ return Array.prototype.slice.call(card.querySelectorAll(".slot")).filter(function(s){ return ANSWER_KEY[s.dataset.id]; }); }
+  function checkCard(card){
+    var r = {sc:0, n:0, wrong:0, empty:0, near:0};
+    keyedSlots(card).forEach(function(s){
+      var g = gradeCell(s.dataset.id); showMark(s, g);
+      r.n++; r.sc += g.sc;
+      if (g.st === "sai") r.wrong++; else if (g.st === "trong") r.empty++; else if (g.st === "gan") r.near++;
+    });
+    return r;
+  }
+
+  cards.forEach(function(card){
+    var bai = card.dataset.bai, n = keyedSlots(card).length;
+    var note = ANSWER_NOTES[bai];
+    if (note){ var dn = document.createElement("div"); dn.className = "dapan-note"; dn.innerHTML = bi("Đáp án: " + note[0], "Answer: " + note[1]); card.appendChild(dn); }
+    if (!HAS_KEY || !n) return;
+    var f = document.createElement("div"); f.className = "chan";
+    f.innerHTML = '<button type="button" class="btn kt">' + bi("Kiểm tra", "Check") + '</button>' +
+                  '<button type="button" class="btn phu xem" hidden>' + bi("Xem đáp án", "Show answer") + '</button><span class="tb"></span>';
+    card.appendChild(f);
+    var tb = f.querySelector(".tb"), xem = f.querySelector(".xem");
+    f.querySelector(".kt").addEventListener("click", function(){
+      var r = checkCard(card);
+      var giai = card.querySelector(".giai") ? bi(" Ba mẹ xem lại phần bài giải nhé.", " Parents, please check the solution.") : "";
+      if (!r.wrong && !r.empty && !r.near){ tb.style.color = "#1e9e5a"; tb.innerHTML = bi("Giỏi quá! Đúng hết rồi 🎉", "Great job! All correct 🎉") + giai; return; }
+      S.att[bai] = (S.att[bai] || 0) + 1; save();
+      tb.style.color = "#c0392b";
+      if (r.empty) tb.innerHTML = bi("Em còn ô chưa điền nhé!", "Some boxes are still empty!");
+      else if (!r.wrong) tb.innerHTML = bi("Gần đúng rồi, xem dấu ⚠ nhé!", "Almost there, look at the ⚠ marks!");
+      else tb.innerHTML = S.att[bai] >= 2 ? bi("Vẫn còn chỗ chưa đúng. Bấm “Xem đáp án” nhé.", "Still some mistakes. Tap “Show answer”.")
+                                           : bi("Thử lại nhé! Có chỗ chưa đúng.", "Try again! Something isn't right yet.");
+      if (S.att[bai] >= 2){ xem.hidden = false; }
+    });
+    xem.addEventListener("click", function(){ card.classList.add("lo"); });
+    if ((S.att[bai] || 0) >= 2) xem.hidden = false;
+  });
+
+  function dstr(iso){ var d = new Date(iso); return bi(d.toLocaleString("vi-VN"), d.toLocaleString("en-GB")); }
+  document.getElementById("btnNop").addEventListener("click", function(){
+    var box = document.getElementById("ketqua"), html = "", tong = 0, diem = 0, chuaLam = 0, reviewList = [], rows = [];
+    cards.forEach(function(card){
+      var ten = bi(card.dataset.tenVi, card.dataset.tenEn), ks = keyedSlots(card);
+      if (HAS_KEY && ks.length){
+        var r = checkCard(card); tong += r.n; diem += r.sc; chuaLam += r.empty;
+        var icon = (r.sc === r.n) ? "✔" : (r.sc === 0 ? "✘" : "⚠");
+        rows.push("<li>" + ten + ": " + bi(fmtVi(r.sc) + "/" + r.n, fmtEn(r.sc) + "/" + r.n) + " " + icon +
+                  (r.empty ? " " + bi("(còn " + r.empty + " ô chưa điền)", "(" + r.empty + " empty)") : "") + "</li>");
+      } else {
+        var any = Array.prototype.slice.call(card.querySelectorAll(".slot")).some(function(s){ return (S.v[s.dataset.id] || "").toString().trim() !== ""; });
+        if (HAS_KEY) reviewList.push(ten + (any ? "" : bi(" (chưa làm)", " (not done)")));
+        else rows.push("<li>" + ten + ": " + (any ? bi("đã làm", "done") : bi("chưa làm", "not done")) + "</li>");
+      }
+    });
+    var truoc = []; try { truoc = JSON.parse(localStorage.getItem(KEY_STORE + "_ketqua") || "[]"); } catch (e) {}
+    if (HAS_KEY){
+      var tl = tong ? diem/tong : 0;
+      var khen = tl >= 0.9 ? bi("Tuyệt vời! 🎉", "Excellent! 🎉")
+               : (tl >= 0.6 ? bi("Giỏi lắm! Cố gắng thêm nhé 👍", "Well done! Keep going 👍")
+                            : bi("Cố gắng lên, em xem lại các bài chưa đúng nhé 💪", "Keep trying, look at the exercises that are not right yet 💪"));
+      html += "<h2>" + bi("Kết quả", "Results") + "</h2><p class='diem'>" +
+              bi("Điểm: " + fmtVi(diem) + " / " + tong + " ô", "Score: " + fmtEn(diem) + " / " + tong + " boxes") + " &nbsp; " + khen + "</p>";
+      if (chuaLam) html += "<p>" + bi("Còn " + chuaLam + " ô chưa điền.", chuaLam + " boxes are still empty.") + "</p>";
+      html += "<ul>" + rows.join("") + "</ul>";
+      if (reviewList.length) html += "<p class='small'>" + bi("Ba mẹ xem lại cùng bé (không chấm tự động): ", "Parents, please review with your child (not auto-graded): ") + reviewList.join("; ") + ".</p>";
+      if (truoc.length){
+        html += "<p class='small'>" + bi("Các lần nộp trước: ", "Previous submissions: ") + truoc.slice(-3).map(function(x){
+          var d = x.iso ? dstr(x.iso) : (x.t || "");
+          return d + " – " + bi(fmtVi(x.diem) + "/" + x.tong, fmtEn(x.diem) + "/" + x.tong);
+        }).join(" | ") + "</p>";
+      }
+      truoc.push({iso:new Date().toISOString(), diem:diem, tong:tong});
+      try { localStorage.setItem(KEY_STORE + "_ketqua", JSON.stringify(truoc.slice(-20))); } catch (e) {}
+    } else {
+      html += "<h2>" + bi("Bài đã làm", "Work done") + "</h2><ul>" + rows.join("") + "</ul>";
+    }
+    box.innerHTML = html; box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("btnLam").addEventListener("click", function(){
+    if (confirm(tx("Em có chắc muốn xóa hết bài làm để làm lại không?", "Are you sure you want to erase all your work and start over?"))){
+      S = {v:{}, att:{}}; save(); location.reload();
+    }
+  });
+
+  if (HAS_KEY){ phu.hidden = false; }
+  phu.addEventListener("click", function(){
+    if (document.body.classList.contains("phuhuynh")){ document.body.classList.remove("phuhuynh"); refreshPhuBtn(); return; }
+    var m = prompt(tx("Nhập mã của ba mẹ:", "Enter the parents' code:"));
+    if (m === MA_BA_ME){ document.body.classList.add("phuhuynh"); refreshPhuBtn(); }
+    else if (m !== null) alert(tx("Mã chưa đúng.", "Wrong code."));
+  });
+
+  applyLang(getLang(), false);
+})();
+</script>
+</body>
+</html>
